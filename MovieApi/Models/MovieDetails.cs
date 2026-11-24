@@ -10,5 +10,7 @@ namespace MovieApi.Models
         public string? Language { get; set; }
         [Range(0, int.MaxValue)]
         public int? Budget { get; set; }
+        public int MovieId { get; set; }
+        public required Movie Movie { get; set; }
     }
 }

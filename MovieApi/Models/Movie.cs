@@ -13,5 +13,6 @@ namespace MovieApi.Models
         public int Year { get; set; }
         [Range(1,2000)]
         public int? Duration { get; set; }
+        public MovieDetails? Details { get; set; }
     }
 }
