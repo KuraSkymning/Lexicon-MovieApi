@@ -12,6 +12,11 @@ namespace MovieApi.Data
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<Movie>()
+                .HasMany(m => m.Genres)
+                .WithMany(g => g.Movies)
+                .UsingEntity("MovieGenre");
+
+            modelBuilder.Entity<Movie>()
                 .HasOne(m => m.Details)
                 .WithOne(d => d.Movie)
                 .HasForeignKey<MovieDetails>(d => d.MovieId)

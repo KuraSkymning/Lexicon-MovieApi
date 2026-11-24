@@ -6,7 +6,8 @@ namespace MovieApi.Models
     {
         public int Id { get; set; }
         [MaxLength(30)]
-        [Required(ErrorMessage = "Genretitel måste anges")]
-        public required string Title { get; set; }
+        [Required(ErrorMessage = "Genrenamn måste anges")]
+        public required string GenreName { get; set; }
+        public ICollection<Movie> Movies { get; set; } = [];
     }
 }

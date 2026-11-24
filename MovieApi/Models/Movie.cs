@@ -13,6 +13,7 @@ namespace MovieApi.Models
         public int Year { get; set; }
         [Range(1, 2000)]
         public int? Duration { get; set; }
+        public ICollection<Genre> Genres { get; set; } = [];
         public MovieDetails? Details { get; set; }
         public ICollection<Review> Reviews { get; set; } = [];
         public ICollection<Actor> Actors { get; set; } = [];
