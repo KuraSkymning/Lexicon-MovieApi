@@ -12,5 +12,7 @@ namespace MovieApi.Models
         [Range(1, 5)]
         [Required(ErrorMessage = "Bedömning måste vara mellan 1 och 5")]
         public int Rating { get; set; }
+        public int MovieId { get; set; }
+        public required Movie Movie { get; set; }
     }
 }
