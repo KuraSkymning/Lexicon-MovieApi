@@ -1,0 +1,17 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MovieApi.Models
+{
+    public class Movie
+    {
+        public int Id { get; set; }
+        [MaxLength(255)]
+        [Required(ErrorMessage = "Titel måste anges")]
+        public required string Title { get; set; }
+        [Range(1800, 3000)]
+        [Required(ErrorMessage = "År måste anges")]
+        public int Year { get; set; }
+        [Range(1,2000)]
+        public int? Duration { get; set; }
+    }
+}
