@@ -14,5 +14,6 @@ namespace MovieApi.Models
         [Range(1,2000)]
         public int? Duration { get; set; }
         public MovieDetails? Details { get; set; }
+        public ICollection<Review> Reviews { get; set; } = [];
     }
 }

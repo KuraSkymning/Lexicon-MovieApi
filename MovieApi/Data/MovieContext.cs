@@ -16,6 +16,12 @@ namespace MovieApi.Data
                 .WithOne(d => d.Movie)
                 .HasForeignKey<MovieDetails>(d => d.MovieId)
                 .IsRequired();
+
+            modelBuilder.Entity<Review>()
+                .HasOne(r => r.Movie)
+                .WithMany(m => m.Reviews)
+                .HasForeignKey(r => r.MovieId)
+                .IsRequired();
         }
     }
 }
