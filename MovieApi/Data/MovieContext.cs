@@ -22,6 +22,11 @@ namespace MovieApi.Data
                 .WithMany(m => m.Reviews)
                 .HasForeignKey(r => r.MovieId)
                 .IsRequired();
+
+            modelBuilder.Entity<Movie>()
+                .HasMany(m => m.Actors)
+                .WithMany(a => a.Movies)
+                .UsingEntity("MovieActor");
         }
     }
 }

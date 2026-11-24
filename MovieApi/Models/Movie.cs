@@ -11,9 +11,10 @@ namespace MovieApi.Models
         [Range(1800, 3000)]
         [Required(ErrorMessage = "År måste anges")]
         public int Year { get; set; }
-        [Range(1,2000)]
+        [Range(1, 2000)]
         public int? Duration { get; set; }
         public MovieDetails? Details { get; set; }
         public ICollection<Review> Reviews { get; set; } = [];
+        public ICollection<Actor> Actors { get; set; } = [];
     }
 }
