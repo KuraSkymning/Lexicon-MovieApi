@@ -1,6 +1,21 @@
 using Microsoft.EntityFrameworkCore;
+using MovieApi.Models;
 
-public class MovieContext(DbContextOptions<MovieContext> options) : DbContext(options)
+namespace MovieApi.Data
 {
-    public DbSet<MovieApi.Models.Movie> Movie { get; set; } = default!;
+    public class MovieContext(DbContextOptions<MovieContext> options) : DbContext(options)
+    {
+        public DbSet<Movie> Movie { get; set; } = default!;
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Movie>()
+                .HasOne(m => m.Details)
+                .WithOne(d => d.Movie)
+                .HasForeignKey<MovieDetails>(d => d.MovieId)
+                .IsRequired();
+        }
+    }
 }
