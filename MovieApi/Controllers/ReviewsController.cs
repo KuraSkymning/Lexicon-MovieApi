@@ -14,11 +14,19 @@ public class ReviewsController : ControllerBase
         _context = context;
     }
 
-    // GET: api/Reviews
+    // GET: api/Reviews?reviewerName=...
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReview()
+    public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReview(
+        [FromQuery] string? reviewerName)
     {
-        return await _context.Review.Select(r => new ReviewDto()
+        var result = _context.Review.AsQueryable();
+
+        if (reviewerName != null)
+        {
+            result = result.Where(r => r.ReviewerName == reviewerName);
+        }
+
+        return await result.Select(r => new ReviewDto()
         {
             Id = r.Id,
             ReviewerName = r.ReviewerName,
