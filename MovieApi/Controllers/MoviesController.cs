@@ -50,6 +50,45 @@ public class MoviesController : ControllerBase
         };
     }
 
+    // GET: api/Movies/5/details
+    [HttpGet("{id}/details")]
+    public async Task<ActionResult<MovieDetailDto>> GetMovieDetails(int id)
+    {
+        Movie? movie = await _context.Movie
+            .Include(m => m.Genres)
+            .Include(m => m.Details)
+            .Include(m => m.Actors)
+            .Include(m => m.Reviews)
+            .FirstOrDefaultAsync(m => m.Id == id);
+        if (movie == null)
+        {
+            return NotFound();
+        }
+
+        return new MovieDetailDto()
+        {
+            Id = movie.Id,
+            Title = movie.Title,
+            Year = movie.Year,
+            Duration = movie.Duration,
+            Genres = [.. movie.Genres.Select(g => g.GenreName)],
+            Synopsis = movie.Details?.Synopsis,
+            Language = movie.Details?.Language,
+            Budget = movie.Details?.Budget,
+            Actors = [.. movie.Actors.Select(a => new ActorDto() {
+                Id = a.Id,
+                Name = a.Name,
+                BirthYear = a.BirthYear
+            })],
+            Reviews = [.. movie.Reviews.Select(r => new ReviewDto() {
+                Id = r.Id,
+                ReviewerName = r.ReviewerName,
+                Comment = r.Comment,
+                Rating = r.Rating
+            })]
+        };
+    }
+
     // PUT: api/Movies/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
