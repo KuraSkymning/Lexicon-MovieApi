@@ -4,6 +4,7 @@ namespace MovieApi.DTOs
 {
     public class ReviewDto
     {
+        public int Id { get; set; }
         [MaxLength(100)]
         [Required(ErrorMessage = "Recensentens namn måste anges")]
         public required string ReviewerName { get; set; }

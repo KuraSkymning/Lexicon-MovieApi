@@ -11,6 +11,6 @@ namespace MovieApi.Models
         [Range(0, int.MaxValue)]
         public int? Budget { get; set; }
         public int MovieId { get; set; }
-        public required Movie Movie { get; set; }
+        public Movie Movie { get; set; } = default!;
     }
 }

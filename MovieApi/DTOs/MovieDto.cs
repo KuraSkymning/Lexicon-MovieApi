@@ -1,10 +1,10 @@
-﻿using MovieApi.Models;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace MovieApi.DTOs
 {
     public class MovieDto
     {
+        public int Id { get; set; }
         [MaxLength(255)]
         [Required(ErrorMessage = "Titel måste anges")]
         public required string Title { get; set; }
@@ -13,6 +13,6 @@ namespace MovieApi.DTOs
         public int Year { get; set; }
         [Range(1, 2000)]
         public int? Duration { get; set; }
-        public ICollection<Genre> Genres { get; set; } = [];
+        public ICollection<string> Genres { get; set; } = [];
     }
 }

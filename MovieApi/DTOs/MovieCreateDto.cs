@@ -13,7 +13,7 @@ namespace MovieApi.DTOs
         public int Year { get; set; }
         [Range(1, 2000)]
         public int? Duration { get; set; }
-        public ICollection<Genre> Genres { get; set; } = [];
+        public ICollection<string> Genres { get; set; } = [];
         public string? Synopsis { get; set; }
         [MaxLength(30)]
         public string? Language { get; set; }

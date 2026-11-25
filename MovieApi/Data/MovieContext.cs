@@ -6,6 +6,7 @@ namespace MovieApi.Data
     public class MovieContext(DbContextOptions<MovieContext> options) : DbContext(options)
     {
         public DbSet<Movie> Movie { get; set; } = default!;
+        public DbSet<Genre> Genre { get; set; } = default!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
