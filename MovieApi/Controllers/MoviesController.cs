@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MovieApi.Data;
+using MovieApi.DTOs;
 using MovieApi.Models;
 
 [Route("api/[controller]")]
@@ -13,70 +14,138 @@ public class MoviesController : ControllerBase
         _context = context;
     }
 
-    // GET: api/Movie
+    // GET: api/Movies
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Movie>>> GetMovie()
+    public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovie()
     {
-        return await _context.Movie.ToListAsync();
+        return await _context.Movie.Select(m => new MovieDto()
+        {
+            Id = m.Id,
+            Title = m.Title,
+            Year = m.Year,
+            Duration = m.Duration,
+            Genres = m.Genres.Select(g => g.GenreName).ToArray()
+        }).ToListAsync();
     }
 
-    // GET: api/Movie/5
+    // GET: api/Movies/5
     [HttpGet("{id}")]
-    public async Task<ActionResult<Movie>> GetMovie(int id)
+    public async Task<ActionResult<MovieDto>> GetMovie(int id)
     {
-        var movie = await _context.Movie.FindAsync(id);
-
+        Movie? movie = await _context.Movie
+            .Include(m => m.Genres)
+            .FirstOrDefaultAsync(m => m.Id == id);
         if (movie == null)
         {
             return NotFound();
         }
 
-        return movie;
+        return new MovieDto()
+        {
+            Id = movie.Id,
+            Title = movie.Title,
+            Year = movie.Year,
+            Duration = movie.Duration,
+            Genres = [.. movie.Genres.Select(g => g.GenreName)],
+        };
     }
 
-    // PUT: api/Movie/5
+    // PUT: api/Movies/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
-    public async Task<IActionResult> PutMovie(int? id, Movie movie)
+    public async Task<IActionResult> PutMovie(int? id, MovieUpdateDto movie)
     {
-        if (id != movie.Id)
+        if (id == null)
         {
             return BadRequest();
         }
 
-        _context.Entry(movie).State = EntityState.Modified;
+        Movie? existingMovie = await _context.Movie
+            .Include(m => m.Genres)
+            .Include(m => m.Details)
+            .FirstOrDefaultAsync(m => m.Id == id);
+        if (existingMovie == null)
+        {
+            return NotFound();
+        }
 
-        try
+        existingMovie.Title = movie.Title;
+        existingMovie.Year = movie.Year;
+        existingMovie.Duration = movie.Duration;
+
+        List<Genre> genres = await GetGangres(movie.Genres);
+        foreach (Genre genre in existingMovie.Genres)
         {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!MovieExists(id))
+            if (!genres.Contains(genre))
             {
-                return NotFound();
-            }
-            else
-            {
-                throw;
+                existingMovie.Genres.Remove(genre);
             }
         }
+        foreach (Genre genre in genres)
+        {
+            if (!existingMovie.Genres.Contains(genre))
+            {
+                existingMovie.Genres.Add(genre);
+            }
+        }
+
+        if (movie.Synopsis != null || movie.Language != null || movie.Budget != null)
+        {
+            existingMovie.Details ??= new MovieDetails();
+            existingMovie.Details.Synopsis = movie.Synopsis;
+            existingMovie.Details.Language = movie.Language;
+            existingMovie.Details.Budget = movie.Budget;
+        }
+        else if (existingMovie.Details != null)
+        {
+            existingMovie.Details = null;
+        }
+
+        await _context.SaveChangesAsync();
 
         return NoContent();
     }
 
-    // POST: api/Movie
+    // POST: api/Movies
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<Movie>> PostMovie(Movie movie)
+    public async Task<ActionResult<Movie>> PostMovie(MovieCreateDto movie)
     {
-        _context.Movie.Add(movie);
+        List<Genre> genres = await GetGangres(movie.Genres);
+
+        Movie m = new()
+        {
+            Title = movie.Title,
+            Year = movie.Year,
+            Duration = movie.Duration,
+            Genres = genres
+        };
+        if (movie.Synopsis != null || movie.Language != null || movie.Budget != null)
+        {
+            m.Details = new MovieDetails()
+            {
+                Synopsis = movie.Synopsis,
+                Language = movie.Language,
+                Budget = movie.Budget
+            };
+        }
+
+        _context.Movie.Add(m);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetMovie", new { id = movie.Id }, movie);
+        MovieDto movieDto = new()
+        {
+            Id = m.Id,
+            Title = m.Title,
+            Year = m.Year,
+            Duration = m.Duration,
+            Genres = [.. m.Genres.Select(g => g.GenreName)]
+        };
+
+        return CreatedAtAction("GetMovie", new { id = m.Id }, movieDto);
     }
 
-    // DELETE: api/Movie/5
+    // DELETE: api/Movies/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteMovie(int? id)
     {
@@ -92,8 +161,24 @@ public class MoviesController : ControllerBase
         return NoContent();
     }
 
-    private bool MovieExists(int? id)
+    private async Task<List<Genre>> GetGangres(IEnumerable<string> genreNames)
     {
-        return _context.Movie.Any(e => e.Id == id);
+        genreNames = genreNames.Distinct();
+        List<Genre> existingGenres =
+            await _context.Genre.Where(g => genreNames.Contains(g.GenreName)).ToListAsync();
+
+        List<Genre> genres = [];
+        foreach (string name in genreNames)
+        {
+            Genre? genre = existingGenres.Find(g => g.GenreName == name);
+            if (genre == null)
+            {
+                genre = new Genre() { GenreName = name };
+                _context.Genre.Add(genre);
+            }
+            genres.Add(genre);
+        }
+
+        return genres;
     }
 }
