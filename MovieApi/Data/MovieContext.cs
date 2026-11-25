@@ -5,6 +5,7 @@ namespace MovieApi.Data
 {
     public class MovieContext(DbContextOptions<MovieContext> options) : DbContext(options)
     {
+        public DbSet<MovieApi.Models.Review> Review { get; set; } = default!;
         public DbSet<MovieApi.Models.Actor> Actor { get; set; } = default!;
         public DbSet<Movie> Movie { get; set; } = default!;
         public DbSet<Genre> Genre { get; set; } = default!;
