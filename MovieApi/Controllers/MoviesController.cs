@@ -14,11 +14,28 @@ public class MoviesController : ControllerBase
         _context = context;
     }
 
-    // GET: api/Movies
+    // GET: api/Movies?genre=...&year=...&actor=...
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovie()
+    public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovie(
+        [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? actor)
     {
-        return await _context.Movie.Select(m => new MovieDto()
+        var result = _context.Movie.AsQueryable();
+        if (year != null)
+        {
+            result = result.Where(m => m.Year == year);
+        }
+        if (genre != null)
+        {
+            result = result.Include(m => m.Genres)
+                .Where(m => m.Genres.Any(g => g.GenreName == genre));
+        }
+        if (actor != null)
+        {
+            result = result.Include(m => m.Actors)
+                .Where(m => m.Actors.Any(a => a.Name == actor));
+        }
+
+        return await result.Select(m => new MovieDto()
         {
             Id = m.Id,
             Title = m.Title,

@@ -14,11 +14,19 @@ public class ActorsController : ControllerBase
         _context = context;
     }
 
-    // GET: api/Actors
+    // GET: api/Actors?birthYear=...
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<ActorDto>>> GetActor()
+    public async Task<ActionResult<IEnumerable<ActorDto>>> GetActor(
+        [FromQuery] int? birthYear)
     {
-        return await _context.Actor.Select(a => new ActorDto()
+        var result = _context.Actor.AsQueryable();
+
+        if (birthYear != null)
+        {
+            result = result.Where(a => a.BirthYear == birthYear);
+        }
+
+        return await result.Select(a => new ActorDto()
         {
             Id = a.Id,
             Name = a.Name,
