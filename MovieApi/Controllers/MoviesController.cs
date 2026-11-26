@@ -14,11 +14,11 @@ public class MoviesController : ControllerBase
         _context = context;
     }
 
-    // GET: api/Movies?genre=...&year=...&actor=...
+    // GET: api/Movies?genre=...&year=...&country=...&director=...&actor=...
     [HttpGet]
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovie(
-        [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? actor,
-        [FromQuery] string? country)
+        [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? country,
+        [FromQuery] string? director, [FromQuery] string? actor)
     {
         var result = _context.Movie
             .Include(m => m.Country)
@@ -36,6 +36,11 @@ public class MoviesController : ControllerBase
         {
             result = result.Include(m => m.Country)
                 .Where(m => m.Country != null && m.Country.CountryName == country);
+        }
+        if (director != null)
+        {
+            result = result.Include(m => m.Director)
+                .Where(m => m.Director != null && m.Director.Name == director);
         }
         if (actor != null)
         {
@@ -200,7 +205,7 @@ public class MoviesController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteMovie(int? id)
     {
-        var movie = await _context.Movie.FindAsync(id);
+        Movie? movie = await _context.Movie.FindAsync(id);
         if (movie == null)
         {
             return NotFound();

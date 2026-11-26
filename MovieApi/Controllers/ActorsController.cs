@@ -156,7 +156,7 @@ public class ActorsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteActor(int? id)
     {
-        var actor = await _context.Actor.FindAsync(id);
+        Actor? actor = await _context.Actor.FindAsync(id);
         if (actor == null)
         {
             return NotFound();
