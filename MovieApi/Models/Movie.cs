@@ -17,5 +17,9 @@ namespace MovieApi.Models
         public MovieDetails? Details { get; set; }
         public ICollection<Review> Reviews { get; set; } = [];
         public ICollection<Actor> Actors { get; set; } = [];
+        public int? DirectorId { get; set; }
+        public Director? Director { get; set; }
+        public int? CountryId { get; set; }
+        public Country? Country { get; set; }
     }
 }

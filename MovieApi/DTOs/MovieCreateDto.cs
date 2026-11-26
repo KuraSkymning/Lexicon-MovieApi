@@ -14,6 +14,8 @@ namespace MovieApi.DTOs
         [Range(1, 2000)]
         public int? Duration { get; set; }
         public ICollection<string> Genres { get; set; } = [];
+        [MaxLength(30)]
+        public string? Country { get; set; }
         public string? Synopsis { get; set; }
         [MaxLength(30)]
         public string? Language { get; set; }

@@ -14,6 +14,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Frank Darabont",
+        "BirthYear": 1969
+      },
       "Actors": [
         {
           "Name": "Tim Robbins",
@@ -32,6 +36,9 @@
         "Synopsis": "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.",
         "Language": "English",
         "Budget": 5753437
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -46,6 +53,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Francis Ford Coppola",
+        "BirthYear": 1944
+      },
       "Actors": [
         {
           "Name": "Marlon Brando",
@@ -64,6 +75,9 @@
         "Synopsis": "The aging patriarch of an organized crime dynasty in postwar New York City transfers control of his clandestine empire to his reluctant youngest son.",
         "Language": "English",
         "Budget": 27276214
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -81,6 +95,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Christopher Nolan",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Christian Bale",
@@ -99,6 +117,9 @@
         "Synopsis": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
         "Language": "English",
         "Budget": 106997415
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -113,6 +134,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Francis Ford Coppola",
+        "BirthYear": 1944
+      },
       "Actors": [
         {
           "Name": "Al Pacino",
@@ -131,6 +156,9 @@
         "Synopsis": "The early life and career of Vito Corleone in 1920s New York City is portrayed, while his son, Michael, expands and tightens his grip on the family crime syndicate.",
         "Language": "English",
         "Budget": 9566919
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -145,6 +173,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Sidney Lumet",
+        "BirthYear": 1932
+      },
       "Actors": [
         {
           "Name": "Henry Fonda",
@@ -163,6 +195,9 @@
         "Synopsis": "The jury in a New York City murder trial is frustrated by a single member whose skeptical caution forces them to more carefully consider the evidence before jumping to a hasty verdict.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -180,6 +215,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "Steven Spielberg",
+        "BirthYear": 1945
+      },
       "Actors": [
         {
           "Name": "Liam Neeson",
@@ -198,6 +237,9 @@
         "Synopsis": "In German-occupied Poland during World War II, industrialist Oskar Schindler gradually becomes concerned for his Jewish workforce after witnessing their persecution by the Nazis.",
         "Language": "English",
         "Budget": 19379763
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -215,6 +257,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Peter Jackson",
+        "BirthYear": 1971
+      },
       "Actors": [
         {
           "Name": "Elijah Wood",
@@ -233,6 +279,9 @@
         "Synopsis": "Gandalf and Aragorn lead the World of Men against Sauron's army to draw his gaze from Frodo and Sam as they approach Mount Doom with the One Ring.",
         "Language": "English",
         "Budget": 75650241
+      },
+      "Country": {
+        "CountryName": "New Zealand"
       }
     },
     {
@@ -247,6 +296,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Quentin Tarantino",
+        "BirthYear": 1962
+      },
       "Actors": [
         {
           "Name": "John Travolta",
@@ -265,6 +318,9 @@
         "Synopsis": "The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.",
         "Language": "English",
         "Budget": 21585752
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -282,6 +338,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Peter Jackson",
+        "BirthYear": 1971
+      },
       "Actors": [
         {
           "Name": "Elijah Wood",
@@ -300,6 +360,9 @@
         "Synopsis": "A meek Hobbit from the Shire and eight companions set out on a journey to destroy the powerful One Ring and save Middle-earth from the Dark Lord Sauron.",
         "Language": "English",
         "Budget": 63223084
+      },
+      "Country": {
+        "CountryName": "New Zealand"
       }
     },
     {
@@ -314,6 +377,10 @@
           "GenreName": "western"
         }
       ],
+      "Director": {
+        "Name": "Sergio Leone",
+        "BirthYear": 1935
+      },
       "Actors": [
         {
           "Name": "Clint Eastwood",
@@ -332,6 +399,9 @@
         "Synopsis": "A bounty hunting scam joins two men in an uneasy alliance against a third in a race to find a fortune in gold buried in a remote cemetery.",
         "Language": "Italian",
         "Budget": 5020000
+      },
+      "Country": {
+        "CountryName": "Italy"
       }
     },
     {
@@ -346,6 +416,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Robert Zemeckis",
+        "BirthYear": 1955
+      },
       "Actors": [
         {
           "Name": "Tom Hanks",
@@ -364,6 +438,9 @@
         "Synopsis": "The presidencies of Kennedy and Johnson, the Vietnam War, the Watergate scandal and other historical events unfold from the perspective of an Alabama man with an IQ of 75, whose only desire is to be reunited with his childhood sweeth",
         "Language": "English",
         "Budget": 66091054
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -375,6 +452,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "David Fincher",
+        "BirthYear": 1965
+      },
       "Actors": [
         {
           "Name": "Brad Pitt",
@@ -393,6 +474,9 @@
         "Synopsis": "An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into much more.",
         "Language": "English",
         "Budget": 7406020
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -410,6 +494,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Christopher Nolan",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Leonardo DiCaprio",
@@ -428,6 +516,9 @@
         "Synopsis": "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O., but his tragic past may doom the project and his team to disaster.",
         "Language": "English",
         "Budget": 58517466
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -445,6 +536,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Peter Jackson",
+        "BirthYear": 1971
+      },
       "Actors": [
         {
           "Name": "Elijah Wood",
@@ -463,6 +558,9 @@
         "Synopsis": "While Frodo and Sam edge closer to Mordor with the help of the shifty Gollum, the divided fellowship makes a stand against Sauron's new ally, Saruman, and his hordes of Isengard.",
         "Language": "English",
         "Budget": 68590502
+      },
+      "Country": {
+        "CountryName": "New Zealand"
       }
     },
     {
@@ -480,6 +578,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Irvin Kershner",
+        "BirthYear": 1955
+      },
       "Actors": [
         {
           "Name": "Mark Hamill",
@@ -498,6 +600,9 @@
         "Synopsis": "After the Rebels are brutally overpowered by the Empire on the ice planet Hoth, Luke Skywalker begins Jedi training with Yoda, while his friends are pursued across the galaxy by Darth Vader and bounty hunter Boba Fett.",
         "Language": "English",
         "Budget": 58550792
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -512,6 +617,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Lana Wachowski, Lilly Wachowski",
+        "BirthYear": 1974
+      },
       "Actors": [
         {
           "Name": "Keanu Reeves",
@@ -530,6 +639,9 @@
         "Synopsis": "When a beautiful stranger leads computer hacker Neo to a forbidding underworld, he discovers the shocking truth--the life he knows is the elaborate deception of an evil cyber-intelligence.",
         "Language": "English",
         "Budget": 34415385
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -547,6 +659,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Martin Scorsese",
+        "BirthYear": 1946
+      },
       "Actors": [
         {
           "Name": "Robert De Niro",
@@ -565,6 +681,9 @@
         "Synopsis": "The story of Henry Hill and his life in the mob, covering his relationship with his wife Karen Hill and his mob partners Jimmy Conway and Tommy DeVito in the Italian-American crime syndicate.",
         "Language": "English",
         "Budget": 9381944
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -576,6 +695,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Milos Forman",
+        "BirthYear": 1950
+      },
       "Actors": [
         {
           "Name": "Jack Nicholson",
@@ -594,6 +717,9 @@
         "Synopsis": "A criminal pleads insanity and is admitted to a mental institution, where he rebels against the oppressive nurse and rallies up the scared patients.",
         "Language": "English",
         "Budget": 21796255
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -611,6 +737,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "David Fincher",
+        "BirthYear": 1965
+      },
       "Actors": [
         {
           "Name": "Morgan Freeman",
@@ -629,6 +759,9 @@
         "Synopsis": "Two detectives, a rookie and a veteran, hunt a serial killer who uses the seven deadly sins as his motives.",
         "Language": "English",
         "Budget": 20025128
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -643,6 +776,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Akira Kurosawa",
+        "BirthYear": 1920
+      },
       "Actors": [
         {
           "Name": "Toshir\u00f4 Mifune",
@@ -661,6 +798,9 @@
         "Synopsis": "A poor village under attack by bandits recruits seven unemployed samurai to help them defend themselves.",
         "Language": "Japanese",
         "Budget": 63729
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -678,6 +818,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Frank Capra",
+        "BirthYear": 1904
+      },
       "Actors": [
         {
           "Name": "James Stewart",
@@ -696,6 +840,9 @@
         "Synopsis": "An angel is sent from Heaven to help a desperately frustrated businessman by showing him what life would have been like if he had never existed.",
         "Language": "English",
         "Budget": 8800
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -713,6 +860,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Jonathan Demme",
+        "BirthYear": 1966
+      },
       "Actors": [
         {
           "Name": "Jodie Foster",
@@ -731,6 +882,9 @@
         "Synopsis": "A young F.B.I. cadet must receive the help of an incarcerated and manipulative cannibal killer to help catch another serial killer, a madman who skins his victims.",
         "Language": "English",
         "Budget": 26148584
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -745,6 +899,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Steven Spielberg",
+        "BirthYear": 1945
+      },
       "Actors": [
         {
           "Name": "Tom Hanks",
@@ -763,6 +921,9 @@
         "Synopsis": "Following the Normandy Landings, a group of U.S. soldiers go behind enemy lines to retrieve a paratrooper whose brothers have been killed in action.",
         "Language": "English",
         "Budget": 43409920
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -777,6 +938,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Fernando Meirelles, K\u00e1tia Lund",
+        "BirthYear": 1977
+      },
       "Actors": [
         {
           "Name": "Alexandre Rodrigues",
@@ -795,6 +960,9 @@
         "Synopsis": "In the slums of Rio, two kids' paths diverge as one struggles to become a photographer and the other a kingpin.",
         "Language": "Portuguese",
         "Budget": 1512891
+      },
+      "Country": {
+        "CountryName": "Brazil"
       }
     },
     {
@@ -812,6 +980,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Roberto Benigni",
+        "BirthYear": 1972
+      },
       "Actors": [
         {
           "Name": "Roberto Benigni",
@@ -830,6 +1002,9 @@
         "Synopsis": "When an open-minded Jewish waiter and his son become victims of the Holocaust, he uses a perfect mixture of will, humor, and imagination to protect his son from the dangers around their camp.",
         "Language": "Italian",
         "Budget": 11512652
+      },
+      "Country": {
+        "CountryName": "Italy"
       }
     },
     {
@@ -847,6 +1022,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Frank Darabont",
+        "BirthYear": 1969
+      },
       "Actors": [
         {
           "Name": "Tom Hanks",
@@ -865,6 +1044,9 @@
         "Synopsis": "The lives of guards on Death Row are affected by one of their charges: a black man accused of child murder and rape, yet who has a mysterious gift.",
         "Language": "English",
         "Budget": 27360274
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -882,6 +1064,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "George Lucas",
+        "BirthYear": 1952
+      },
       "Actors": [
         {
           "Name": "Mark Hamill",
@@ -900,6 +1086,9 @@
         "Synopsis": "Luke Skywalker joins forces with a Jedi Knight, a cocky pilot, a Wookiee and two droids to save the galaxy from the Empire's world-destroying battle station, while also attempting to rescue Princess Leia from the mysterious Darth Vad",
         "Language": "English",
         "Budget": 92199701
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -917,6 +1106,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Christopher Nolan",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Matthew McConaughey",
@@ -935,6 +1128,9 @@
         "Synopsis": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
         "Language": "English",
         "Budget": 37604003
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -949,6 +1145,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "James Cameron",
+        "BirthYear": 1954
+      },
       "Actors": [
         {
           "Name": "Arnold Schwarzenegger",
@@ -967,6 +1167,9 @@
         "Synopsis": "A cyborg, identical to the one who failed to kill Sarah Connor, must now protect her ten-year-old son John from a more advanced and powerful cyborg.",
         "Language": "English",
         "Budget": 41176230
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -984,6 +1187,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Robert Zemeckis",
+        "BirthYear": 1955
+      },
       "Actors": [
         {
           "Name": "Michael J. Fox",
@@ -1002,6 +1209,9 @@
         "Synopsis": "Marty McFly, a 17-year-old high school student, is accidentally sent thirty years into the past in a time-traveling DeLorean invented by his close friend, the eccentric scientist Doc Brown.",
         "Language": "English",
         "Budget": 42567352
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1019,6 +1229,10 @@
           "GenreName": "family"
         }
       ],
+      "Director": {
+        "Name": "Hayao Miyazaki",
+        "BirthYear": 1958
+      },
       "Actors": [
         {
           "Name": "Daveigh Chase",
@@ -1037,6 +1251,9 @@
         "Synopsis": "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.",
         "Language": "Japanese",
         "Budget": 2750128
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -1054,6 +1271,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Alfred Hitchcock",
+        "BirthYear": 1910
+      },
       "Actors": [
         {
           "Name": "Anthony Perkins",
@@ -1072,6 +1293,9 @@
         "Synopsis": "A Phoenix secretary embezzles $40,000 from her employer's client, goes on the run, and checks into a remote motel run by a young man under the domination of his mother.",
         "Language": "English",
         "Budget": 6400000
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1089,6 +1313,10 @@
           "GenreName": "music"
         }
       ],
+      "Director": {
+        "Name": "Roman Polanski",
+        "BirthYear": 1944
+      },
       "Actors": [
         {
           "Name": "Adrien Brody",
@@ -1107,6 +1335,9 @@
         "Synopsis": "A Polish Jewish musician struggles to survive the destruction of the Warsaw ghetto of World War II.",
         "Language": "English",
         "Budget": 6514515
+      },
+      "Country": {
+        "CountryName": "France"
       }
     },
     {
@@ -1124,6 +1355,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Luc Besson",
+        "BirthYear": 1969
+      },
       "Actors": [
         {
           "Name": "Jean Reno",
@@ -1142,6 +1377,9 @@
         "Synopsis": "12-year-old Mathilda is reluctantly taken in by L\u00e9on, a professional assassin, after her family is murdered. An unusual relationship forms as she becomes his prot\u00e9g\u00e9e and learns the assassin's trade.",
         "Language": "English",
         "Budget": 3900247
+      },
+      "Country": {
+        "CountryName": "France"
       }
     },
     {
@@ -1159,6 +1397,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Bong Joon Ho",
+        "BirthYear": 1973
+      },
       "Actors": [
         {
           "Name": "Kang-ho Song",
@@ -1177,6 +1419,9 @@
         "Synopsis": "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
         "Language": "Korean",
         "Budget": 10673949
+      },
+      "Country": {
+        "CountryName": "South Korea"
       }
     },
     {
@@ -1194,6 +1439,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Roger Allers, Rob Minkoff",
+        "BirthYear": 1969
+      },
       "Actors": [
         {
           "Name": "Matthew Broderick",
@@ -1212,6 +1461,9 @@
         "Synopsis": "Lion prince Simba and his father are targeted by his bitter uncle, who wants to ascend the throne himself.",
         "Language": "English",
         "Budget": 84556755
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1229,6 +1481,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Ridley Scott",
+        "BirthYear": 1949
+      },
       "Actors": [
         {
           "Name": "Russell Crowe",
@@ -1247,6 +1503,9 @@
         "Synopsis": "A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family and sent him into slavery.",
         "Language": "English",
         "Budget": 37541085
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1258,6 +1517,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Tony Kaye",
+        "BirthYear": 1973
+      },
       "Actors": [
         {
           "Name": "Edward Norton",
@@ -1276,6 +1539,9 @@
         "Synopsis": "A former neo-nazi skinhead tries to prevent his younger brother from going down the same wrong path that he did.",
         "Language": "English",
         "Budget": 1343972
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1293,6 +1559,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Bryan Singer",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Kevin Spacey",
@@ -1311,6 +1581,9 @@
         "Synopsis": "A sole survivor tells of the twisty events leading up to a horrific gun battle on a boat, which began when five criminals met at a seemingly random police lineup.",
         "Language": "English",
         "Budget": 4668313
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1328,6 +1601,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Martin Scorsese",
+        "BirthYear": 1946
+      },
       "Actors": [
         {
           "Name": "Leonardo DiCaprio",
@@ -1346,6 +1623,9 @@
         "Synopsis": "An undercover cop and a mole in the police attempt to identify each other while infiltrating an Irish gang in South Boston.",
         "Language": "English",
         "Budget": 26479878
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1363,6 +1643,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Christopher Nolan",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Christian Bale",
@@ -1381,6 +1665,9 @@
         "Synopsis": "After a tragic accident, two stage magicians in 1890s London engage in a battle to create the ultimate illusion while sacrificing everything they have to outwit each other.",
         "Language": "English",
         "Budget": 10617978
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1398,6 +1685,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Michael Curtiz",
+        "BirthYear": 1917
+      },
       "Actors": [
         {
           "Name": "Humphrey Bogart",
@@ -1416,6 +1707,9 @@
         "Synopsis": "A cynical expatriate American cafe owner struggles to decide whether or not to help his former lover and her fugitive husband escape the Nazis in French Morocco.",
         "Language": "English",
         "Budget": 843941
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1430,6 +1724,10 @@
           "GenreName": "music"
         }
       ],
+      "Director": {
+        "Name": "Damien Chazelle",
+        "BirthYear": 1989
+      },
       "Actors": [
         {
           "Name": "Miles Teller",
@@ -1448,6 +1746,9 @@
         "Synopsis": "A promising young drummer enrolls at a cut-throat music conservatory where his dreams of greatness are mentored by an instructor who will stop at nothing to realize a student's potential.",
         "Language": "English",
         "Budget": 2618400
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1465,6 +1766,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Olivier Nakache, \u00c9ric Toledano",
+        "BirthYear": 1986
+      },
       "Actors": [
         {
           "Name": "Fran\u00e7ois Cluzet",
@@ -1483,6 +1788,9 @@
         "Synopsis": "After he becomes a quadriplegic from a paragliding accident, an aristocrat hires a young man from the projects to be his caregiver.",
         "Language": "French",
         "Budget": 2039764
+      },
+      "Country": {
+        "CountryName": "France"
       }
     },
     {
@@ -1500,6 +1808,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Charles Chaplin",
+        "BirthYear": 1891
+      },
       "Actors": [
         {
           "Name": "Charles Chaplin",
@@ -1518,6 +1830,9 @@
         "Synopsis": "The Tramp struggles to live in modern industrial society with the help of a young homeless woman.",
         "Language": "English",
         "Budget": 32715
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1529,6 +1844,10 @@
           "GenreName": "western"
         }
       ],
+      "Director": {
+        "Name": "Sergio Leone",
+        "BirthYear": 1935
+      },
       "Actors": [
         {
           "Name": "Henry Fonda",
@@ -1547,6 +1866,9 @@
         "Synopsis": "A mysterious stranger with a harmonica joins forces with a notorious desperado to protect a beautiful widow from a ruthless assassin working for the railroad.",
         "Language": "Italian",
         "Budget": 1064301
+      },
+      "Country": {
+        "CountryName": "Italy"
       }
     },
     {
@@ -1564,6 +1886,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Masaki Kobayashi",
+        "BirthYear": 1937
+      },
       "Actors": [
         {
           "Name": "Tatsuya Nakadai",
@@ -1582,6 +1908,9 @@
         "Synopsis": "When a ronin requesting seppuku at a feudal lord's palace is told of the brutal suicide of another ronin who previously visited, he reveals how their pasts are intertwined - and in doing so challenges the clan's integrity.",
         "Language": "Japanese",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -1599,6 +1928,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Isao Takahata",
+        "BirthYear": 1963
+      },
       "Actors": [
         {
           "Name": "Tsutomu Tatsumi",
@@ -1617,6 +1950,9 @@
         "Synopsis": "A young boy and his little sister struggle to survive in Japan during World War II.",
         "Language": "Japanese",
         "Budget": 103392
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -1631,6 +1967,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Ridley Scott",
+        "BirthYear": 1949
+      },
       "Actors": [
         {
           "Name": "Sigourney Weaver",
@@ -1649,6 +1989,9 @@
         "Synopsis": "The crew of a commercial spacecraft encounter a deadly lifeform after investigating an unknown transmission.",
         "Language": "English",
         "Budget": 16380091
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -1663,6 +2006,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Alfred Hitchcock",
+        "BirthYear": 1910
+      },
       "Actors": [
         {
           "Name": "James Stewart",
@@ -1681,6 +2028,9 @@
         "Synopsis": "A wheelchair-bound photographer spies on his neighbors from his Greenwich Village courtyard apartment window, and becomes convinced one of them has committed murder, despite the skepticism of his fashion-model girlfriend.",
         "Language": "English",
         "Budget": 7352862
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1698,6 +2048,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Charles Chaplin",
+        "BirthYear": 1891
+      },
       "Actors": [
         {
           "Name": "Charles Chaplin",
@@ -1716,6 +2070,9 @@
         "Synopsis": "With the aid of a wealthy erratic tippler, a dewy-eyed tramp who has fallen in love with a sightless flower girl accumulates money to be able to help her medically.",
         "Language": "None",
         "Budget": 3836
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1730,6 +2087,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Christopher Nolan",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Guy Pearce",
@@ -1748,6 +2109,9 @@
         "Synopsis": "A man with short-term memory loss attempts to track down his wife's murderer.",
         "Language": "English",
         "Budget": 5108973
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1762,6 +2126,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Giuseppe Tornatore",
+        "BirthYear": 1963
+      },
       "Actors": [
         {
           "Name": "Philippe Noiret",
@@ -1780,6 +2148,9 @@
         "Synopsis": "A filmmaker recalls his childhood when falling in love with the pictures at the cinema of his home village and forms a deep friendship with the cinema's projectionist.",
         "Language": "Italian",
         "Budget": 2479442
+      },
+      "Country": {
+        "CountryName": "Italy"
       }
     },
     {
@@ -1797,6 +2168,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Francis Ford Coppola",
+        "BirthYear": 1944
+      },
       "Actors": [
         {
           "Name": "Martin Sheen",
@@ -1815,6 +2190,9 @@
         "Synopsis": "A U.S. Army officer serving in Vietnam is tasked with assassinating a renegade Special Forces Colonel who sees himself as a god.",
         "Language": "English",
         "Budget": 16694302
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1829,6 +2207,10 @@
           "GenreName": "adventure"
         }
       ],
+      "Director": {
+        "Name": "Steven Spielberg",
+        "BirthYear": 1945
+      },
       "Actors": [
         {
           "Name": "Harrison Ford",
@@ -1847,6 +2229,9 @@
         "Synopsis": "In 1936, archaeologist and adventurer Indiana Jones is hired by the U.S. government to find the Ark of the Covenant before Adolf Hitler's Nazis can obtain its awesome powers.",
         "Language": "English",
         "Budget": 49631994
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1861,6 +2246,10 @@
           "GenreName": "western"
         }
       ],
+      "Director": {
+        "Name": "Quentin Tarantino",
+        "BirthYear": 1962
+      },
       "Actors": [
         {
           "Name": "Jamie Foxx",
@@ -1879,6 +2268,9 @@
         "Synopsis": "With the help of a German bounty-hunter, a freed slave sets out to rescue his wife from a brutal plantation-owner in Mississippi.",
         "Language": "English",
         "Budget": 32561086
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1896,6 +2288,10 @@
           "GenreName": "family"
         }
       ],
+      "Director": {
+        "Name": "Andrew Stanton",
+        "BirthYear": 1983
+      },
       "Actors": [
         {
           "Name": "Ben Burtt",
@@ -1914,6 +2310,9 @@
         "Synopsis": "In the distant future, a small waste-collecting robot inadvertently embarks on a space journey that will ultimately decide the fate of mankind.",
         "Language": "English",
         "Budget": 44761632
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1931,6 +2330,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Florian Henckel von Donnersmarck",
+        "BirthYear": 1981
+      },
       "Actors": [
         {
           "Name": "Ulrich M\u00fche",
@@ -1949,6 +2352,9 @@
         "Synopsis": "In 1984 East Berlin, an agent of the secret police, conducting surveillance on a writer and his lover, finds himself becoming increasingly absorbed by their lives.",
         "Language": "German",
         "Budget": 2257222
+      },
+      "Country": {
+        "CountryName": "Germany"
       }
     },
     {
@@ -1963,6 +2369,10 @@
           "GenreName": "film-noir"
         }
       ],
+      "Director": {
+        "Name": "Billy Wilder",
+        "BirthYear": 1914
+      },
       "Actors": [
         {
           "Name": "William Holden",
@@ -1981,6 +2391,9 @@
         "Synopsis": "A screenwriter develops a dangerous relationship with a faded film star determined to make a triumphant return.",
         "Language": "English",
         "Budget": 59929
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -1995,6 +2408,10 @@
           "GenreName": "horror"
         }
       ],
+      "Director": {
+        "Name": "Stanley Kubrick",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Jack Nicholson",
@@ -2013,6 +2430,9 @@
         "Synopsis": "A family heads to an isolated hotel for the winter where a sinister presence influences the father into violence, while his psychic son sees horrific forebodings from both past and future.",
         "Language": "English",
         "Budget": 9126870
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -2027,6 +2447,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Stanley Kubrick",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Kirk Douglas",
@@ -2045,6 +2469,9 @@
         "Synopsis": "After refusing to attack an enemy position, a general accuses the soldiers of cowardice and their commanding officer must defend them.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2062,6 +2489,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Charles Chaplin",
+        "BirthYear": 1891
+      },
       "Actors": [
         {
           "Name": "Charles Chaplin",
@@ -2080,6 +2511,9 @@
         "Synopsis": "Dictator Adenoid Hynkel tries to expand his empire while a poor Jewish barber tries to avoid persecution from Hynkel's regime.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2097,6 +2531,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Anthony Russo, Joe Russo",
+        "BirthYear": 1989
+      },
       "Actors": [
         {
           "Name": "Robert Downey Jr.",
@@ -2115,6 +2553,9 @@
         "Synopsis": "The Avengers and their allies must be willing to sacrifice all in an attempt to defeat the powerful Thanos before his blitz of devastation and ruin puts an end to the universe.",
         "Language": "English",
         "Budget": 135763096
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2132,6 +2573,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Billy Wilder",
+        "BirthYear": 1914
+      },
       "Actors": [
         {
           "Name": "Tyrone Power",
@@ -2150,6 +2595,9 @@
         "Synopsis": "A veteran British barrister must defend his client in a murder trial that has surprise after surprise.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2167,6 +2615,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "James Cameron",
+        "BirthYear": 1954
+      },
       "Actors": [
         {
           "Name": "Sigourney Weaver",
@@ -2185,6 +2637,9 @@
         "Synopsis": "Fifty-seven years after surviving an apocalyptic attack aboard her space vessel by merciless space creatures, Officer Ripley awakens from hyper-sleep and tries to warn anyone who will listen about the predators.",
         "Language": "English",
         "Budget": 17032049
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -2196,6 +2651,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Sam Mendes",
+        "BirthYear": 1974
+      },
       "Actors": [
         {
           "Name": "Kevin Spacey",
@@ -2214,6 +2673,9 @@
         "Synopsis": "A sexually frustrated suburban father has a mid-life crisis after becoming infatuated with his daughter's best friend.",
         "Language": "English",
         "Budget": 26019320
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2231,6 +2693,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Christopher Nolan",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Christian Bale",
@@ -2249,6 +2715,9 @@
         "Synopsis": "Eight years after the Joker's reign of anarchy, Batman, with the help of the enigmatic Catwoman, is forced from his exile to save Gotham City from the brutal guerrilla terrorist Bane.",
         "Language": "English",
         "Budget": 89629916
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2263,6 +2732,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Stanley Kubrick",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Peter Sellers",
@@ -2281,6 +2754,9 @@
         "Synopsis": "An insane American general orders a bombing attack on the Soviet Union, triggering a path to nuclear holocaust that a war room full of politicians and generals frantically tries to stop.",
         "Language": "English",
         "Budget": 1888054
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -2298,6 +2774,10 @@
           "GenreName": "adventure"
         }
       ],
+      "Director": {
+        "Name": "Bob Persichetti, Peter Ramsey, Rodney Rothman",
+        "BirthYear": 1993
+      },
       "Actors": [
         {
           "Name": "Shameik Moore",
@@ -2316,6 +2796,9 @@
         "Synopsis": "Teen Miles Morales becomes the Spider-Man of his universe, and must join with five spider-powered individuals from other dimensions to stop a threat for all realities.",
         "Language": "English",
         "Budget": 38048262
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2333,6 +2816,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Todd Phillips",
+        "BirthYear": 1994
+      },
       "Actors": [
         {
           "Name": "Joaquin Phoenix",
@@ -2351,6 +2838,9 @@
         "Synopsis": "In Gotham City, mentally troubled comedian Arthur Fleck is disregarded and mistreated by society. He then embarks on a downward spiral of revolution and bloody crime. This path brings him face-to-face with his alter-ego: the Joker.",
         "Language": "English",
         "Budget": 67095531
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2368,6 +2858,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Park Chan-wook",
+        "BirthYear": 1978
+      },
       "Actors": [
         {
           "Name": "Choi Min-sik",
@@ -2386,6 +2880,9 @@
         "Synopsis": "After being kidnapped and imprisoned for fifteen years, Oh Dae-Su is released, only to find that he must find his captor in five days.",
         "Language": "Korean",
         "Budget": 141496
+      },
+      "Country": {
+        "CountryName": "South Korea"
       }
     },
     {
@@ -2403,6 +2900,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "Mel Gibson",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Mel Gibson",
@@ -2421,6 +2922,9 @@
         "Synopsis": "Scottish warrior William Wallace leads his countrymen in a rebellion to free his homeland from the tyranny of King Edward I of England.",
         "Language": "English",
         "Budget": 15121989
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2438,6 +2942,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "John Lasseter",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Tom Hanks",
@@ -2456,6 +2964,9 @@
         "Synopsis": "A cowboy doll is profoundly threatened and jealous when a new spaceman figure supplants him as top toy in a boy's room.",
         "Language": "English",
         "Budget": 44645135
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2473,6 +2984,10 @@
           "GenreName": "music"
         }
       ],
+      "Director": {
+        "Name": "Milos Forman",
+        "BirthYear": 1950
+      },
       "Actors": [
         {
           "Name": "F. Murray Abraham",
@@ -2491,6 +3006,9 @@
         "Synopsis": "The life, success and troubles of Wolfgang Amadeus Mozart, as told by Antonio Salieri, the contemporaneous composer who was insanely jealous of Mozart's talent and claimed to have murdered him.",
         "Language": "English",
         "Budget": 10394605
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2508,6 +3026,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Lee Unkrich, Adrian Molina",
+        "BirthYear": 1992
+      },
       "Actors": [
         {
           "Name": "Anthony Gonzalez",
@@ -2526,6 +3048,9 @@
         "Synopsis": "Aspiring musician Miguel, confronted with his family's ancestral ban on music, enters the Land of the Dead to find his great-great-grandfather, a legendary singer.",
         "Language": "English",
         "Budget": 42092003
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2543,6 +3068,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Jon Watts",
+        "BirthYear": 1996
+      },
       "Actors": [
         {
           "Name": "Tom Holland",
@@ -2561,6 +3090,9 @@
         "Synopsis": "With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear, forcing Peter to discover what it truly means to be Spider-Man.",
         "Language": "English",
         "Budget": 160117627
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2578,6 +3110,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Quentin Tarantino",
+        "BirthYear": 1962
+      },
       "Actors": [
         {
           "Name": "Brad Pitt",
@@ -2596,6 +3132,9 @@
         "Synopsis": "In Nazi-occupied France during World War II, a plan to assassinate Nazi leaders by a group of Jewish U.S. soldiers coincides with a theatre owner's vengeful plans for the same.",
         "Language": "English",
         "Budget": 24108143
+      },
+      "Country": {
+        "CountryName": "Germany"
       }
     },
     {
@@ -2610,6 +3149,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Wolfgang Petersen",
+        "BirthYear": 1956
+      },
       "Actors": [
         {
           "Name": "J\u00fcrgen Prochnow",
@@ -2628,6 +3171,9 @@
         "Synopsis": "The claustrophobic world of a WWII German U-boat; boredom, filth and sheer terror.",
         "Language": "German",
         "Budget": 2297535
+      },
+      "Country": {
+        "CountryName": "West Germany"
       }
     },
     {
@@ -2645,6 +3191,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Anthony Russo, Joe Russo",
+        "BirthYear": 1989
+      },
       "Actors": [
         {
           "Name": "Robert Downey Jr.",
@@ -2663,6 +3213,9 @@
         "Synopsis": "After the devastating events of Avengers: Infinity War (2018), the universe is in ruins. With the help of remaining allies, the Avengers assemble once more in order to reverse Thanos' actions and restore balance to the universe.",
         "Language": "English",
         "Budget": 171674600
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2680,6 +3233,10 @@
           "GenreName": "adventure"
         }
       ],
+      "Director": {
+        "Name": "Hayao Miyazaki",
+        "BirthYear": 1958
+      },
       "Actors": [
         {
           "Name": "Y\u00f4ji Matsuda",
@@ -2698,6 +3255,9 @@
         "Synopsis": "On a journey to find the cure for a Tatarigami's curse, Ashitaka finds himself in the middle of a war between the forest gods and Tatara, a mining colony. In this quest he also meets San, the Mononoke Hime.",
         "Language": "Japanese",
         "Budget": 969126
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -2712,6 +3272,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Sergio Leone",
+        "BirthYear": 1935
+      },
       "Actors": [
         {
           "Name": "Robert De Niro",
@@ -2730,6 +3294,9 @@
         "Synopsis": "A former Prohibition-era Jewish gangster returns to the Lower East Side of Manhattan 35 years later, where he must once again confront the ghosts and regrets of his old life.",
         "Language": "English",
         "Budget": 1064301
+      },
+      "Country": {
+        "CountryName": "Italy"
       }
     },
     {
@@ -2744,6 +3311,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Gus Van Sant",
+        "BirthYear": 1972
+      },
       "Actors": [
         {
           "Name": "Robin Williams",
@@ -2762,6 +3333,9 @@
         "Synopsis": "Will Hunting, a janitor at M.I.T., has a gift for mathematics, but needs help from a psychologist to find direction in his life.",
         "Language": "English",
         "Budget": 27686687
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2779,6 +3353,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Lee Unkrich",
+        "BirthYear": 1985
+      },
       "Actors": [
         {
           "Name": "Tom Hanks",
@@ -2797,6 +3375,9 @@
         "Synopsis": "The toys are mistakenly delivered to a day-care center instead of the attic right before Andy leaves for college, and it's up to Woody to convince the other toys that they weren't abandoned and to return home.",
         "Language": "English",
         "Budget": 83000976
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2808,6 +3389,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Darren Aronofsky",
+        "BirthYear": 1975
+      },
       "Actors": [
         {
           "Name": "Ellen Burstyn",
@@ -2826,6 +3411,9 @@
         "Synopsis": "The drug-induced utopias of four Coney Island people are shattered when their addictions run deep.",
         "Language": "English",
         "Budget": 727096
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2840,6 +3428,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Rajkumar Hirani",
+        "BirthYear": 1984
+      },
       "Actors": [
         {
           "Name": "Aamir Khan",
@@ -2858,6 +3450,9 @@
         "Synopsis": "Two friends are searching for their long lost companion. They revisit their college days and recall the memories of their friend who inspired them to think differently, even as the rest of the world called them \"idiots\".",
         "Language": "Hindi",
         "Budget": 1306574
+      },
+      "Country": {
+        "CountryName": "India"
       }
     },
     {
@@ -2875,6 +3470,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Makoto Shinkai",
+        "BirthYear": 1991
+      },
       "Actors": [
         {
           "Name": "Ry\u00fbnosuke Kamiki",
@@ -2893,6 +3492,9 @@
         "Synopsis": "Two strangers find themselves linked in a bizarre way. When a connection forms, will distance be the only thing to keep them apart?",
         "Language": "Japanese",
         "Budget": 1003449
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -2910,6 +3512,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Stanley Donen, Gene Kelly",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Gene Kelly",
@@ -2928,6 +3534,9 @@
         "Synopsis": "A silent film star falls for a chorus girl just as he and his delusionally jealous screen partner are trying to make the difficult transition to talking pictures in 1920s Hollywood.",
         "Language": "English",
         "Budget": 376907
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2945,6 +3554,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Richard Marquand",
+        "BirthYear": 1958
+      },
       "Actors": [
         {
           "Name": "Mark Hamill",
@@ -2963,6 +3576,9 @@
         "Synopsis": "After a daring mission to rescue Han Solo from Jabba the Hutt, the Rebels dispatch to Endor to destroy the second Death Star. Meanwhile, Luke struggles to help Darth Vader back from the dark side without falling into the Emperor's tr",
         "Language": "English",
         "Budget": 61861235
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -2980,6 +3596,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Quentin Tarantino",
+        "BirthYear": 1962
+      },
       "Actors": [
         {
           "Name": "Harvey Keitel",
@@ -2998,6 +3618,9 @@
         "Synopsis": "When a simple jewelry heist goes horribly wrong, the surviving criminals begin to suspect that one of them is a police informant.",
         "Language": "English",
         "Budget": 566405
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3015,6 +3638,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Michel Gondry",
+        "BirthYear": 1979
+      },
       "Actors": [
         {
           "Name": "Jim Carrey",
@@ -3033,6 +3660,9 @@
         "Synopsis": "When their relationship turns sour, a couple undergoes a medical procedure to have each other erased from their memories.",
         "Language": "English",
         "Budget": 6880060
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3047,6 +3677,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Stanley Kubrick",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Keir Dullea",
@@ -3065,6 +3699,9 @@
         "Synopsis": "The Monoliths push humanity to reach for the stars; after their discovery in Africa generations ago, the mysterious objects lead mankind on an awesome journey to Jupiter, with the help of H.A.L. 9000: the world's greatest supercomput",
         "Language": "English",
         "Budget": 12096248
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -3082,6 +3719,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Akira Kurosawa",
+        "BirthYear": 1920
+      },
       "Actors": [
         {
           "Name": "Toshir\u00f4 Mifune",
@@ -3100,6 +3741,9 @@
         "Synopsis": "An executive of a Yokohama shoe company becomes a victim of extortion when his chauffeur's son is kidnapped by mistake and held for ransom.",
         "Language": "Japanese",
         "Budget": 9361
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -3114,6 +3758,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Orson Welles",
+        "BirthYear": 1916
+      },
       "Actors": [
         {
           "Name": "Orson Welles",
@@ -3132,6 +3780,9 @@
         "Synopsis": "Following the death of publishing tycoon Charles Foster Kane, reporters scramble to uncover the meaning of his final utterance; 'Rosebud'.",
         "Language": "English",
         "Budget": 325506
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3149,6 +3800,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "David Lean",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Peter O'Toole",
@@ -3167,6 +3822,9 @@
         "Synopsis": "The story of T.E. Lawrence, the English officer who successfully united and led the diverse, often warring, Arab tribes during World War I in order to fight the Turks.",
         "Language": "English",
         "Budget": 9061285
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -3178,6 +3836,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Nadine Labaki",
+        "BirthYear": 1993
+      },
       "Actors": [
         {
           "Name": "Zain Al Rafeea",
@@ -3196,6 +3858,9 @@
         "Synopsis": "While serving a five-year sentence for a violent crime, a 12-year-old boy sues his parents for neglect.",
         "Language": "Arabic",
         "Budget": 332219
+      },
+      "Country": {
+        "CountryName": "Lebanon"
       }
     },
     {
@@ -3213,6 +3878,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Fritz Lang",
+        "BirthYear": 1897
+      },
       "Actors": [
         {
           "Name": "Peter Lorre",
@@ -3231,6 +3900,9 @@
         "Synopsis": "When the police in a German city are unable to catch a child-murderer, other criminals join in the manhunt.",
         "Language": "German",
         "Budget": 7113
+      },
+      "Country": {
+        "CountryName": "Germany"
       }
     },
     {
@@ -3248,6 +3920,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Alfred Hitchcock",
+        "BirthYear": 1910
+      },
       "Actors": [
         {
           "Name": "Cary Grant",
@@ -3266,6 +3942,9 @@
         "Synopsis": "A New York City advertising executive goes on the run after being mistaken for a government agent by a group of foreign spies, and falls for a woman whose loyalties he begins to doubt.",
         "Language": "English",
         "Budget": 13345
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3277,6 +3956,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Thomas Vinterberg",
+        "BirthYear": 1987
+      },
       "Actors": [
         {
           "Name": "Mads Mikkelsen",
@@ -3295,6 +3978,9 @@
         "Synopsis": "A teacher lives a lonely life, all the while struggling over his son's custody. His life slowly gets better as he finds love and receives good news from his son, but his new luck is about to be brutally shattered by an innocent littl",
         "Language": "Danish",
         "Budget": 122661
+      },
+      "Country": {
+        "CountryName": "Denmark"
       }
     },
     {
@@ -3312,6 +3998,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Alfred Hitchcock",
+        "BirthYear": 1910
+      },
       "Actors": [
         {
           "Name": "James Stewart",
@@ -3330,6 +4020,9 @@
         "Synopsis": "A former San Francisco police detective juggles wrestling with his personal demons and becoming obsessed with the hauntingly beautiful woman he has been hired to trail, who may be deeply disturbed.",
         "Language": "English",
         "Budget": 1541045
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3344,6 +4037,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Jean-Pierre Jeunet",
+        "BirthYear": 1976
+      },
       "Actors": [
         {
           "Name": "Audrey Tautou",
@@ -3362,6 +4059,9 @@
         "Synopsis": "Am\u00e9lie is an innocent and naive girl in Paris with her own sense of justice. She decides to help those around her and, along the way, discovers love.",
         "Language": "French",
         "Budget": 6645099
+      },
+      "Country": {
+        "CountryName": "France"
       }
     },
     {
@@ -3376,6 +4076,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Stanley Kubrick",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Malcolm McDowell",
@@ -3394,6 +4098,9 @@
         "Synopsis": "In the future, a sadistic gang leader is imprisoned and volunteers for a conduct-aversion experiment, but it doesn't go as planned.",
         "Language": "English",
         "Budget": 5323510
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -3408,6 +4115,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Stanley Kubrick",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Matthew Modine",
@@ -3426,6 +4137,9 @@
         "Synopsis": "A pragmatic U.S. Marine observes the dehumanizing effects the Vietnam War has on his fellow recruits from their brutal boot camp training to the bloody street fighting in Hue.",
         "Language": "English",
         "Budget": 9271535
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -3440,6 +4154,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Brian De Palma",
+        "BirthYear": 1958
+      },
       "Actors": [
         {
           "Name": "Al Pacino",
@@ -3458,6 +4176,9 @@
         "Synopsis": "In 1980 Miami, a determined Cuban immigrant takes over a drug cartel and succumbs to greed.",
         "Language": "English",
         "Budget": 9081740
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3475,6 +4196,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Elem Klimov",
+        "BirthYear": 1960
+      },
       "Actors": [
         {
           "Name": "Aleksey Kravchenko",
@@ -3493,6 +4218,9 @@
         "Synopsis": "After finding an old rifle, a young boy joins the Soviet resistance movement against ruthless German forces and experiences the horrors of World War II.",
         "Language": "Russian",
         "Budget": 14381
+      },
+      "Country": {
+        "CountryName": "Soviet Union"
       }
     },
     {
@@ -3510,6 +4238,10 @@
           "GenreName": "film-noir"
         }
       ],
+      "Director": {
+        "Name": "Billy Wilder",
+        "BirthYear": 1914
+      },
       "Actors": [
         {
           "Name": "Fred MacMurray",
@@ -3528,6 +4260,9 @@
         "Synopsis": "A Los Angeles insurance representative lets an alluring housewife seduce him into a scheme of insurance fraud and murder that arouses the suspicion of his colleague, an insurance investigator.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3545,6 +4280,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Billy Wilder",
+        "BirthYear": 1914
+      },
       "Actors": [
         {
           "Name": "Jack Lemmon",
@@ -3563,6 +4302,9 @@
         "Synopsis": "A Manhattan insurance clerk tries to rise in his company by letting its executives use his apartment for trysts, but complications and a romance of his own ensue.",
         "Language": "English",
         "Budget": 3720000
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3577,6 +4319,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Martin Scorsese",
+        "BirthYear": 1946
+      },
       "Actors": [
         {
           "Name": "Robert De Niro",
@@ -3595,6 +4341,9 @@
         "Synopsis": "A mentally unstable veteran works as a nighttime taxi driver in New York City, where the perceived decadence and sleaze fuels his urge for violent action.",
         "Language": "English",
         "Budget": 5652514
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3609,6 +4358,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Robert Mulligan",
+        "BirthYear": 1937
+      },
       "Actors": [
         {
           "Name": "Gregory Peck",
@@ -3627,6 +4380,9 @@
         "Synopsis": "Atticus Finch, a widowed lawyer in Depression-era Alabama, defends a black man against an undeserved rape charge, and his children against prejudice.",
         "Language": "English",
         "Budget": 118447
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3644,6 +4400,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "George Roy Hill",
+        "BirthYear": 1948
+      },
       "Actors": [
         {
           "Name": "Paul Newman",
@@ -3662,6 +4422,9 @@
         "Synopsis": "Two grifters team up to pull off the ultimate con.",
         "Language": "English",
         "Budget": 31200000
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3679,6 +4442,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Pete Docter, Bob Peterson",
+        "BirthYear": 1984
+      },
       "Actors": [
         {
           "Name": "Edward Asner",
@@ -3697,6 +4464,9 @@
         "Synopsis": "78-year-old Carl Fredricksen travels to Paradise Falls in his house equipped with balloons, inadvertently taking a young stowaway.",
         "Language": "English",
         "Budget": 58600832
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3714,6 +4484,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Curtis Hanson",
+        "BirthYear": 1972
+      },
       "Actors": [
         {
           "Name": "Kevin Spacey",
@@ -3732,6 +4506,9 @@
         "Synopsis": "As corruption grows in 1950s Los Angeles, three policemen - one strait-laced, one brutal, and one sleazy - investigate a series of murders with their own brand of justice.",
         "Language": "English",
         "Budget": 12923388
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3749,6 +4526,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "Thomas Kail",
+        "BirthYear": 1995
+      },
       "Actors": [
         {
           "Name": "Lin-Manuel Miranda",
@@ -3767,6 +4548,9 @@
         "Synopsis": "The real life of one of America's foremost founding fathers and first Secretary of the Treasury, Alexander Hamilton. Captured live on Broadway from the Richard Rodgers Theater with the original Broadway cast.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3784,6 +4568,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Michael Mann",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Al Pacino",
@@ -3802,6 +4590,9 @@
         "Synopsis": "A group of high-end professional thieves start to feel the heat from the LAPD when they unknowingly leave a clue at their latest heist.",
         "Language": "English",
         "Budget": 13487363
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3813,6 +4604,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Akira Kurosawa",
+        "BirthYear": 1920
+      },
       "Actors": [
         {
           "Name": "Takashi Shimura",
@@ -3831,6 +4626,9 @@
         "Synopsis": "A bureaucrat tries to find meaning in his life after he discovers he has terminal cancer.",
         "Language": "Japanese",
         "Budget": 12047
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -3845,6 +4643,10 @@
           "GenreName": "crime"
         }
       ],
+      "Director": {
+        "Name": "Guy Ritchie",
+        "BirthYear": 1968
+      },
       "Actors": [
         {
           "Name": "Jason Statham",
@@ -3863,6 +4665,9 @@
         "Synopsis": "Unscrupulous boxing promoters, violent bookmakers, a Russian gangster, incompetent amateur robbers and supposedly Jewish jewelers fight to track down a priceless stolen diamond.",
         "Language": "English",
         "Budget": 6065631
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -3877,6 +4682,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "John McTiernan",
+        "BirthYear": 1963
+      },
       "Actors": [
         {
           "Name": "Bruce Willis",
@@ -3895,6 +4704,9 @@
         "Synopsis": "An NYPD officer tries to save his wife and several others taken hostage by German terrorists during a Christmas party at the Nakatomi Plaza in Los Angeles.",
         "Language": "English",
         "Budget": 16768818
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3909,6 +4721,10 @@
           "GenreName": "adventure"
         }
       ],
+      "Director": {
+        "Name": "Steven Spielberg",
+        "BirthYear": 1945
+      },
       "Actors": [
         {
           "Name": "Harrison Ford",
@@ -3927,6 +4743,9 @@
         "Synopsis": "In 1938, after his father Professor Henry Jones, Sr. goes missing while pursuing the Holy Grail, Professor Henry \"Indiana\" Jones, Jr. finds himself up against Adolf Hitler's Nazis again to stop them from obtaining its powers.",
         "Language": "English",
         "Budget": 39434361
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -3938,6 +4757,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Asghar Farhadi",
+        "BirthYear": 1986
+      },
       "Actors": [
         {
           "Name": "Payman Maadi",
@@ -3956,6 +4779,9 @@
         "Synopsis": "A married couple are faced with a difficult decision - to improve the life of their child by moving to another country or to stay in Iran and look after a deteriorating parent who has Alzheimer's disease.",
         "Language": "Persian",
         "Budget": 1419811
+      },
+      "Country": {
+        "CountryName": "Iran"
       }
     },
     {
@@ -3970,6 +4796,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Fritz Lang",
+        "BirthYear": 1897
+      },
       "Actors": [
         {
           "Name": "Brigitte Helm",
@@ -3988,6 +4818,9 @@
         "Synopsis": "In a futuristic city sharply divided between the working class and the city planners, the son of the city's mastermind falls in love with a working-class prophet who predicts the coming of a savior to mediate their differences.",
         "Language": "German",
         "Budget": 247233
+      },
+      "Country": {
+        "CountryName": "Germany"
       }
     },
     {
@@ -3999,6 +4832,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Vittorio De Sica",
+        "BirthYear": 1923
+      },
       "Actors": [
         {
           "Name": "Lamberto Maggiorani",
@@ -4017,6 +4854,9 @@
         "Synopsis": "In post-war Italy, a working-class man's bicycle is stolen, endangering his efforts to find work. He and his son set out to find it.",
         "Language": "Italian",
         "Budget": 74222
+      },
+      "Country": {
+        "CountryName": "Italy"
       }
     },
     {
@@ -4034,6 +4874,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Denis Villeneuve",
+        "BirthYear": 1983
+      },
       "Actors": [
         {
           "Name": "Lubna Azabal",
@@ -4052,6 +4896,9 @@
         "Synopsis": "Twins journey to the Middle East to discover their family history and fulfill their mother's last wishes.",
         "Language": "French",
         "Budget": 414266
+      },
+      "Country": {
+        "CountryName": "Canada"
       }
     },
     {
@@ -4069,6 +4916,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Sam Mendes",
+        "BirthYear": 1974
+      },
       "Actors": [
         {
           "Name": "Dean-Charles Chapman",
@@ -4087,6 +4938,9 @@
         "Synopsis": "April 6th, 1917. As an infantry battalion assembles to wage war deep in enemy territory, two soldiers are assigned to race against time and deliver a message that will stop 1,600 men from walking straight into a deadly trap.",
         "Language": "English",
         "Budget": 31845528
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -4101,6 +4955,10 @@
           "GenreName": "family"
         }
       ],
+      "Director": {
+        "Name": "Aamir Khan, Amole Gupte",
+        "BirthYear": 1982
+      },
       "Actors": [
         {
           "Name": "Darsheel Safary",
@@ -4119,6 +4977,9 @@
         "Synopsis": "An eight-year-old boy is thought to be a lazy trouble-maker, until the new art teacher has the patience and compassion to discover the real problem behind his struggles in school.",
         "Language": "Hindi",
         "Budget": 244773
+      },
+      "Country": {
+        "CountryName": "India"
       }
     },
     {
@@ -4136,6 +4997,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Christopher Nolan",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Christian Bale",
@@ -4154,6 +5019,9 @@
         "Synopsis": "After training with his mentor, Batman begins his fight to free crime-ridden Gotham City from corruption.",
         "Language": "English",
         "Budget": 41372695
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4165,6 +5033,10 @@
           "GenreName": "western"
         }
       ],
+      "Director": {
+        "Name": "Sergio Leone",
+        "BirthYear": 1935
+      },
       "Actors": [
         {
           "Name": "Clint Eastwood",
@@ -4183,6 +5055,9 @@
         "Synopsis": "Two bounty hunters with the same intentions team up to track down an escaped Mexican outlaw.",
         "Language": "Italian",
         "Budget": 3000000
+      },
+      "Country": {
+        "CountryName": "Italy"
       }
     },
     {
@@ -4200,6 +5075,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Nitesh Tiwari",
+        "BirthYear": 1991
+      },
       "Actors": [
         {
           "Name": "Aamir Khan",
@@ -4218,6 +5097,9 @@
         "Synopsis": "Former wrestler Mahavir Singh Phogat and his two wrestler daughters struggle towards glory at the Commonwealth Games in the face of societal oppression.",
         "Language": "Hindi",
         "Budget": 2478352
+      },
+      "Country": {
+        "CountryName": "India"
       }
     },
     {
@@ -4235,6 +5117,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "Oliver Hirschbiegel",
+        "BirthYear": 1979
+      },
       "Actors": [
         {
           "Name": "Bruno Ganz",
@@ -4253,6 +5139,9 @@
         "Synopsis": "Traudl Junge, the final secretary for Adolf Hitler, tells of the Nazi dictator's final days in his Berlin bunker at the end of WWII.",
         "Language": "German",
         "Budget": 1101808
+      },
+      "Country": {
+        "CountryName": "Germany"
       }
     },
     {
@@ -4270,6 +5159,10 @@
           "GenreName": "family"
         }
       ],
+      "Director": {
+        "Name": "Charles Chaplin",
+        "BirthYear": 1891
+      },
       "Actors": [
         {
           "Name": "Charles Chaplin",
@@ -4288,6 +5181,9 @@
         "Synopsis": "The Tramp cares for an abandoned child, but events put that relationship in jeopardy.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4305,6 +5201,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Billy Wilder",
+        "BirthYear": 1914
+      },
       "Actors": [
         {
           "Name": "Marilyn Monroe",
@@ -4323,6 +5223,9 @@
         "Synopsis": "After two male musicians witness a mob hit, they flee the state in an all-female band disguised as women, but further complications set in.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4340,6 +5243,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Matt Reeves",
+        "BirthYear": 1997
+      },
       "Actors": [
         {
           "Name": "Robert Pattinson",
@@ -4358,6 +5265,9 @@
         "Synopsis": "When the Riddler, a sadistic serial killer, begins murdering key political figures in Gotham, Batman is forced to investigate the city's hidden corruption and question his family's involvement.",
         "Language": "English",
         "Budget": 47806409
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4372,6 +5282,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Florian Zeller",
+        "BirthYear": 1995
+      },
       "Actors": [
         {
           "Name": "Anthony Hopkins",
@@ -4390,6 +5304,9 @@
         "Synopsis": "A man refuses all assistance from his daughter as he ages. As he tries to make sense of his changing circumstances, he begins to doubt his loved ones, his own mind and even the fabric of his reality.",
         "Language": "English",
         "Budget": 424554
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -4401,6 +5318,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Joseph L. Mankiewicz",
+        "BirthYear": 1925
+      },
       "Actors": [
         {
           "Name": "Bette Davis",
@@ -4419,6 +5340,9 @@
         "Synopsis": "A seemingly timid but secretly ruthless ing\u00e9nue insinuates herself into the lives of an aging Broadway star and her circle of theater friends.",
         "Language": "English",
         "Budget": 12692
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4436,6 +5360,10 @@
           "GenreName": "crime"
         }
       ],
+      "Director": {
+        "Name": "Martin Scorsese",
+        "BirthYear": 1946
+      },
       "Actors": [
         {
           "Name": "Leonardo DiCaprio",
@@ -4454,6 +5382,9 @@
         "Synopsis": "Based on the true story of Jordan Belfort, from his rise to a wealthy stock-broker living the high life to his fall involving crime, corruption and the federal government.",
         "Language": "English",
         "Budget": 23380138
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4471,6 +5402,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Peter Farrelly",
+        "BirthYear": 1993
+      },
       "Actors": [
         {
           "Name": "Viggo Mortensen",
@@ -4489,6 +5424,9 @@
         "Synopsis": "A working-class Italian-American bouncer becomes the driver of an African-American classical pianist on a tour of venues through the 1960s American South.",
         "Language": "English",
         "Budget": 17016034
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4503,6 +5441,10 @@
           "GenreName": "western"
         }
       ],
+      "Director": {
+        "Name": "Clint Eastwood",
+        "BirthYear": 1967
+      },
       "Actors": [
         {
           "Name": "Clint Eastwood",
@@ -4521,6 +5463,9 @@
         "Synopsis": "Retired Old West gunslinger William Munny reluctantly takes on one last job, with the help of his old partner Ned Logan and a young man, The \"Schofield Kid.\"",
         "Language": "English",
         "Budget": 20233559
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4535,6 +5480,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Martin Scorsese",
+        "BirthYear": 1946
+      },
       "Actors": [
         {
           "Name": "Robert De Niro",
@@ -4553,6 +5502,9 @@
         "Synopsis": "A tale of greed, deception, money, power, and murder occur between two best friends: a mafia enforcer and a casino executive compete against each other over a gambling empire, and over a fast-living and fast-loving socialite.",
         "Language": "English",
         "Budget": 8502475
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4567,6 +5519,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Stanley Kramer",
+        "BirthYear": 1936
+      },
       "Actors": [
         {
           "Name": "Spencer Tracy",
@@ -4585,6 +5541,9 @@
         "Synopsis": "In 1948, an American court in occupied Germany tries four Nazis judged for war crimes.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4602,6 +5561,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Guillermo del Toro",
+        "BirthYear": 1981
+      },
       "Actors": [
         {
           "Name": "Ivana Baquero",
@@ -4620,6 +5583,9 @@
         "Synopsis": "In the Falangist Spain of 1944, the bookish young stepdaughter of a sadistic army officer escapes into an eerie but captivating fantasy world.",
         "Language": "Spanish",
         "Budget": 7529276
+      },
+      "Country": {
+        "CountryName": "Mexico"
       }
     },
     {
@@ -4637,6 +5603,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Akira Kurosawa",
+        "BirthYear": 1920
+      },
       "Actors": [
         {
           "Name": "Tatsuya Nakadai",
@@ -4655,6 +5625,9 @@
         "Synopsis": "In Medieval Japan, an elderly warlord retires, handing over his empire to his three sons. However, he vastly underestimates how the new-found power will corrupt them and cause them to turn on each other...and him.",
         "Language": "Japanese",
         "Budget": 827150
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -4669,6 +5642,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Ron Howard",
+        "BirthYear": 1976
+      },
       "Actors": [
         {
           "Name": "Russell Crowe",
@@ -4687,6 +5664,9 @@
         "Synopsis": "After John Nash, a brilliant but asocial mathematician, accepts secret work in cryptography, his life takes a turn for the nightmarish.",
         "Language": "English",
         "Budget": 34148468
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4704,6 +5684,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "M. Night Shyamalan",
+        "BirthYear": 1974
+      },
       "Actors": [
         {
           "Name": "Bruce Willis",
@@ -4722,6 +5706,9 @@
         "Synopsis": "A frightened, withdrawn Philadelphia boy who communicates with spirits seeks the help of a disheartened child psychologist.",
         "Language": "English",
         "Budget": 58701258
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4739,6 +5726,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Terry Gilliam, Terry Jones",
+        "BirthYear": 1950
+      },
       "Actors": [
         {
           "Name": "Graham Chapman",
@@ -4757,6 +5748,9 @@
         "Synopsis": "King Arthur and his Knights of the Round Table embark on a surreal, low-budget search for the Holy Grail, encountering many, very silly obstacles.",
         "Language": "English",
         "Budget": 365539
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -4768,6 +5762,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Paul Thomas Anderson",
+        "BirthYear": 1982
+      },
       "Actors": [
         {
           "Name": "Daniel Day-Lewis",
@@ -4786,6 +5784,9 @@
         "Synopsis": "A story of family, religion, hatred, oil and madness, focusing on a turn-of-the-century prospector in the early days of the business.",
         "Language": "English",
         "Budget": 8044502
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4800,6 +5801,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Peter Weir",
+        "BirthYear": 1959
+      },
       "Actors": [
         {
           "Name": "Jim Carrey",
@@ -4818,6 +5823,9 @@
         "Synopsis": "An insurance salesman discovers his whole life is actually a reality TV show.",
         "Language": "English",
         "Budget": 25123640
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4835,6 +5843,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Akira Kurosawa",
+        "BirthYear": 1920
+      },
       "Actors": [
         {
           "Name": "Toshir\u00f4 Mifune",
@@ -4853,6 +5865,9 @@
         "Synopsis": "A crafty ronin comes to a town divided by two criminal gangs and decides to play them against each other to free the town.",
         "Language": "Japanese",
         "Budget": 9361
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -4870,6 +5885,10 @@
           "GenreName": "western"
         }
       ],
+      "Director": {
+        "Name": "John Huston",
+        "BirthYear": 1923
+      },
       "Actors": [
         {
           "Name": "Humphrey Bogart",
@@ -4888,6 +5907,9 @@
         "Synopsis": "Two down-on-their-luck Americans searching for work in 1920s Mexico convince an old prospector to help them mine for gold in the Sierra Madre Mountains.",
         "Language": "English",
         "Budget": 1002800
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4902,6 +5924,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Martin Scorsese",
+        "BirthYear": 1946
+      },
       "Actors": [
         {
           "Name": "Leonardo DiCaprio",
@@ -4920,6 +5946,9 @@
         "Synopsis": "In 1954, a U.S. Marshal investigates the disappearance of a murderer who escaped from a hospital for the criminally insane.",
         "Language": "English",
         "Budget": 25602586
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4937,6 +5966,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "John Sturges",
+        "BirthYear": 1938
+      },
       "Actors": [
         {
           "Name": "Steve McQueen",
@@ -4955,6 +5988,9 @@
         "Synopsis": "Allied prisoners of war plan for several hundred of their number to escape from a German camp during World War II.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -4972,6 +6008,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Akira Kurosawa",
+        "BirthYear": 1920
+      },
       "Actors": [
         {
           "Name": "Toshir\u00f4 Mifune",
@@ -4990,6 +6030,9 @@
         "Synopsis": "The rape of a bride and the murder of her samurai husband are recalled from the perspectives of a bandit, the bride, the samurai's ghost and a woodcutter.",
         "Language": "Japanese",
         "Budget": 9361
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -5007,6 +6050,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Steven Spielberg",
+        "BirthYear": 1945
+      },
       "Actors": [
         {
           "Name": "Sam Neill",
@@ -5025,6 +6072,9 @@
         "Synopsis": "A pragmatic paleontologist touring an almost complete theme park on an island in Central America is tasked with protecting a couple of kids after a power failure causes the park's cloned dinosaurs to run loose.",
         "Language": "English",
         "Budget": 80842944
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5042,6 +6092,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Quentin Tarantino",
+        "BirthYear": 1962
+      },
       "Actors": [
         {
           "Name": "Uma Thurman",
@@ -5060,6 +6114,9 @@
         "Synopsis": "After awakening from a four-year coma, a former assassin wreaks vengeance on the team of assassins who betrayed her.",
         "Language": "English",
         "Budget": 14019809
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5077,6 +6134,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Ethan Coen, Joel Coen",
+        "BirthYear": 1982
+      },
       "Actors": [
         {
           "Name": "Tommy Lee Jones",
@@ -5095,6 +6156,9 @@
         "Synopsis": "Violence and mayhem ensue after a hunter stumbles upon a drug deal gone wrong and more than two million dollars in cash near the Rio Grande.",
         "Language": "English",
         "Budget": 14856725
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5112,6 +6176,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Andrew Stanton, Lee Unkrich",
+        "BirthYear": 1978
+      },
       "Actors": [
         {
           "Name": "Albert Brooks",
@@ -5130,6 +6198,9 @@
         "Synopsis": "After his son is captured in the Great Barrier Reef and taken to Sydney, a timid clownfish sets out on a journey to bring him home.",
         "Language": "English",
         "Budget": 76168652
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5147,6 +6218,10 @@
           "GenreName": "sport"
         }
       ],
+      "Director": {
+        "Name": "Martin Scorsese",
+        "BirthYear": 1946
+      },
       "Actors": [
         {
           "Name": "Robert De Niro",
@@ -5165,6 +6240,9 @@
         "Synopsis": "The life of boxer Jake LaMotta, whose violence and temper that led him to the top in the ring destroyed his life outside of it.",
         "Language": "English",
         "Budget": 4676797
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5182,6 +6260,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "James McTeigue",
+        "BirthYear": 1980
+      },
       "Actors": [
         {
           "Name": "Hugo Weaving",
@@ -5200,6 +6282,9 @@
         "Synopsis": "In a future British tyranny, a shadowy freedom fighter, known only by the alias of \"V,\" plots to overthrow it with the help of a young woman.",
         "Language": "English",
         "Budget": 14102207
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5214,6 +6299,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "David Lynch",
+        "BirthYear": 1955
+      },
       "Actors": [
         {
           "Name": "Anthony Hopkins",
@@ -5232,6 +6321,9 @@
         "Synopsis": "A Victorian surgeon rescues a heavily disfigured man who is mistreated while scraping a living as a side-show freak. Behind his monstrous fa\u00e7ade, there is revealed a person of kindness, intelligence and sophistication.",
         "Language": "English",
         "Budget": 5202172
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5249,6 +6341,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Victor Fleming, George Cukor, Sam Wood",
+        "BirthYear": 1914
+      },
       "Actors": [
         {
           "Name": "Clark Gable",
@@ -5267,6 +6363,9 @@
         "Synopsis": "The manipulative daughter of a Georgia plantation owner conducts a turbulent romance with a roguish profiteer during the American Civil War and Reconstruction periods.",
         "Language": "English",
         "Budget": 40176438
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5284,6 +6383,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Roman Polanski",
+        "BirthYear": 1944
+      },
       "Actors": [
         {
           "Name": "Jack Nicholson",
@@ -5302,6 +6405,9 @@
         "Synopsis": "A private detective hired to expose an adulterer in 1930s Los Angeles finds himself caught up in a web of deceit, corruption, and murder.",
         "Language": "English",
         "Budget": 5840000
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5319,6 +6425,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Pete Docter, Ronnie Del Carmen",
+        "BirthYear": 1990
+      },
       "Actors": [
         {
           "Name": "Amy Poehler",
@@ -5337,6 +6447,9 @@
         "Synopsis": "After young Riley is uprooted from her Midwest life and moved to San Francisco, her emotions - Joy, Fear, Anger, Disgust and Sadness - conflict on how best to navigate a new city, house, and school.",
         "Language": "English",
         "Budget": 71384342
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5354,6 +6467,10 @@
           "GenreName": "crime"
         }
       ],
+      "Director": {
+        "Name": "Guy Ritchie",
+        "BirthYear": 1968
+      },
       "Actors": [
         {
           "Name": "Jason Flemyng",
@@ -5372,6 +6489,9 @@
         "Synopsis": "Eddy persuades his three pals to pool money for a vital poker game against a powerful local mobster, Hatchet Harry. Eddy loses, after which Harry gives him a week to pay back 500,000 pounds.",
         "Language": "English",
         "Budget": 750785
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -5389,6 +6509,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "John Carpenter",
+        "BirthYear": 1957
+      },
       "Actors": [
         {
           "Name": "Kurt Russell",
@@ -5407,6 +6531,9 @@
         "Synopsis": "A research team in Antarctica is hunted by a shape-shifting alien that assumes the appearance of its victims.",
         "Language": "English",
         "Budget": 3925952
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5421,6 +6548,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Alfred Hitchcock",
+        "BirthYear": 1910
+      },
       "Actors": [
         {
           "Name": "Ray Milland",
@@ -5439,6 +6570,9 @@
         "Synopsis": "A former tennis star arranges the murder of his adulterous wife.",
         "Language": "English",
         "Budget": 4969
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5456,6 +6590,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Juan Jos\u00e9 Campanella",
+        "BirthYear": 1984
+      },
       "Actors": [
         {
           "Name": "Ricardo Dar\u00edn",
@@ -5474,6 +6612,9 @@
         "Synopsis": "A retired legal counselor writes a novel hoping to find closure for one of his past unresolved homicide cases and for his unreciprocated love with his superior - both of which still haunt him decades later.",
         "Language": "Spanish",
         "Budget": 1278287
+      },
+      "Country": {
+        "CountryName": "Argentina"
       }
     },
     {
@@ -5491,6 +6632,10 @@
           "GenreName": "family"
         }
       ],
+      "Director": {
+        "Name": "Hayao Miyazaki",
+        "BirthYear": 1958
+      },
       "Actors": [
         {
           "Name": "Chieko Baish\u00f4",
@@ -5509,6 +6654,9 @@
         "Synopsis": "When an unconfident young woman is cursed with an old body by a spiteful witch, her only chance of breaking the spell lies with a self-indulgent yet insecure young wizard and his companions in his legged, walking castle.",
         "Language": "Japanese",
         "Budget": 1115348
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -5526,6 +6674,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "David Lean",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "William Holden",
@@ -5544,6 +6696,9 @@
         "Synopsis": "British POWs are forced to build a railway bridge across the river Kwai for their Japanese captors in occupied Burma, not knowing that the allied forces are planning a daring commando raid through the jungle to destroy it.",
         "Language": "English",
         "Budget": 5440000
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -5555,6 +6710,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Danny Boyle",
+        "BirthYear": 1971
+      },
       "Actors": [
         {
           "Name": "Ewan McGregor",
@@ -5573,6 +6732,9 @@
         "Synopsis": "Renton, deeply immersed in the Edinburgh drug scene, tries to clean up and get out, despite the allure of the drugs and influence of friends.",
         "Language": "English",
         "Budget": 3298216
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -5590,6 +6752,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Martin McDonagh",
+        "BirthYear": 1992
+      },
       "Actors": [
         {
           "Name": "Frances McDormand",
@@ -5608,6 +6774,9 @@
         "Synopsis": "A mother personally challenges the local authorities to solve her daughter's murder when they fail to catch the culprit.",
         "Language": "English",
         "Budget": 10902748
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -5625,6 +6794,10 @@
           "GenreName": "sport"
         }
       ],
+      "Director": {
+        "Name": "Gavin O'Connor",
+        "BirthYear": 1986
+      },
       "Actors": [
         {
           "Name": "Tom Hardy",
@@ -5643,6 +6816,9 @@
         "Synopsis": "The youngest son of an alcoholic former boxer returns home, where he's trained by his father for competition in a mixed martial arts tournament - a path that puts the fighter on a collision course with his estranged, older brother.",
         "Language": "English",
         "Budget": 2731423
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5654,6 +6830,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Clint Eastwood",
+        "BirthYear": 1967
+      },
       "Actors": [
         {
           "Name": "Clint Eastwood",
@@ -5672,6 +6852,9 @@
         "Synopsis": "Disgruntled Korean War veteran Walt Kowalski sets out to reform his neighbor, Thao Lor, a Hmong teenager who tried to steal Kowalski's prized possession: a 1972 Gran Torino.",
         "Language": "English",
         "Budget": 29619060
+      },
+      "Country": {
+        "CountryName": "Germany"
       }
     },
     {
@@ -5686,6 +6869,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Joel Coen, Ethan Coen",
+        "BirthYear": 1968
+      },
       "Actors": [
         {
           "Name": "William H. Macy",
@@ -5704,6 +6891,9 @@
         "Synopsis": "Minnesota car salesman Jerry Lundegaard's inept crime falls apart due to his and his henchmen's bungling and the persistent police work of the quite pregnant Marge Gunderson.",
         "Language": "English",
         "Budget": 4922395
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5721,6 +6911,10 @@
           "GenreName": "family"
         }
       ],
+      "Director": {
+        "Name": "Hayao Miyazaki",
+        "BirthYear": 1958
+      },
       "Actors": [
         {
           "Name": "Hitoshi Takagi",
@@ -5739,6 +6933,9 @@
         "Synopsis": "When two girls move to the country to be near their ailing mother, they have adventures with the wondrous forest spirits who live nearby.",
         "Language": "Japanese",
         "Budget": 450042
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -5756,6 +6953,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Denis Villeneuve",
+        "BirthYear": 1983
+      },
       "Actors": [
         {
           "Name": "Hugh Jackman",
@@ -5774,6 +6975,9 @@
         "Synopsis": "When Keller Dover's daughter and her friend go missing, he takes matters into his own hands as the police pursue multiple leads and the pressure mounts.",
         "Language": "English",
         "Budget": 12200460
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5788,6 +6992,10 @@
           "GenreName": "sport"
         }
       ],
+      "Director": {
+        "Name": "Clint Eastwood",
+        "BirthYear": 1967
+      },
       "Actors": [
         {
           "Name": "Hilary Swank",
@@ -5806,6 +7014,9 @@
         "Synopsis": "A determined woman works with a hardened boxing trainer to become a professional.",
         "Language": "English",
         "Budget": 20098440
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5823,6 +7034,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "Ridley Scott",
+        "BirthYear": 1949
+      },
       "Actors": [
         {
           "Name": "Harrison Ford",
@@ -5841,6 +7056,9 @@
         "Synopsis": "A blade runner must pursue and terminate four replicants who stole a ship in space, and have returned to Earth to find their creator.",
         "Language": "Low German",
         "Budget": 6582897
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5858,6 +7076,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Steven Spielberg",
+        "BirthYear": 1945
+      },
       "Actors": [
         {
           "Name": "Leonardo DiCaprio",
@@ -5876,6 +7098,9 @@
         "Synopsis": "Barely 21 yet, Frank is a skilled forger who has passed as a doctor, lawyer and pilot. FBI agent Carl becomes obsessed with tracking down the con man, who only revels in the pursuit.",
         "Language": "English",
         "Budget": 32923070
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5893,6 +7118,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Charles Chaplin",
+        "BirthYear": 1891
+      },
       "Actors": [
         {
           "Name": "Charles Chaplin",
@@ -5911,6 +7140,9 @@
         "Synopsis": "A prospector goes to the Klondike during the 1890s gold rush in hopes of making his fortune, and is smitten with a girl he sees in a dance hall.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5928,6 +7160,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Elia Kazan",
+        "BirthYear": 1929
+      },
       "Actors": [
         {
           "Name": "Marlon Brando",
@@ -5946,6 +7182,9 @@
         "Synopsis": "An ex-prize fighter turned New Jersey longshoreman struggles to stand up to his corrupt union bosses, including his older brother, as he starts to connect with the grieving sister of one of the syndicate's victims.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -5963,6 +7202,10 @@
           "GenreName": "sport"
         }
       ],
+      "Director": {
+        "Name": "Majid Majidi",
+        "BirthYear": 1972
+      },
       "Actors": [
         {
           "Name": "Mohammad Amir Naji",
@@ -5981,6 +7224,9 @@
         "Synopsis": "After a boy loses his sister's pair of shoes, he goes on a series of adventures in order to find them. When he can't, he tries a new way to \"win\" a new pair.",
         "Language": "Persian",
         "Budget": 186786
+      },
+      "Country": {
+        "CountryName": "Iran"
       }
     },
     {
@@ -5998,6 +7244,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "David Yates",
+        "BirthYear": 1986
+      },
       "Actors": [
         {
           "Name": "Daniel Radcliffe",
@@ -6016,6 +7266,9 @@
         "Synopsis": "Harry, Ron, and Hermione search for Voldemort's remaining Horcruxes in their effort to destroy the Dark Lord as the final battle rages on at Hogwarts.",
         "Language": "English",
         "Budget": 76289517
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -6033,6 +7286,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Carol Reed",
+        "BirthYear": 1924
+      },
       "Actors": [
         {
           "Name": "Orson Welles",
@@ -6051,6 +7308,9 @@
         "Synopsis": "Pulp novelist Holly Martins travels to shadowy, postwar Vienna, only to find himself investigating the mysterious death of an old friend, Harry Lime.",
         "Language": "English",
         "Budget": 213472
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -6068,6 +7328,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "David Fincher",
+        "BirthYear": 1965
+      },
       "Actors": [
         {
           "Name": "Ben Affleck",
@@ -6086,6 +7350,9 @@
         "Synopsis": "With his wife's disappearance having become the focus of an intense media circus, a man sees the spotlight turned on him when it's suspected that he may not be innocent.",
         "Language": "English",
         "Budget": 33553437
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6103,6 +7370,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "Steve McQueen",
+        "BirthYear": 1988
+      },
       "Actors": [
         {
           "Name": "Chiwetel Ejiofor",
@@ -6121,6 +7392,9 @@
         "Synopsis": "In the antebellum United States, Solomon Northup, a free black man from upstate New York, is abducted and sold into slavery.",
         "Language": "English",
         "Budget": 11334398
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6138,6 +7412,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "William Wyler",
+        "BirthYear": 1916
+      },
       "Actors": [
         {
           "Name": "Charlton Heston",
@@ -6156,6 +7434,9 @@
         "Synopsis": "After a Jewish prince is betrayed and sent into slavery by a Roman friend in 1st-century Jerusalem, he regains his freedom and comes back for revenge.",
         "Language": "English",
         "Budget": 14886540
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6173,6 +7454,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Clyde Bruckman, Buster Keaton",
+        "BirthYear": 1901
+      },
       "Actors": [
         {
           "Name": "Buster Keaton",
@@ -6191,6 +7476,9 @@
         "Synopsis": "After being rejected by the Confederate military, not realizing it was due to his crucial civilian role, an engineer must single-handedly recapture his beloved locomotive after it is seized by Union spies and return it through enemy ",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6205,6 +7493,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Michael Cimino",
+        "BirthYear": 1953
+      },
       "Actors": [
         {
           "Name": "Robert De Niro",
@@ -6223,6 +7515,9 @@
         "Synopsis": "An in-depth examination of the ways in which the Vietnam War impacts and disrupts the lives of several friends in a small steel mill town in Pennsylvania.",
         "Language": "English",
         "Budget": 9795865
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6237,6 +7532,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Richard Linklater",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Ethan Hawke",
@@ -6255,6 +7554,9 @@
         "Synopsis": "A young man and woman meet on a train in Europe, and wind up spending one evening together in Vienna. Unfortunately, both know that this will probably be their only night together.",
         "Language": "English",
         "Budget": 1107081
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6269,6 +7571,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Ingmar Bergman",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Victor Sj\u00f6str\u00f6m",
@@ -6287,6 +7593,9 @@
         "Synopsis": "After living a life marked by coldness, an aging professor is forced to confront the emptiness of his existence.",
         "Language": "Swedish",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "Sweden"
       }
     },
     {
@@ -6304,6 +7613,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Jim Sheridan",
+        "BirthYear": 1968
+      },
       "Actors": [
         {
           "Name": "Daniel Day-Lewis",
@@ -6322,6 +7635,9 @@
         "Synopsis": "A man's coerced confession to an I.R.A. bombing he did not commit results in the imprisonment of his father as well. An English lawyer fights to free them.",
         "Language": "English",
         "Budget": 5019372
+      },
+      "Country": {
+        "CountryName": "Ireland"
       }
     },
     {
@@ -6339,6 +7655,10 @@
           "GenreName": "crime"
         }
       ],
+      "Director": {
+        "Name": "Wes Anderson",
+        "BirthYear": 1989
+      },
       "Actors": [
         {
           "Name": "Ralph Fiennes",
@@ -6357,6 +7677,9 @@
         "Synopsis": "A writer encounters the owner of an aging high-class hotel, who tells him of his early years serving as a lobby boy in the hotel's glorious years under an exceptional concierge.",
         "Language": "English",
         "Budget": 11860264
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6371,6 +7694,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Frank Capra",
+        "BirthYear": 1904
+      },
       "Actors": [
         {
           "Name": "James Stewart",
@@ -6389,6 +7716,9 @@
         "Synopsis": "A naive youth leader is appointed to fill a vacancy in the U.S. Senate. His idealistic plans promptly collide with corruption at home and subterfuge from his hero in Washington, but he tries to forge ahead despite attacks on his char",
         "Language": "English",
         "Budget": 28947
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6403,6 +7733,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Lenny Abrahamson",
+        "BirthYear": 1990
+      },
       "Actors": [
         {
           "Name": "Brie Larson",
@@ -6421,6 +7755,9 @@
         "Synopsis": "Held captive for 7 years in an enclosed space, a woman and her young son finally gain their freedom, allowing the boy to experience the outside world for the first time.",
         "Language": "English",
         "Budget": 2935530
+      },
+      "Country": {
+        "CountryName": "Ireland"
       }
     },
     {
@@ -6438,6 +7775,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "Mel Gibson",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Andrew Garfield",
@@ -6456,6 +7797,9 @@
         "Synopsis": "World War II American Army Medic Desmond T. Doss, who served during the Battle of Okinawa, refuses to kill people and becomes the first man in American history to receive the Medal of Honor without firing a shot.",
         "Language": "English",
         "Budget": 13441923
+      },
+      "Country": {
+        "CountryName": "Australia"
       }
     },
     {
@@ -6473,6 +7817,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Buster Keaton",
+        "BirthYear": 1899
+      },
       "Actors": [
         {
           "Name": "Buster Keaton",
@@ -6491,6 +7839,9 @@
         "Synopsis": "A film projectionist longs to be a detective, and puts his meagre skills to work when he is framed by a rival for stealing his girlfriend's father's pocketwatch.",
         "Language": "None",
         "Budget": 195475
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6502,6 +7853,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Satyajit Ray",
+        "BirthYear": 1930
+      },
       "Actors": [
         {
           "Name": "Kanu Bannerjee",
@@ -6520,6 +7875,9 @@
         "Synopsis": "Impoverished priest Harihar Ray, dreaming of a better life for himself and his family, leaves his rural Bengal village in search of work.",
         "Language": "Bengali",
         "Budget": 26848
+      },
+      "Country": {
+        "CountryName": "India"
       }
     },
     {
@@ -6537,6 +7895,10 @@
           "GenreName": "adventure"
         }
       ],
+      "Director": {
+        "Name": "Dean DeBlois, Chris Sanders",
+        "BirthYear": 1985
+      },
       "Actors": [
         {
           "Name": "Jay Baruchel",
@@ -6555,6 +7917,9 @@
         "Synopsis": "A hapless young Viking who aspires to hunt dragons becomes the unlikely friend of a young dragon himself, and learns there may be more to the creatures than he assumed.",
         "Language": "English",
         "Budget": 43516246
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6572,6 +7937,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Henri-Georges Clouzot",
+        "BirthYear": 1928
+      },
       "Actors": [
         {
           "Name": "Yves Montand",
@@ -6590,6 +7959,9 @@
         "Synopsis": "In a decrepit South American village, four men are hired to transport an urgent nitroglycerine shipment without the equipment that would make it safe.",
         "Language": "French",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "France"
       }
     },
     {
@@ -6607,6 +7979,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "Stanley Kubrick",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Ryan O'Neal",
@@ -6625,6 +8001,9 @@
         "Synopsis": "An Irish rogue wins the heart of a rich widow and assumes her dead husband's aristocratic position in 18th-century England.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -6642,6 +8021,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Bong Joon Ho",
+        "BirthYear": 1973
+      },
       "Actors": [
         {
           "Name": "Kang-ho Song",
@@ -6660,6 +8043,9 @@
         "Synopsis": "In a small Korean province in 1986, two detectives struggle with the case of multiple young women being found raped and murdered by an unknown culprit.",
         "Language": "Korean",
         "Budget": 3071
+      },
+      "Country": {
+        "CountryName": "South Korea"
       }
     },
     {
@@ -6677,6 +8063,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "Ingmar Bergman",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Max von Sydow",
@@ -6695,6 +8085,9 @@
         "Synopsis": "A knight returning to Sweden after the Crusades seeks answers about life, death, and the existence of God as he plays chess against the Grim Reaper during the Black Plague.",
         "Language": "Swedish",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "Sweden"
       }
     },
     {
@@ -6712,6 +8105,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Sergio Pablos, Carlos Mart\u00ednez L\u00f3pez",
+        "BirthYear": 1994
+      },
       "Actors": [
         {
           "Name": "Jason Schwartzman",
@@ -6730,6 +8127,9 @@
         "Synopsis": "A simple act of kindness always sparks another, even in a frozen, faraway place. When Smeerensburg's new postman, Jesper, befriends toymaker Klaus, their gifts melt an age-old feud and deliver a sleigh full of holiday traditions.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "Spain"
       }
     },
     {
@@ -6747,6 +8147,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "George Miller",
+        "BirthYear": 1990
+      },
       "Actors": [
         {
           "Name": "Tom Hardy",
@@ -6765,6 +8169,9 @@
         "Synopsis": "In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search for her homeland with the aid of a group of female prisoners, a psychotic worshiper, and a drifter named Max.",
         "Language": "English",
         "Budget": 30821812
+      },
+      "Country": {
+        "CountryName": "Australia"
       }
     },
     {
@@ -6779,6 +8186,10 @@
           "GenreName": "crime"
         }
       ],
+      "Director": {
+        "Name": "Joel Coen, Ethan Coen",
+        "BirthYear": 1968
+      },
       "Actors": [
         {
           "Name": "Jeff Bridges",
@@ -6797,6 +8208,9 @@
         "Synopsis": "Ultimate L.A. slacker Jeff \"The Dude\" Lebowski, mistaken for a millionaire of the same name, seeks restitution for a rug ruined by debt collectors, enlisting his bowling buddies for help while trying to find the millionaire's missing",
         "Language": "English",
         "Budget": 3650891
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6814,6 +8228,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Dami\u00e1n Szifron",
+        "BirthYear": 1989
+      },
       "Actors": [
         {
           "Name": "Dar\u00edo Grandinetti",
@@ -6832,6 +8250,9 @@
         "Synopsis": "Six short stories that explore the extremities of human behavior involving people in distress.",
         "Language": "Spanish",
         "Budget": 621306
+      },
+      "Country": {
+        "CountryName": "Argentina"
       }
     },
     {
@@ -6849,6 +8270,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Pete Docter, David Silverman, Lee Unkrich",
+        "BirthYear": 1976
+      },
       "Actors": [
         {
           "Name": "Billy Crystal",
@@ -6867,6 +8292,9 @@
         "Synopsis": "In order to power the city, monsters have to scare children so that they scream. However, the children are toxic to the monsters, and after a child gets through, two monsters realize things may not be what they think.",
         "Language": "English",
         "Budget": 58128451
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6884,6 +8312,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Adam Elliot",
+        "BirthYear": 1984
+      },
       "Actors": [
         {
           "Name": "Toni Collette",
@@ -6902,6 +8334,9 @@
         "Synopsis": "A tale of friendship between two unlikely pen pals: Mary, a lonely, eight-year-old girl living in the suburbs of Melbourne, and Max, a forty-four-year old, severely obese man living in New York.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "Australia"
       }
     },
     {
@@ -6916,6 +8351,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Steven Spielberg",
+        "BirthYear": 1945
+      },
       "Actors": [
         {
           "Name": "Roy Scheider",
@@ -6934,6 +8373,9 @@
         "Synopsis": "When a killer shark unleashes chaos on a beach community off Long Island, it's up to a local sheriff, a marine biologist, and an old seafarer to hunt the beast down.",
         "Language": "English",
         "Budget": 52151660
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -6951,6 +8393,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "Carl Theodor Dreyer",
+        "BirthYear": 1903
+      },
       "Actors": [
         {
           "Name": "Maria Falconetti",
@@ -6969,6 +8415,9 @@
         "Synopsis": "In 1431, Jeanne d'Arc is placed on trial on charges of heresy. The ecclesiastical jurists attempt to force Jeanne to recant her claims of holy visions.",
         "Language": "None",
         "Budget": 4375
+      },
+      "Country": {
+        "CountryName": "France"
       }
     },
     {
@@ -6986,6 +8435,10 @@
           "GenreName": "history"
         }
       ],
+      "Director": {
+        "Name": "Terry George",
+        "BirthYear": 1979
+      },
       "Actors": [
         {
           "Name": "Don Cheadle",
@@ -7004,6 +8457,9 @@
         "Synopsis": "Paul Rusesabagina, a hotel manager, houses over a thousand Tutsi refugees during their struggle against the Hutu militia in Rwanda, Africa.",
         "Language": "English",
         "Budget": 4706178
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -7018,6 +8474,10 @@
           "GenreName": "sport"
         }
       ],
+      "Director": {
+        "Name": "John G. Avildsen",
+        "BirthYear": 1951
+      },
       "Actors": [
         {
           "Name": "Sylvester Stallone",
@@ -7036,6 +8496,9 @@
         "Synopsis": "A small-time Philadelphia boxer gets a supremely rare chance to fight the world heavyweight champion in a bout in which he strives to go the distance for his self-respect.",
         "Language": "English",
         "Budget": 23447029
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7050,6 +8513,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Peter Weir",
+        "BirthYear": 1959
+      },
       "Actors": [
         {
           "Name": "Robin Williams",
@@ -7068,6 +8535,9 @@
         "Synopsis": "Maverick teacher John Keating uses poetry to embolden his boarding school students to new heights of self-expression.",
         "Language": "English",
         "Budget": 19172023
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7079,6 +8549,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Yasujir\u00f4 Ozu",
+        "BirthYear": 1928
+      },
       "Actors": [
         {
           "Name": "Chish\u00fb Ry\u00fb",
@@ -7097,6 +8571,9 @@
         "Synopsis": "An old couple visit their children and grandchildren in the city, but receive little attention.",
         "Language": "Japanese",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "Japan"
       }
     },
     {
@@ -7111,6 +8588,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Oliver Stone",
+        "BirthYear": 1961
+      },
       "Actors": [
         {
           "Name": "Charlie Sheen",
@@ -7129,6 +8610,9 @@
         "Synopsis": "Chris Taylor, a neophyte recruit in Vietnam, finds himself caught in a battle of wills between two sergeants, one good and the other evil. A shrewd examination of the brutality of war and the duality of man in conflict.",
         "Language": "English",
         "Budget": 27706113
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7146,6 +8630,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "James Mangold",
+        "BirthYear": 1987
+      },
       "Actors": [
         {
           "Name": "Matt Damon",
@@ -7164,6 +8652,9 @@
         "Synopsis": "American car designer Carroll Shelby and driver Ken Miles battle corporate interference and the laws of physics to build a revolutionary race car for Ford in order to defeat Ferrari at the 24 Hours of Le Mans in 1966.",
         "Language": "English",
         "Budget": 23524871
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7178,6 +8669,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "James Cameron",
+        "BirthYear": 1954
+      },
       "Actors": [
         {
           "Name": "Arnold Schwarzenegger",
@@ -7196,6 +8691,9 @@
         "Synopsis": "A human soldier is sent from 2029 to 1984 to stop an almost indestructible cyborg killing machine, sent from the same year, which has been programmed to execute a young woman whose unborn son is the key to humanity's future salvation",
         "Language": "English",
         "Budget": 7674240
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -7210,6 +8708,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Rob Reiner",
+        "BirthYear": 1961
+      },
       "Actors": [
         {
           "Name": "Wil Wheaton",
@@ -7228,6 +8730,9 @@
         "Synopsis": "After the death of one of his friends, a writer recounts a childhood journey with his friends to find the body of a missing boy.",
         "Language": "English",
         "Budget": 10457482
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7245,6 +8750,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Ron Howard",
+        "BirthYear": 1976
+      },
       "Actors": [
         {
           "Name": "Daniel Br\u00fchl",
@@ -7263,6 +8772,9 @@
         "Synopsis": "The merciless 1970s rivalry between Formula One rivals James Hunt and Niki Lauda.",
         "Language": "English",
         "Budget": 5389524
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -7280,6 +8792,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Sean Penn",
+        "BirthYear": 1982
+      },
       "Actors": [
         {
           "Name": "Emile Hirsch",
@@ -7298,6 +8814,9 @@
         "Synopsis": "After graduating from Emory University, top student and athlete Christopher McCandless abandons his possessions, gives his entire $24,000 savings account to charity and hitchhikes to Alaska to live in the wilderness. Along the way, C",
         "Language": "English",
         "Budget": 3670871
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7315,6 +8834,10 @@
           "GenreName": "sci-fi"
         }
       ],
+      "Director": {
+        "Name": "James Mangold",
+        "BirthYear": 1987
+      },
       "Actors": [
         {
           "Name": "Hugh Jackman",
@@ -7333,6 +8856,9 @@
         "Synopsis": "In a future where mutants are nearly extinct, an elderly and weary Logan leads a quiet life. But when Laura, a mutant child pursued by scientists, comes to him for help, he must get her to safety.",
         "Language": "English",
         "Budget": 45255413
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7350,6 +8876,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Victor Fleming, George Cukor, Mervyn LeRoy",
+        "BirthYear": 1914
+      },
       "Actors": [
         {
           "Name": "Judy Garland",
@@ -7368,6 +8898,9 @@
         "Synopsis": "Young Dorothy Gale and her dog are swept away by a tornado from their Kansas farm to the magical Land of Oz, and embark on a quest with three new friends to see the Wizard, who can return her to her home and fulfill the others' wishe",
         "Language": "English",
         "Budget": 4933733
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7385,6 +8918,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Tom McCarthy",
+        "BirthYear": 1990
+      },
       "Actors": [
         {
           "Name": "Mark Ruffalo",
@@ -7403,6 +8940,9 @@
         "Synopsis": "The true story of how the Boston Globe uncovered the massive scandal of child molestation and cover-up within the local Catholic Archdiocese, shaking the entire Catholic Church to its core.",
         "Language": "English",
         "Budget": 9011155
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7414,6 +8954,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Sidney Lumet",
+        "BirthYear": 1932
+      },
       "Actors": [
         {
           "Name": "Faye Dunaway",
@@ -7432,6 +8976,9 @@
         "Synopsis": "A television network cynically exploits a deranged former anchor's ravings and revelations about the news media for its own profit, but finds that his message may be difficult to control.",
         "Language": "English",
         "Budget": 4737975
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7449,6 +8996,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Harold Ramis",
+        "BirthYear": 1968
+      },
       "Actors": [
         {
           "Name": "Bill Murray",
@@ -7467,6 +9018,9 @@
         "Synopsis": "A self-centered Pittsburgh weatherman finds himself inexplicably trapped in a small town as he lives the same day over and over again.",
         "Language": "English",
         "Budget": 14221592
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7484,6 +9038,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Brad Bird, Jan Pinkava",
+        "BirthYear": 1982
+      },
       "Actors": [
         {
           "Name": "Brad Garrett",
@@ -7502,6 +9060,9 @@
         "Synopsis": "A rat who can cook makes an unusual alliance with a young kitchen worker at a famous Paris restaurant.",
         "Language": "English",
         "Budget": 41289130
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7513,6 +9074,10 @@
           "GenreName": "horror"
         }
       ],
+      "Director": {
+        "Name": "William Friedkin",
+        "BirthYear": 1948
+      },
       "Actors": [
         {
           "Name": "Ellen Burstyn",
@@ -7531,6 +9096,9 @@
         "Synopsis": "When a 12-year-old girl is possessed by a mysterious entity, her mother seeks the help of two priests to save her.",
         "Language": "English",
         "Budget": 46601128
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7548,6 +9116,10 @@
           "GenreName": "family"
         }
       ],
+      "Director": {
+        "Name": "Lasse Hallstr\u00f6m",
+        "BirthYear": 1984
+      },
       "Actors": [
         {
           "Name": "Richard Gere",
@@ -7566,6 +9138,9 @@
         "Synopsis": "A college professor bonds with an abandoned dog he takes into his home.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -7583,6 +9158,10 @@
           "GenreName": "adventure"
         }
       ],
+      "Director": {
+        "Name": "Brad Bird",
+        "BirthYear": 1979
+      },
       "Actors": [
         {
           "Name": "Craig T. Nelson",
@@ -7601,6 +9180,9 @@
         "Synopsis": "A family of undercover superheroes, while trying to live the quiet suburban life, are forced into action to save the world.",
         "Language": "English",
         "Budget": 52288218
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7615,6 +9197,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Richard Linklater",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Ethan Hawke",
@@ -7633,6 +9219,9 @@
         "Synopsis": "Nine years after Jesse and Celine first met, they encounter each other again on the French leg of Jesse's book tour.",
         "Language": "English",
         "Budget": 1164129
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7650,6 +9239,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "William Wyler",
+        "BirthYear": 1916
+      },
       "Actors": [
         {
           "Name": "Myrna Loy",
@@ -7668,6 +9261,9 @@
         "Synopsis": "Three World War II veterans, two of them traumatized or disabled, return home to the American midwest to discover that they and their families have been irreparably changed.",
         "Language": "English",
         "Budget": 4730000
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7685,6 +9281,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Akira Kurosawa",
+        "BirthYear": 1920
+      },
       "Actors": [
         {
           "Name": "Maksim Munzuk",
@@ -7703,6 +9303,9 @@
         "Synopsis": "The Russian army sends an explorer on an expedition to the snowy Siberian wilderness where he makes friends with a seasoned local hunter.",
         "Language": "Russian",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "Soviet Union"
       }
     },
     {
@@ -7720,6 +9323,10 @@
           "GenreName": "mystery"
         }
       ],
+      "Director": {
+        "Name": "Alfred Hitchcock",
+        "BirthYear": 1910
+      },
       "Actors": [
         {
           "Name": "Laurence Olivier",
@@ -7738,6 +9345,9 @@
         "Synopsis": "A self-conscious woman juggles adjusting to her new role as an aristocrat's wife and avoiding being intimidated by his first wife's spectral presence.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7752,6 +9362,10 @@
           "GenreName": "family"
         }
       ],
+      "Director": {
+        "Name": "Cagan Irmak",
+        "BirthYear": 1980
+      },
       "Actors": [
         {
           "Name": "Eser Sariyar",
@@ -7770,6 +9384,9 @@
         "Synopsis": "The family of a left-wing journalist is torn apart after the military coup of Turkey in 1980.",
         "Language": "Turkish",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "Turkey"
       }
     },
     {
@@ -7784,6 +9401,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Stuart Rosenberg",
+        "BirthYear": 1942
+      },
       "Actors": [
         {
           "Name": "Paul Newman",
@@ -7802,6 +9423,9 @@
         "Synopsis": "A laid back Southern man is sentenced to two years in a rural prison, but refuses to conform.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7813,6 +9437,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "John Ford",
+        "BirthYear": 1915
+      },
       "Actors": [
         {
           "Name": "Henry Fonda",
@@ -7831,6 +9459,9 @@
         "Synopsis": "An Oklahoma family driven off their farm by the poverty and hopelessness of the Dust Bowl joins the westward migration to California, suffering the misfortunes of the homeless in the Great Depression.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7845,6 +9476,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Gillo Pontecorvo",
+        "BirthYear": 1941
+      },
       "Actors": [
         {
           "Name": "Brahim Hadjadj",
@@ -7863,6 +9498,9 @@
         "Synopsis": "In the 1950s, fear and violence escalate as the people of Algiers fight for independence from the French government.",
         "Language": "Arabic",
         "Budget": 175958
+      },
+      "Country": {
+        "CountryName": "Italy"
       }
     },
     {
@@ -7880,6 +9518,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Gore Verbinski",
+        "BirthYear": 1978
+      },
       "Actors": [
         {
           "Name": "Johnny Depp",
@@ -7898,6 +9540,9 @@
         "Synopsis": "Blacksmith Will Turner teams up with eccentric pirate \"Captain\" Jack Sparrow to save his love, the governor's daughter, from Jack's former pirate allies, who are now undead.",
         "Language": "English",
         "Budget": 61082783
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7915,6 +9560,10 @@
           "GenreName": "war"
         }
       ],
+      "Director": {
+        "Name": "Ernst Lubitsch",
+        "BirthYear": 1917
+      },
       "Actors": [
         {
           "Name": "Carole Lombard",
@@ -7933,6 +9582,9 @@
         "Synopsis": "During the Nazi occupation of Poland, an acting troupe becomes embroiled in a Polish soldier's efforts to track down a German spy.",
         "Language": "English",
         "Budget": 654000
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -7947,6 +9599,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Alejandro G. I\u00f1\u00e1rritu",
+        "BirthYear": 1975
+      },
       "Actors": [
         {
           "Name": "Emilio Echevarr\u00eda",
@@ -7965,6 +9621,9 @@
         "Synopsis": "A horrific car accident connects three stories, each involving characters dealing with loss, regret, and life's harsh realities, all in the name of love.",
         "Language": "Spanish",
         "Budget": 1081693
+      },
+      "Country": {
+        "CountryName": "Mexico"
       }
     },
     {
@@ -7982,6 +9641,10 @@
           "GenreName": "family"
         }
       ],
+      "Director": {
+        "Name": "Robert Wise",
+        "BirthYear": 1940
+      },
       "Actors": [
         {
           "Name": "Julie Andrews",
@@ -8000,6 +9663,9 @@
         "Synopsis": "A young novitiate is sent by her convent in 1930s Austria to become a governess to the seven children of a widowed naval officer.",
         "Language": "English",
         "Budget": 31857507
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -8011,6 +9677,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Terry Jones",
+        "BirthYear": 1954
+      },
       "Actors": [
         {
           "Name": "Graham Chapman",
@@ -8029,6 +9699,9 @@
         "Synopsis": "Born on the original Christmas in the stable next door to Jesus Christ, Brian of Nazareth spends his life being mistaken for a messiah.",
         "Language": "English",
         "Budget": 4041324
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -8043,6 +9716,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Fran\u00e7ois Truffaut",
+        "BirthYear": 1934
+      },
       "Actors": [
         {
           "Name": "Jean-Pierre L\u00e9aud",
@@ -8061,6 +9738,9 @@
         "Synopsis": "A young boy, left without attention, delves into a life of petty crime.",
         "Language": "French",
         "Budget": 101
+      },
+      "Country": {
+        "CountryName": "France"
       }
     },
     {
@@ -8075,6 +9755,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Ingmar Bergman",
+        "BirthYear": 1927
+      },
       "Actors": [
         {
           "Name": "Bibi Andersson",
@@ -8093,6 +9777,9 @@
         "Synopsis": "A nurse is put in charge of a mute actress and finds that their personae are melding together.",
         "Language": "Swedish",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "Sweden"
       }
     },
     {
@@ -8107,6 +9794,10 @@
           "GenreName": "romance"
         }
       ],
+      "Director": {
+        "Name": "Frank Capra",
+        "BirthYear": 1904
+      },
       "Actors": [
         {
           "Name": "Clark Gable",
@@ -8125,6 +9816,9 @@
         "Synopsis": "A renegade reporter trailing a young runaway heiress for a big story joins her on a bus heading from Florida to New York, and they end up stuck with each other when the bus leaves them behind at one of the stops.",
         "Language": "English",
         "Budget": null
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -8139,6 +9833,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Mathieu Kassovitz",
+        "BirthYear": 1970
+      },
       "Actors": [
         {
           "Name": "Vincent Cassel",
@@ -8157,6 +9855,9 @@
         "Synopsis": "24 hours in the lives of three young men in the French suburbs the day after a violent riot.",
         "Language": "French",
         "Budget": 56171
+      },
+      "Country": {
+        "CountryName": "France"
       }
     },
     {
@@ -8174,6 +9875,10 @@
           "GenreName": "comedy"
         }
       ],
+      "Director": {
+        "Name": "Ron Clements, John Musker",
+        "BirthYear": 1967
+      },
       "Actors": [
         {
           "Name": "Scott Weinger",
@@ -8192,6 +9897,9 @@
         "Synopsis": "A kindhearted street urchin and a power-hungry Grand Vizier vie for a magic lamp that has the power to make their deepest wishes come true.",
         "Language": "English",
         "Budget": 43470043
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -8209,6 +9917,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Denis Villeneuve",
+        "BirthYear": 1983
+      },
       "Actors": [
         {
           "Name": "Timoth\u00e9e Chalamet",
@@ -8227,6 +9939,9 @@
         "Synopsis": "Feature adaptation of Frank Herbert's science fiction novel about the son of a noble family entrusted with the protection of the most valuable asset and most vital element in the galaxy.",
         "Language": "English",
         "Budget": 21637732
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -8244,6 +9959,10 @@
           "GenreName": "fantasy"
         }
       ],
+      "Director": {
+        "Name": "Gary Trousdale, Kirk Wise",
+        "BirthYear": 1966
+      },
       "Actors": [
         {
           "Name": "Paige O'Hara",
@@ -8262,6 +9981,9 @@
         "Synopsis": "A prince cursed to spend his days as a hideous monster sets out to regain his humanity by earning a young woman's love.",
         "Language": "English",
         "Budget": 43793524
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -8276,6 +9998,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Richard Attenborough",
+        "BirthYear": 1957
+      },
       "Actors": [
         {
           "Name": "Ben Kingsley",
@@ -8294,6 +10020,9 @@
         "Synopsis": "The life of the lawyer who became the famed leader of the Indian revolts against the British rule through his philosophy of nonviolent protest.",
         "Language": "English",
         "Budget": 10553577
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
       }
     },
     {
@@ -8305,6 +10034,10 @@
           "GenreName": "drama"
         }
       ],
+      "Director": {
+        "Name": "Tate Taylor",
+        "BirthYear": 1986
+      },
       "Actors": [
         {
           "Name": "Emma Stone",
@@ -8323,6 +10056,9 @@
         "Synopsis": "An aspiring author during the civil rights movement of the 1960s decides to write a book detailing the African American maids' point of view on the white families for which they work, and the hardships they go through on a daily basi",
         "Language": "English",
         "Budget": 33941622
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     },
     {
@@ -8340,6 +10076,10 @@
           "GenreName": "thriller"
         }
       ],
+      "Director": {
+        "Name": "Park Chan-wook",
+        "BirthYear": 1978
+      },
       "Actors": [
         {
           "Name": "Kim Min-hee",
@@ -8358,6 +10098,9 @@
         "Synopsis": "A woman is hired as a handmaiden to a Japanese heiress, but secretly she is involved in a plot to defraud her.",
         "Language": "Korean",
         "Budget": 401357
+      },
+      "Country": {
+        "CountryName": "South Korea"
       }
     },
     {
@@ -8375,6 +10118,10 @@
           "GenreName": "western"
         }
       ],
+      "Director": {
+        "Name": "Kevin Costner",
+        "BirthYear": 1965
+      },
       "Actors": [
         {
           "Name": "Kevin Costner",
@@ -8393,6 +10140,9 @@
         "Synopsis": "Lieutenant John Dunbar, assigned to a remote western Civil War outpost, befriends wolves and Native Americans, making him an intolerable aberration in the military.",
         "Language": "English",
         "Budget": 36841769
+      },
+      "Country": {
+        "CountryName": "United States"
       }
     }
   ]

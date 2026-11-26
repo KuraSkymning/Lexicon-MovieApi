@@ -57,6 +57,45 @@ namespace MovieApi.Migrations
                     b.ToTable("Actor");
                 });
 
+            modelBuilder.Entity("MovieApi.Models.Country", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CountryName")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Country");
+                });
+
+            modelBuilder.Entity("MovieApi.Models.Director", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("BirthYear")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Director");
+                });
+
             modelBuilder.Entity("MovieApi.Models.Genre", b =>
                 {
                     b.Property<int>("Id")
@@ -83,6 +122,12 @@ namespace MovieApi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("CountryId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DirectorId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("Duration")
                         .HasColumnType("int");
 
@@ -95,6 +140,10 @@ namespace MovieApi.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CountryId");
+
+                    b.HasIndex("DirectorId");
 
                     b.ToTable("Movie");
                 });
@@ -187,6 +236,21 @@ namespace MovieApi.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("MovieApi.Models.Movie", b =>
+                {
+                    b.HasOne("MovieApi.Models.Country", "Country")
+                        .WithMany("Movies")
+                        .HasForeignKey("CountryId");
+
+                    b.HasOne("MovieApi.Models.Director", "Director")
+                        .WithMany("Movies")
+                        .HasForeignKey("DirectorId");
+
+                    b.Navigation("Country");
+
+                    b.Navigation("Director");
+                });
+
             modelBuilder.Entity("MovieApi.Models.MovieDetails", b =>
                 {
                     b.HasOne("MovieApi.Models.Movie", "Movie")
@@ -222,6 +286,16 @@ namespace MovieApi.Migrations
                         .HasForeignKey("MoviesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("MovieApi.Models.Country", b =>
+                {
+                    b.Navigation("Movies");
+                });
+
+            modelBuilder.Entity("MovieApi.Models.Director", b =>
+                {
+                    b.Navigation("Movies");
                 });
 
             modelBuilder.Entity("MovieApi.Models.Movie", b =>
