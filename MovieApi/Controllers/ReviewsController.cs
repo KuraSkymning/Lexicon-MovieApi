@@ -144,7 +144,7 @@ public class ReviewsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteReview(int? id)
     {
-        var review = await _context.Review.FindAsync(id);
+        Review? review = await _context.Review.FindAsync(id);
         if (review == null)
         {
             return NotFound();
