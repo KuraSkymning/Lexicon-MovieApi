@@ -17,9 +17,12 @@ public class MoviesController : ControllerBase
     // GET: api/Movies?genre=...&year=...&actor=...
     [HttpGet]
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovie(
-        [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? actor)
+        [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? actor,
+        [FromQuery] string? country)
     {
-        var result = _context.Movie.AsQueryable();
+        var result = _context.Movie
+            .Include(m => m.Country)
+            .AsQueryable();
         if (year != null)
         {
             result = result.Where(m => m.Year == year);
@@ -29,20 +32,18 @@ public class MoviesController : ControllerBase
             result = result.Include(m => m.Genres)
                 .Where(m => m.Genres.Any(g => g.GenreName == genre));
         }
+        if (country != null)
+        {
+            result = result.Include(m => m.Country)
+                .Where(m => m.Country != null && m.Country.CountryName == country);
+        }
         if (actor != null)
         {
             result = result.Include(m => m.Actors)
                 .Where(m => m.Actors.Any(a => a.Name == actor));
         }
 
-        return await result.Select(m => new MovieDto()
-        {
-            Id = m.Id,
-            Title = m.Title,
-            Year = m.Year,
-            Duration = m.Duration,
-            Genres = m.Genres.Select(g => g.GenreName).ToArray()
-        }).ToListAsync();
+        return await result.Select(m => MovieToMovieDto(m)).ToListAsync();
     }
 
     // GET: api/Movies/5
@@ -50,6 +51,7 @@ public class MoviesController : ControllerBase
     public async Task<ActionResult<MovieDto>> GetMovie(int id)
     {
         Movie? movie = await _context.Movie
+            .Include(m => m.Country)
             .Include(m => m.Genres)
             .FirstOrDefaultAsync(m => m.Id == id);
         if (movie == null)
@@ -57,14 +59,7 @@ public class MoviesController : ControllerBase
             return NotFound();
         }
 
-        return new MovieDto()
-        {
-            Id = movie.Id,
-            Title = movie.Title,
-            Year = movie.Year,
-            Duration = movie.Duration,
-            Genres = [.. movie.Genres.Select(g => g.GenreName)],
-        };
+        return MovieToMovieDto(movie);
     }
 
     // GET: api/Movies/5/details
@@ -73,6 +68,8 @@ public class MoviesController : ControllerBase
     {
         Movie? movie = await _context.Movie
             .Include(m => m.Genres)
+            .Include(m => m.Country)
+            .Include(m => m.Director)
             .Include(m => m.Details)
             .Include(m => m.Actors)
             .Include(m => m.Reviews)
@@ -89,9 +86,16 @@ public class MoviesController : ControllerBase
             Year = movie.Year,
             Duration = movie.Duration,
             Genres = [.. movie.Genres.Select(g => g.GenreName)],
+            Country = movie.Country?.CountryName,
             Synopsis = movie.Details?.Synopsis,
             Language = movie.Details?.Language,
             Budget = movie.Details?.Budget,
+            Director = movie.Director != null ? new DirectorDto()
+            {
+                Id = movie.Director.Id,
+                Name = movie.Director.Name,
+                BirthYear = movie.Director.BirthYear,
+            } : null,
             Actors = [.. movie.Actors.Select(a => new ActorDto() {
                 Id = a.Id,
                 Name = a.Name,
@@ -129,7 +133,7 @@ public class MoviesController : ControllerBase
         existingMovie.Year = movie.Year;
         existingMovie.Duration = movie.Duration;
 
-        List<Genre> genres = await GetGangres(movie.Genres);
+        List<Genre> genres = await GetGenres(movie.Genres);
         foreach (Genre genre in existingMovie.Genres)
         {
             if (!genres.Contains(genre))
@@ -167,14 +171,13 @@ public class MoviesController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Movie>> PostMovie(MovieCreateDto movie)
     {
-        List<Genre> genres = await GetGangres(movie.Genres);
-
         Movie m = new()
         {
             Title = movie.Title,
             Year = movie.Year,
             Duration = movie.Duration,
-            Genres = genres
+            Genres = await GetGenres(movie.Genres),
+            Country = movie.Country != null ? await GetCountry(movie.Country) : null
         };
         if (movie.Synopsis != null || movie.Language != null || movie.Budget != null)
         {
@@ -189,15 +192,7 @@ public class MoviesController : ControllerBase
         _context.Movie.Add(m);
         await _context.SaveChangesAsync();
 
-        MovieDto movieDto = new()
-        {
-            Id = m.Id,
-            Title = m.Title,
-            Year = m.Year,
-            Duration = m.Duration,
-            Genres = [.. m.Genres.Select(g => g.GenreName)]
-        };
-
+        MovieDto movieDto = MovieToMovieDto(m);
         return CreatedAtAction("GetMovie", new { id = m.Id }, movieDto);
     }
 
@@ -217,7 +212,31 @@ public class MoviesController : ControllerBase
         return NoContent();
     }
 
-    private async Task<List<Genre>> GetGangres(IEnumerable<string> genreNames)
+    public static MovieDto MovieToMovieDto(Movie movie)
+    {
+        return new MovieDto()
+        {
+            Id = movie.Id,
+            Title = movie.Title,
+            Year = movie.Year,
+            Duration = movie.Duration,
+            Genres = [.. movie.Genres.Select(g => g.GenreName)],
+            Country = movie.Country?.CountryName,
+        };
+    }
+
+    private async Task<Country> GetCountry(string country)
+    {
+        Country? result = await _context.Country.FirstOrDefaultAsync(c => c.CountryName == country);
+        if (result == null)
+        {
+            result = new Country() { CountryName = country };
+            _context.Country.Add(result);
+        }
+        return result;
+    }
+
+    private async Task<List<Genre>> GetGenres(IEnumerable<string> genreNames)
     {
         genreNames = genreNames.Distinct();
         List<Genre> existingGenres =

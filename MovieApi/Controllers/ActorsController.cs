@@ -19,7 +19,12 @@ public class ActorsController : ControllerBase
     public async Task<ActionResult<IEnumerable<ActorDto>>> GetActor(
         [FromQuery] int? birthYear)
     {
-        var result = _context.Actor.AsQueryable();
+        var result = _context.Actor
+            .Include(a => a.Movies)
+            .ThenInclude(m => m.Genres)
+            .Include(a => a.Movies)
+            .ThenInclude(m => m.Country)
+            .AsQueryable();
 
         if (birthYear != null)
         {
@@ -31,14 +36,7 @@ public class ActorsController : ControllerBase
             Id = a.Id,
             Name = a.Name,
             BirthYear = a.BirthYear,
-            Movies = a.Movies.Select(m => new MovieDto()
-            {
-                Id = m.Id,
-                Title = m.Title,
-                Duration = m.Duration,
-                Genres = m.Genres.Select(g => g.GenreName).ToList(),
-                Year = m.Year
-            }).ToList()
+            Movies = a.Movies.Select(m => MoviesController.MovieToMovieDto(m)).ToList()
         }).ToListAsync();
     }
 
@@ -49,6 +47,8 @@ public class ActorsController : ControllerBase
         Actor? actor = await _context.Actor
             .Include(a => a.Movies)
             .ThenInclude(m => m.Genres)
+            .Include(a => a.Movies)
+            .ThenInclude(m => m.Country)
             .FirstOrDefaultAsync(a => a.Id == id);
         if (actor == null)
         {
@@ -60,14 +60,7 @@ public class ActorsController : ControllerBase
             Id = actor.Id,
             Name = actor.Name,
             BirthYear = actor.BirthYear,
-            Movies = actor.Movies.Select(m => new MovieDto()
-            {
-                Id = m.Id,
-                Title = m.Title,
-                Duration = m.Duration,
-                Genres = m.Genres.Select(g => g.GenreName).ToList(),
-                Year = m.Year
-            }).ToList()
+            Movies = [.. actor.Movies.Select(m => MoviesController.MovieToMovieDto(m))]
         };
     }
 

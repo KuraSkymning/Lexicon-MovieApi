@@ -26,7 +26,7 @@ namespace MovieApi.Data.Seed
             movieContext.SaveChanges();
         }
 
-        // Ersätt dubletter av Genre och Actor med samma objekt
+        // Ersätt dubletter av Genre, Country, Actor och Director med kanoniska objekt
         public static List<Movie> UnifyDuplicates(List<Movie> movies)
         {
             Dictionary<string, Genre> genres = [];
@@ -43,6 +43,22 @@ namespace MovieApi.Data.Seed
                 })];
             }
 
+            Dictionary<string, Country> countries = [];
+            foreach (Movie movie in movies)
+            {
+                if (movie.Country != null)
+                {
+                    if (!countries.TryGetValue(movie.Country.CountryName, out Country? existingCountry))
+                    {
+                        countries.Add(movie.Country.CountryName, movie.Country);
+                    }
+                    else
+                    {
+                        movie.Country = existingCountry;
+                    }
+                }
+            }
+
             Dictionary<(string Name, int? BirthYear), Actor> actors = [];
             foreach (Movie movie in movies)
             {
@@ -56,6 +72,23 @@ namespace MovieApi.Data.Seed
                     }
                     return existingActor;
                 })];
+            }
+
+            Dictionary<(string Name, int? BirthYear), Director> directors = [];
+            foreach (Movie movie in movies)
+            {
+                if (movie.Director != null)
+                {
+                    var key = (movie.Director.Name, movie.Director.BirthYear);
+                    if (!directors.TryGetValue(key, out Director? existingDirector))
+                    {
+                        directors.Add(key, movie.Director);
+                    }
+                    else
+                    {
+                        movie.Director = existingDirector;
+                    }
+                }
             }
 
             return movies;

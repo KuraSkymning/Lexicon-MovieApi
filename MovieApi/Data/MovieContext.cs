@@ -5,10 +5,12 @@ namespace MovieApi.Data
 {
     public class MovieContext(DbContextOptions<MovieContext> options) : DbContext(options)
     {
-        public DbSet<Review> Review { get; set; } = default!;
-        public DbSet<Actor> Actor { get; set; } = default!;
         public DbSet<Movie> Movie { get; set; } = default!;
+        public DbSet<Actor> Actor { get; set; } = default!;
+        public DbSet<Director> Director { get; set; } = default!;
+        public DbSet<Country> Country { get; set; } = default!;
         public DbSet<Genre> Genre { get; set; } = default!;
+        public DbSet<Review> Review { get; set; } = default!;
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -29,6 +31,16 @@ namespace MovieApi.Data
                 .WithOne(d => d.Movie)
                 .HasForeignKey<MovieDetails>(d => d.MovieId)
                 .IsRequired();
+
+            modelBuilder.Entity<Movie>()
+                .HasOne(m => m.Director)
+                .WithMany(c => c.Movies)
+                .HasForeignKey(m => m.DirectorId);
+
+            modelBuilder.Entity<Movie>()
+                .HasOne(m => m.Country)
+                .WithMany(c => c.Movies)
+                .HasForeignKey(m => m.CountryId);
 
             modelBuilder.Entity<Review>()
                 .HasOne(r => r.Movie)
