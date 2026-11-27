@@ -140,9 +140,10 @@ public class MoviesController : ControllerBase
         existingMovie.Title = movie.Title;
         existingMovie.Year = movie.Year;
         existingMovie.Duration = movie.Duration;
+        existingMovie.Country = movie.Country != null ? await GetCountry(movie.Country) : null;
 
         List<Genre> genres = await GetGenres(movie.Genres);
-        foreach (Genre genre in existingMovie.Genres)
+        foreach (Genre genre in existingMovie.Genres.ToList())
         {
             if (!genres.Contains(genre))
             {
