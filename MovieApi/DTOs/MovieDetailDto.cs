@@ -23,6 +23,6 @@ namespace MovieApi.DTOs
         [Range(0, int.MaxValue)]
         public int? Budget { get; set; }
         public ICollection<ReviewDto> Reviews { get; set; } = [];
-        public ICollection<ActorDto> Actors { get; set; } = [];
+        public ICollection<ActorWithRoleDto> Actors { get; set; } = [];
     }
 }

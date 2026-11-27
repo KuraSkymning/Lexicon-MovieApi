@@ -101,10 +101,13 @@ public class MoviesController : ControllerBase
                 Name = movie.Director.Name,
                 BirthYear = movie.Director.BirthYear,
             } : null,
-            Actors = [.. movie.Actors.Select(a => new ActorDto() {
-                Id = a.Id,
-                Name = a.Name,
-                BirthYear = a.BirthYear
+            Actors = [.. movie.Actors.Select(a => new ActorWithRoleDto() {
+                Actor = new ActorDto() {
+                    Id = a.Id,
+                    Name = a.Name,
+                    BirthYear = a.BirthYear
+                },
+                Role = _context.MovieActor.Find(movie.Id, a.Id)?.Role
             })],
             Reviews = [.. movie.Reviews.Select(r => new ReviewDto() {
                 Id = r.Id,
@@ -184,6 +187,7 @@ public class MoviesController : ControllerBase
             Genres = await GetGenres(movie.Genres),
             Country = movie.Country != null ? await GetCountry(movie.Country) : null
         };
+
         if (movie.Synopsis != null || movie.Language != null || movie.Budget != null)
         {
             m.Details = new MovieDetails()
@@ -195,6 +199,7 @@ public class MoviesController : ControllerBase
         }
 
         _context.Movie.Add(m);
+
         await _context.SaveChangesAsync();
 
         MovieDto movieDto = MovieToMovieDto(m);
@@ -212,6 +217,7 @@ public class MoviesController : ControllerBase
         }
 
         _context.Movie.Remove(movie);
+
         await _context.SaveChangesAsync();
 
         return NoContent();

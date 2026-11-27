@@ -11,6 +11,7 @@ namespace MovieApi.Data
         public DbSet<Country> Country { get; set; } = default!;
         public DbSet<Genre> Genre { get; set; } = default!;
         public DbSet<Review> Review { get; set; } = default!;
+        public DbSet<MovieActor> MovieActor { get; set; } = default!;
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -48,10 +49,13 @@ namespace MovieApi.Data
                 .HasForeignKey(r => r.MovieId)
                 .IsRequired();
 
+            modelBuilder.Entity<MovieActor>()
+                .HasKey(ma => new { ma.MovieId, ma.ActorId });
+
             modelBuilder.Entity<Movie>()
                 .HasMany(m => m.Actors)
                 .WithMany(a => a.Movies)
-                .UsingEntity("MovieActor");
+                .UsingEntity<MovieActor>();
         }
     }
 }
