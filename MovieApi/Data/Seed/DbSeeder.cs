@@ -22,6 +22,8 @@ namespace MovieApi.Data.Seed
             SeedDataDto seedData = JsonSerializer.Deserialize<SeedDataDto>(jsonString) ??
                 throw new ArgumentException("Felaktig seed-data");
 
+            AddRandomReviews(seedData);
+
             movieContext.Movie.AddRange(UnifyDuplicates(seedData.Movies));
             movieContext.SaveChanges();
         }
@@ -92,6 +94,23 @@ namespace MovieApi.Data.Seed
             }
 
             return movies;
+        }
+
+        private static void AddRandomReviews(SeedDataDto seedData)
+        {
+            Random rand = new(4711);
+
+            foreach (Movie movie in seedData.Movies)
+            {
+                for (int i = 0; i < rand.Next(0, 16); i++)
+                {
+                    movie.Reviews.Add(new Review()
+                    {
+                        ReviewerName = "Reviewer " + rand.Next(1, 100),
+                        Rating = rand.Next(1, 6)
+                    });
+                }
+            }
         }
     }
 
