@@ -10,6 +10,5 @@ namespace MovieApi.DTOs
         public required string Name { get; set; }
         [Range(1800, 3000)]
         public int? BirthYear { get; set; }
-        public ICollection<MovieDto> Movies { get; set; } = [];
     }
 }

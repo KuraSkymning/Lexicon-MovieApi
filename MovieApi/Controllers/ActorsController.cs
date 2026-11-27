@@ -35,14 +35,13 @@ public class ActorsController : ControllerBase
         {
             Id = a.Id,
             Name = a.Name,
-            BirthYear = a.BirthYear,
-            Movies = a.Movies.Select(m => MoviesController.MovieToMovieDto(m)).ToList()
+            BirthYear = a.BirthYear
         }).ToListAsync();
     }
 
     // GET: api/Actors/5
     [HttpGet("{id}")]
-    public async Task<ActionResult<ActorDto>> GetActor(int id)
+    public async Task<ActionResult<ActorWithMoviesDto>> GetActor(int id)
     {
         Actor? actor = await _context.Actor
             .Include(a => a.Movies)
@@ -55,13 +54,7 @@ public class ActorsController : ControllerBase
             return NotFound();
         }
 
-        return new ActorDto()
-        {
-            Id = actor.Id,
-            Name = actor.Name,
-            BirthYear = actor.BirthYear,
-            Movies = [.. actor.Movies.Select(m => MoviesController.MovieToMovieDto(m))]
-        };
+        return ActorToActorWithMoviesDto(actor);
     }
 
     // PUT: api/Actors/5
@@ -134,10 +127,16 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        Movie? movie = await _context.Movie.Include(m => m.Actors).AsAsyncEnumerable()
+        Movie? movie = await _context.Movie
+            .Include(m => m.Actors)
             .FirstOrDefaultAsync(m => m.Id == movieId);
+        if (movie == null)
+        {
+            return NotFound();
+        }
+
         Actor? actor = await _context.Actor.FindAsync(actorId);
-        if (movie == null || actor == null)
+        if (actor == null)
         {
             return NotFound();
         }
@@ -146,6 +145,46 @@ public class ActorsController : ControllerBase
         {
             movie.Actors.Add(actor);
         }
+
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    // POST: api/movies/{movieId}/actors
+    [HttpPost("~/api/movies/{movieId}/actors")]
+    public async Task<ActionResult<ActorDto>> PostMovieActorRole(int? movieId, MovieActorCreateDto movieActor)
+    {
+        if (movieId == null)
+        {
+            return BadRequest();
+        }
+
+        Movie? movie = await _context.Movie
+            .Include(m => m.Actors)
+            .FirstOrDefaultAsync(m => m.Id == movieId);
+        if (movie == null)
+        {
+            return NotFound();
+        }
+
+        Actor? actor = await _context.Actor.FindAsync(movieActor.ActorId);
+        if (actor == null)
+        {
+            return NotFound();
+        }
+
+        MovieActor? ma = await _context.MovieActor.FindAsync(movieId, movieActor.ActorId);
+        if (ma == null)
+        {
+            ma = new MovieActor()
+            {
+                MovieId = (int)movieId,
+                ActorId = movieActor.ActorId
+            };
+            _context.MovieActor.Add(ma);
+        }
+        ma.Role = movieActor.Role;
 
         await _context.SaveChangesAsync();
 
@@ -166,6 +205,21 @@ public class ActorsController : ControllerBase
         await _context.SaveChangesAsync();
 
         return NoContent();
+    }
+
+    private ActorWithMoviesDto ActorToActorWithMoviesDto(Actor actor)
+    {
+        return new ActorWithMoviesDto()
+        {
+            Id = actor.Id,
+            Name = actor.Name,
+            BirthYear = actor.BirthYear,
+            Movies = [.. actor.Movies.Select(m => new MovieWithRoleDto()
+            {
+                Role = _context.MovieActor.Find(m.Id, actor.Id)?.Role,
+                Movie = MoviesController.MovieToMovieDto(m)
+            })]
+        };
     }
 
     private bool ActorExists(int? id)

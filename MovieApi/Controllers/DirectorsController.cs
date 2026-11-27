@@ -134,7 +134,7 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        Movie? movie = await _context.Movie.Include(m => m.Director).AsAsyncEnumerable()
+        Movie? movie = await _context.Movie.Include(m => m.Director)
             .FirstOrDefaultAsync(m => m.Id == movieId);
         Director? director = await _context.Director.FindAsync(directorId);
         if (movie == null || director == null)
