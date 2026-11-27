@@ -22,30 +22,27 @@ public class MoviesController : ControllerBase
     {
         var result = _context.Movie
             .Include(m => m.Country)
+            .Include(m => m.Genres)
             .AsQueryable();
+        if (genre != null)
+        {
+            result = result.Where(m => m.Genres.Any(g => g.GenreName == genre));
+        }
         if (year != null)
         {
             result = result.Where(m => m.Year == year);
         }
-        if (genre != null)
-        {
-            result = result.Include(m => m.Genres)
-                .Where(m => m.Genres.Any(g => g.GenreName == genre));
-        }
         if (country != null)
         {
-            result = result.Include(m => m.Country)
-                .Where(m => m.Country != null && m.Country.CountryName == country);
+            result = result.Where(m => m.Country != null && m.Country.CountryName == country);
         }
         if (director != null)
         {
-            result = result.Include(m => m.Director)
-                .Where(m => m.Director != null && m.Director.Name == director);
+            result = result.Where(m => m.Director != null && m.Director.Name == director);
         }
         if (actor != null)
         {
-            result = result.Include(m => m.Actors)
-                .Where(m => m.Actors.Any(a => a.Name == actor));
+            result = result.Where(m => m.Actors.Any(a => a.Name == actor));
         }
 
         return await result.Select(m => MovieToMovieDto(m)).ToListAsync();
@@ -239,7 +236,8 @@ public class MoviesController : ControllerBase
 
     private async Task<Country> GetCountry(string country)
     {
-        Country? result = await _context.Country.FirstOrDefaultAsync(c => c.CountryName == country);
+        Country? result = await _context.Country
+            .FirstOrDefaultAsync(c => c.CountryName == country);
         if (result == null)
         {
             result = new Country() { CountryName = country };
@@ -251,8 +249,9 @@ public class MoviesController : ControllerBase
     private async Task<List<Genre>> GetGenres(IEnumerable<string> genreNames)
     {
         genreNames = genreNames.Distinct();
-        List<Genre> existingGenres =
-            await _context.Genre.Where(g => genreNames.Contains(g.GenreName)).ToListAsync();
+        List<Genre> existingGenres = await _context.Genre
+            .Where(g => genreNames.Contains(g.GenreName))
+            .ToListAsync();
 
         List<Genre> genres = [];
         foreach (string name in genreNames)

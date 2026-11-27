@@ -114,6 +114,7 @@ public class DirectorsController : ControllerBase
         };
 
         _context.Director.Add(d);
+
         await _context.SaveChangesAsync();
 
         DirectorDto directorDto = new()
@@ -163,6 +164,7 @@ public class DirectorsController : ControllerBase
         }
 
         _context.Director.Remove(director);
+
         await _context.SaveChangesAsync();
 
         return NoContent();
