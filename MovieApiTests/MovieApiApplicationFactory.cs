@@ -47,10 +47,12 @@ namespace MovieApiTests
             builder.UseEnvironment("Development");
         }
 
-        public void CreateDbContext()
+        public MovieContext CreateDbContext()
         {
             MovieContext movieContext = Services.CreateScope().ServiceProvider.GetService<MovieContext>()!;
             movieContext.Database.EnsureCreated();
+
+            return movieContext;
         }
     }
 }
