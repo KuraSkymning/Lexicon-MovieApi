@@ -79,7 +79,7 @@ public class ReportsController : ControllerBase
 
         int total = await result.CountAsync();
         size = size < 1 ? 15 : Math.Min(size, 30);
-        page = Math.Max(page, 1);
+        page = Math.Clamp(page, 1, 999999);
         if (page > 1)
         {
             result = result.Skip((page - 1) * size);
@@ -122,7 +122,7 @@ public class ReportsController : ControllerBase
 
         int total = await result.CountAsync();
         size = size < 1 ? 15 : Math.Min(size, 30);
-        page = Math.Max(page, 1);
+        page = Math.Clamp(page, 1, 999999);
         if (page > 1)
         {
             result = result.Skip((page - 1) * size);
@@ -152,7 +152,7 @@ public class ReportsController : ControllerBase
 
         int total = await result.CountAsync();
         size = size < 1 ? 15 : Math.Min(size, 30);
-        page = Math.Max(page, 1);
+        page = Math.Clamp(page, 1, 999999);
         if (page > 1)
         {
             result = result.Skip((page - 1) * size);
