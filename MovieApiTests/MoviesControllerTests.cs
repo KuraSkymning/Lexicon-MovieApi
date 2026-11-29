@@ -64,16 +64,16 @@ namespace MovieApiTests
 
         [Theory]
         [InlineData("comedy", "", "")]
-        [InlineData("comedy", "2002", "")]
+        [InlineData("comedy", "1989", "")]
         [InlineData("action", "", "")]
         [InlineData("action", "1988", "")]
         [InlineData("thriller", "", "")]
-        [InlineData("thriller", "1969", "")]
+        [InlineData("romance", "2001", "")]
         [InlineData("", "1978", "")]
         [InlineData("", "2004", "")]
         [InlineData("", "", "Sweden")]
         [InlineData("drama", "", "Sweden")]
-        [InlineData("", "", "England")]
+        [InlineData("", "", "Spain")]
         [InlineData("", "", "Germany")]
         public async Task TestGetMoviesWithParams(string genre, string year, string country)
         {
@@ -100,7 +100,7 @@ namespace MovieApiTests
                 }
                 if (country != "")
                 {
-                    Assert.Equal(year, m.Country);
+                    Assert.Equal(country, m.Country);
                 }
             }
         }
