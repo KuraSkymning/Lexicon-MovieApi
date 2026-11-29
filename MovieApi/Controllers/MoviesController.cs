@@ -23,6 +23,7 @@ public class MoviesController : ControllerBase
         [FromQuery] int page, [FromQuery] int size)
     {
         IQueryable<Movie> result = _context.Movie
+            .AsNoTracking()
             .Include(m => m.Country)
             .Include(m => m.Genres);
 
@@ -67,6 +68,7 @@ public class MoviesController : ControllerBase
     public async Task<ActionResult<MovieDto>> GetMovie(int id)
     {
         Movie? movie = await _context.Movie
+            .AsNoTracking()
             .Include(m => m.Country)
             .Include(m => m.Genres)
             .FirstOrDefaultAsync(m => m.Id == id);
@@ -83,6 +85,7 @@ public class MoviesController : ControllerBase
     public async Task<ActionResult<MovieDetailDto>> GetMovieDetails(int id)
     {
         Movie? movie = await _context.Movie
+            .AsNoTracking()
             .Include(m => m.Genres)
             .Include(m => m.Country)
             .Include(m => m.Director)

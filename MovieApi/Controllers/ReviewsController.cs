@@ -19,7 +19,7 @@ public class ReviewsController : ControllerBase
     public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReview(
         [FromQuery] string? reviewerName, [FromQuery] int page, [FromQuery] int size)
     {
-        IQueryable<Review> result = _context.Review;
+        IQueryable<Review> result = _context.Review.AsNoTracking();
 
         if (reviewerName != null)
         {
@@ -58,6 +58,7 @@ public class ReviewsController : ControllerBase
         }
 
         Movie? movie = await _context.Movie
+            .AsNoTracking()
             .Include(m => m.Reviews)
             .Where(m => m.Id == movieId)
             .SingleOrDefaultAsync();

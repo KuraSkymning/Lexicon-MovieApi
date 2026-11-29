@@ -21,6 +21,7 @@ namespace MovieApi.Controllers
         public async Task<ActionResult<IEnumerable<GenreWithMoviesDto>>> GetTop5()
         {
             return await _context.Movie
+                .AsNoTracking()
                 .Include(m => m.Country)
                 .Include(m => m.Genres)
                 .Select(m => new
@@ -55,6 +56,7 @@ namespace MovieApi.Controllers
             [FromQuery] int page, [FromQuery] int size)
         {
             IQueryable<GenreWithRatingDto> result = _context.Movie
+                .AsNoTracking()
                 .SelectMany(m => m.Genres, (movie, genre) => new
                 {
                     Movie = movie,
@@ -93,6 +95,7 @@ namespace MovieApi.Controllers
         public async Task<ActionResult<IEnumerable<MovieDto>>> GetLongestPerCountry()
         {
             return await _context.Movie
+                .AsNoTracking()
                 .Include(m => m.Country)
                 .Include(m => m.Genres)
                 .Select(m => new MovieDto()
@@ -114,6 +117,7 @@ namespace MovieApi.Controllers
             [FromQuery] int page, [FromQuery] int size)
         {
             IQueryable<Movie> result = _context.Movie
+                .AsNoTracking()
                 .OrderByDescending(m => m.Reviews.Count);
 
             int total = await result.CountAsync();
@@ -143,6 +147,7 @@ namespace MovieApi.Controllers
             [FromQuery] int page, [FromQuery] int size)
         {
             IQueryable<Actor> result = _context.Actor
+                .AsNoTracking()
                 .OrderByDescending(a => a.Movies.Count);
 
             int total = await result.CountAsync();
@@ -167,6 +172,7 @@ namespace MovieApi.Controllers
         public async Task<ActionResult<IEnumerable<string>>> GetGenresPopular()
         {
             return await _context.Genre
+                .AsNoTracking()
                 .OrderByDescending(g => g.Movies.Count)
                 .Select(g => g.GenreName)
                 .ToListAsync();

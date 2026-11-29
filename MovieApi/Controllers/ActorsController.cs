@@ -20,6 +20,7 @@ public class ActorsController : ControllerBase
         [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int size)
     {
         IQueryable<Actor> result = _context.Actor
+            .AsNoTracking()
             .Include(a => a.Movies)
             .ThenInclude(m => m.Genres)
             .Include(a => a.Movies)
@@ -55,6 +56,7 @@ public class ActorsController : ControllerBase
     public async Task<ActionResult<ActorWithMoviesDto>> GetActor(int id)
     {
         Actor? actor = await _context.Actor
+            .AsNoTracking()
             .Include(a => a.Movies)
             .ThenInclude(m => m.Genres)
             .Include(a => a.Movies)

@@ -20,6 +20,7 @@ public class DirectorsController : ControllerBase
         [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int size)
     {
         IQueryable<Director> result = _context.Director
+            .AsNoTracking()
             .Include(d => d.Movies)
             .ThenInclude(m => m.Genres)
             .Include(d => d.Movies)
@@ -56,6 +57,7 @@ public class DirectorsController : ControllerBase
     public async Task<ActionResult<DirectorDto>> GetDirector(int id)
     {
         Director? director = await _context.Director
+            .AsNoTracking()
             .Include(a => a.Movies)
             .ThenInclude(m => m.Genres)
             .Include(a => a.Movies)
