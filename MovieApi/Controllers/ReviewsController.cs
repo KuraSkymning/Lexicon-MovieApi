@@ -32,7 +32,7 @@ public class ReviewsController : ControllerBase
 
         int total = await result.CountAsync();
         size = size < 1 ? 15 : Math.Min(size, 30);
-        page = Math.Max(page, 1);
+        page = Math.Clamp(page, 1, 999999);
         if (page > 1)
         {
             result = result.Skip((page - 1) * size);
@@ -134,6 +134,11 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
+        if (await _context.Movie.FindAsync(movieId) == null)
+        {
+            return NotFound();
+        }
+
         Review r = new()
         {
             ReviewerName = review.ReviewerName,
@@ -152,7 +157,7 @@ public class ReviewsController : ControllerBase
             Rating = r.Rating,
             MovieId = r.MovieId
         };
-        return CreatedAtAction("GetReview", new { id = review.Id }, reviewDto);
+        return CreatedAtAction("GetReview", new { id = r.Id }, reviewDto);
     }
 
     // DELETE: api/Review/5
