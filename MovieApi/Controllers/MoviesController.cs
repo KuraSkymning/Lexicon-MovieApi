@@ -17,11 +17,11 @@ public class MoviesController : ControllerBase
         _context = context;
     }
 
-    // GET: api/Movies?genre=...&year=...&country=...&director=...&actor=...
+    // GET: api/Movies?genre=...&year=...&country=...&director=...&actor=...&language=...
     [HttpGet]
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovie(
         [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? country,
-        [FromQuery] string? director, [FromQuery] string? actor,
+        [FromQuery] string? director, [FromQuery] string? actor, [FromQuery] string? language,
         [FromQuery] int page, [FromQuery] int size)
     {
         IQueryable<Movie> result = _context.Movie
@@ -48,6 +48,10 @@ public class MoviesController : ControllerBase
         if (actor != null)
         {
             result = result.Where(m => m.Actors.Any(a => a.Name == actor));
+        }
+        if (language != null)
+        {
+            result = result.Where(m => m.Details != null && m.Details.Language == language);
         }
 
         result = result.OrderBy(m => m.Id);
