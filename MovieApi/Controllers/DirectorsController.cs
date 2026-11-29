@@ -4,6 +4,8 @@ using MovieApi.Data;
 using MovieApi.DTOs;
 using MovieApi.Models;
 
+namespace MovieApi.Controllers;
+
 [Route("api/[controller]")]
 [ApiController]
 public class DirectorsController : ControllerBase
