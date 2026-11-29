@@ -17,14 +17,26 @@ public class ReviewsController : ControllerBase
     // GET: api/Reviews?reviewerName=...
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReview(
-        [FromQuery] string? reviewerName)
+        [FromQuery] string? reviewerName, [FromQuery] int page, [FromQuery] int size)
     {
-        var result = _context.Review.AsQueryable();
+        IQueryable<Review> result = _context.Review;
 
         if (reviewerName != null)
         {
             result = result.Where(r => r.ReviewerName == reviewerName);
         }
+
+        result = result.OrderBy(m => m.Id);
+
+        int total = await result.CountAsync();
+        size = size < 1 ? 15 : Math.Min(size, 30);
+        page = Math.Max(page, 1);
+        if (page > 1)
+        {
+            result = result.Skip((page - 1) * size);
+        }
+        result = result.Take(size);
+        HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, size, total, Request);
 
         return await result.Select(r => new ReviewDto()
         {

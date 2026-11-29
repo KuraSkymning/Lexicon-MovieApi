@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using MovieApi.Data;
 using MovieApi.DTOs;
+using MovieApi.Models;
 
 namespace MovieApi.Controllers
 {
@@ -50,9 +51,10 @@ namespace MovieApi.Controllers
 
         // GET: api/reports/movies/average-ratings
         [HttpGet("movies/average-ratings")]
-        public async Task<ActionResult<IEnumerable<GenreWithRatingDto>>> GetAverageRatings()
+        public async Task<ActionResult<IEnumerable<GenreWithRatingDto>>> GetAverageRatings(
+            [FromQuery] int page, [FromQuery] int size)
         {
-            return await _context.Movie
+            IQueryable<GenreWithRatingDto> result = _context.Movie
                 .SelectMany(m => m.Genres, (movie, genre) => new
                 {
                     Movie = movie,
@@ -71,8 +73,19 @@ namespace MovieApi.Controllers
                         AverageRating = Math.Round(gr.Average(r => r.Rating), 3)
                     }
                 )
-                .OrderByDescending(gwr => gwr.AverageRating)
-                .ToListAsync();
+                .OrderByDescending(gwr => gwr.AverageRating);
+
+            int total = await result.CountAsync();
+            size = size < 1 ? 15 : Math.Min(size, 30);
+            page = Math.Max(page, 1);
+            if (page > 1)
+            {
+                result = result.Skip((page - 1) * size);
+            }
+            result = result.Take(size);
+            HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, size, total, Request);
+
+            return await result.ToListAsync();
         }
 
         // GET: /api/reports/movies/longest-per-country
@@ -97,34 +110,57 @@ namespace MovieApi.Controllers
         }
 
         [HttpGet("movies/with-most-reviews")]
-        public async Task<ActionResult<IEnumerable<MovieDto>>> GetWithMostReviews()
+        public async Task<ActionResult<IEnumerable<MovieDto>>> GetWithMostReviews(
+            [FromQuery] int page, [FromQuery] int size)
         {
-            return await _context.Movie
-                .OrderByDescending(m => m.Reviews.Count)
-                .Select(m => new MovieDto()
-                {
-                    Id = m.Id,
-                    Title = m.Title,
-                    Year = m.Year,
-                    Duration = m.Duration,
-                    Genres = m.Genres.Select(g => g.GenreName).ToList(),
-                    Country = m.Country != null ? m.Country.CountryName : null
-                })
-                .ToListAsync();
+            IQueryable<Movie> result = _context.Movie
+                .OrderByDescending(m => m.Reviews.Count);
+
+            int total = await result.CountAsync();
+            size = size < 1 ? 15 : Math.Min(size, 30);
+            page = Math.Max(page, 1);
+            if (page > 1)
+            {
+                result = result.Skip((page - 1) * size);
+            }
+            result = result.Take(size);
+            HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, size, total, Request);
+
+            return await result.Select(m => new MovieDto()
+            {
+                Id = m.Id,
+                Title = m.Title,
+                Year = m.Year,
+                Duration = m.Duration,
+                Genres = m.Genres.Select(g => g.GenreName).ToList(),
+                Country = m.Country != null ? m.Country.CountryName : null
+            }).ToListAsync();
         }
 
         // GET: /api/reports/actors/most-active
         [HttpGet("actors/most-active")]
-        public async Task<ActionResult<IEnumerable<ActorDto>>> GetMostActive()
+        public async Task<ActionResult<IEnumerable<ActorDto>>> GetMostActive(
+            [FromQuery] int page, [FromQuery] int size)
         {
-            return await _context.Actor
-                .OrderByDescending(a => a.Movies.Count)
-                .Select(a => new ActorDto()
-                {
-                    Id = a.Id,
-                    Name = a.Name,
-                    BirthYear = a.BirthYear,
-                }).ToListAsync();
+            IQueryable<Actor> result = _context.Actor
+                .OrderByDescending(a => a.Movies.Count);
+
+            int total = await result.CountAsync();
+            size = size < 1 ? 15 : Math.Min(size, 30);
+            page = Math.Max(page, 1);
+            if (page > 1)
+            {
+                result = result.Skip((page - 1) * size);
+            }
+            result = result.Take(size);
+            HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, size, total, Request);
+
+            return await result.Select(a => new ActorDto()
+            {
+                Id = a.Id,
+                Name = a.Name,
+                BirthYear = a.BirthYear,
+            }).ToListAsync();
         }
 
         [HttpGet("genres/popular")]

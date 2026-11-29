@@ -17,19 +17,30 @@ public class ActorsController : ControllerBase
     // GET: api/Actors?birthYear=...
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ActorDto>>> GetActor(
-        [FromQuery] int? birthYear)
+        [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int size)
     {
-        var result = _context.Actor
+        IQueryable<Actor> result = _context.Actor
             .Include(a => a.Movies)
             .ThenInclude(m => m.Genres)
             .Include(a => a.Movies)
-            .ThenInclude(m => m.Country)
-            .AsQueryable();
+            .ThenInclude(m => m.Country);
 
         if (birthYear != null)
         {
             result = result.Where(a => a.BirthYear == birthYear);
         }
+
+        result = result.OrderBy(m => m.Id);
+
+        int total = await result.CountAsync();
+        size = size < 1 ? 15 : Math.Min(size, 30);
+        page = Math.Max(page, 1);
+        if (page > 1)
+        {
+            result = result.Skip((page - 1) * size);
+        }
+        result = result.Take(size);
+        HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, size, total, Request);
 
         return await result.Select(a => new ActorDto()
         {

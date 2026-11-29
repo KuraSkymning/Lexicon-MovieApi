@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using MovieApi.Data;
 using MovieApi.DTOs;
@@ -18,12 +19,13 @@ public class MoviesController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovie(
         [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? country,
-        [FromQuery] string? director, [FromQuery] string? actor)
+        [FromQuery] string? director, [FromQuery] string? actor,
+        [FromQuery] int page, [FromQuery] int size)
     {
-        var result = _context.Movie
+        IQueryable<Movie> result = _context.Movie
             .Include(m => m.Country)
-            .Include(m => m.Genres)
-            .AsQueryable();
+            .Include(m => m.Genres);
+
         if (genre != null)
         {
             result = result.Where(m => m.Genres.Any(g => g.GenreName == genre));
@@ -44,6 +46,18 @@ public class MoviesController : ControllerBase
         {
             result = result.Where(m => m.Actors.Any(a => a.Name == actor));
         }
+
+        result = result.OrderBy(m => m.Id);
+
+        int total = await result.CountAsync();
+        size = size < 1 ? 15 : Math.Min(size, 30);
+        page = Math.Max(page, 1);
+        if (page > 1)
+        {
+            result = result.Skip((page - 1) * size);
+        }
+        result = result.Take(size);
+        HttpContext.Response.Headers.Link = GetLinkHeader(page, size, total, Request);
 
         return await result.Select(m => MovieToMovieDto(m)).ToListAsync();
     }
@@ -266,5 +280,38 @@ public class MoviesController : ControllerBase
         }
 
         return genres;
+    }
+
+    public static string GetLinkHeader(int page, int pagesize, int total, HttpRequest request)
+    {
+        string url = $"{request.Scheme}://{request.Host}{request.PathBase}{request.Path}";
+        var queryString = QueryHelpers.ParseQuery(request.QueryString.ToString());
+
+        int last = total / pagesize + ((total % pagesize) != 0 ? 1 : 0);
+        if (last < 1)
+        {
+            last = 1;
+        }
+
+        queryString["page"] = "1";
+        queryString["size"] = pagesize.ToString();
+        string result = "<" + QueryHelpers.AddQueryString(url, queryString) + ">; rel=\"first\"";
+
+        if (page > 1)
+        {
+            queryString["page"] = Math.Min(page - 1, last).ToString();
+            result += ", <" + QueryHelpers.AddQueryString(url, queryString) + ">; rel=\"prev\"";
+        }
+
+        if (page < last)
+        {
+            queryString["page"] = (page + 1).ToString();
+            result += ", <" + QueryHelpers.AddQueryString(url, queryString) + ">; rel=\"next\"";
+        }
+
+        queryString["page"] = last.ToString();
+        result += ", <" + QueryHelpers.AddQueryString(url, queryString) + ">; rel=\"last\"";
+
+        return result;
     }
 }
