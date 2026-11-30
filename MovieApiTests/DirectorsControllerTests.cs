@@ -1,0 +1,160 @@
+﻿using Microsoft.EntityFrameworkCore;
+using MovieApi.Data;
+using MovieApi.DTOs;
+using MovieApi.Models;
+using System.Net;
+using System.Net.Http.Headers;
+using System.Text.Json;
+
+namespace MovieApiTests
+{
+    public class DirectorsControllerReadOnlyTests : IClassFixture<MovieApiApplicationFactory>
+    {
+        private readonly MovieApiApplicationFactory _factory;
+
+        private readonly HttpClient _client;
+
+        private readonly JsonSerializerOptions _jsonOptions = new()
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
+        public DirectorsControllerReadOnlyTests(MovieApiApplicationFactory factory)
+        {
+            _factory = factory;
+            _factory.CreateDbContext();
+            _client = _factory.CreateClient();
+        }
+
+        [Fact]
+        public async Task TestGetDirectors()
+        {
+            string url = "/api/directors";
+
+            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
+
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            List<DirectorDto>? body = JsonSerializer.Deserialize<List<DirectorDto>>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.Equal(15, body.Count);
+            for (int i = 0; i < 15; i++)
+            {
+                Assert.Equal(i + 1, body[i].Id);
+            }
+        }
+    }
+
+    public class DirectorsControllerTests : IClassFixture<MovieApiApplicationFactory>
+    {
+        private readonly MovieApiApplicationFactory _factory;
+
+        private readonly JsonSerializerOptions _jsonOptions = new()
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
+        public DirectorsControllerTests(MovieApiApplicationFactory factory)
+        {
+            _factory = factory;
+            _factory.CreateDbContext();
+        }
+
+        [Fact]
+        public async Task TestPostDirector()
+        {
+            HttpClient client = _factory.CreateClient();
+            string url = "/api/directors";
+            DirectorCreateDto director = new()
+            {
+                Name = "Abc Def",
+                BirthYear = 1950
+            };
+            var content = new StringContent(JsonSerializer.Serialize(director));
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+            var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
+
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            ActorDto? body = JsonSerializer.Deserialize<ActorDto>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.Equal(director.Name, body.Name);
+            Assert.Equal(director.BirthYear, body.BirthYear);
+
+            MovieContext movieContext = _factory.CreateDbContext();
+            Director? dir = movieContext.Director.AsNoTracking()
+                .FirstOrDefault(m => m.Id == body.Id);
+            Assert.NotNull(dir);
+            Assert.Equal(director.Name, dir.Name);
+            Assert.Equal(director.BirthYear, dir.BirthYear);
+        }
+
+        [Fact]
+        public async Task TestPutDirector()
+        {
+            HttpClient client = _factory.CreateClient();
+            string url = "/api/directors/111";
+            DirectorCreateDto director = new()
+            {
+                Name = "Abc Def",
+                BirthYear = 2000
+            };
+            var content = new StringContent(JsonSerializer.Serialize(director));
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+            var response = await client.PutAsync(url, content, TestContext.Current.CancellationToken);
+
+            Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+
+            MovieContext movieContext = _factory.CreateDbContext();
+            Director? dir = movieContext.Director.AsNoTracking()
+                .FirstOrDefault(m => m.Id == 111);
+            Assert.NotNull(dir);
+            Assert.Equal(director.Name, dir.Name);
+            Assert.Equal(director.BirthYear, dir.BirthYear);
+        }
+
+        [Theory]
+        [InlineData(1)]
+        [InlineData(11)]
+        [InlineData(111)]
+        public async Task TestDeleteDirector(int id)
+        {
+            HttpClient client = _factory.CreateClient();
+            string url = $"/api/directors/{id}";
+
+            var response = await client.DeleteAsync(url, TestContext.Current.CancellationToken);
+
+            Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+
+            MovieContext movieContext = _factory.CreateDbContext();
+            Director? m = movieContext.Director.Find(id);
+            Assert.Null(m);
+        }
+
+        [Theory]
+        [InlineData(1, 100)]
+        [InlineData(50, 50)]
+        [InlineData(100, 1)]
+        public async Task TestPostMovieDirector(int movieId, int directorId)
+        {
+            HttpClient client = _factory.CreateClient();
+            string url = $"api/movies/{movieId}/directors/{directorId}";
+            var content = new StringContent("");
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+            var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
+
+            Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+
+            MovieContext movieContext = _factory.CreateDbContext();
+            Movie? movie = movieContext.Movie.AsNoTracking()
+                .Include(m => m.Director)
+                .FirstOrDefault(m => m.Id == movieId);
+            Assert.NotNull(movie);
+        }
+    }
+}
