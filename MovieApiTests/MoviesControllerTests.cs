@@ -173,6 +173,9 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.Created, response.StatusCode);
             Assert.NotNull(body);
+            Assert.Equal(movie.Title, body.Title);
+            Assert.Equal(movie.Year, body.Year);
+            Assert.Equal(movie.Duration, body.Duration);
 
             MovieContext movieContext = _factory.CreateDbContext();
             Movie? m = movieContext.Movie.AsNoTracking()
