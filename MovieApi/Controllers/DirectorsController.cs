@@ -172,7 +172,9 @@ public class DirectorsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteDirector(int? id)
     {
-        Director? director = await _context.Director.FindAsync(id);
+        Director? director = await _context.Director
+            .Include(d => d.Movies)
+            .FirstOrDefaultAsync(d => d.Id == id);
         if (director == null)
         {
             return NotFound();

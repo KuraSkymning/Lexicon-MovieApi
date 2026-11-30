@@ -96,7 +96,7 @@ namespace MovieApiTests
         public async Task TestPutDirector()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/directors/111";
+            string url = "/api/directors/123";
             DirectorCreateDto director = new()
             {
                 Name = "Abc Def",
@@ -111,7 +111,7 @@ namespace MovieApiTests
 
             MovieContext movieContext = _factory.CreateDbContext();
             Director? dir = movieContext.Director.AsNoTracking()
-                .FirstOrDefault(m => m.Id == 111);
+                .FirstOrDefault(m => m.Id == 123);
             Assert.NotNull(dir);
             Assert.Equal(director.Name, dir.Name);
             Assert.Equal(director.BirthYear, dir.BirthYear);
@@ -136,9 +136,9 @@ namespace MovieApiTests
         }
 
         [Theory]
-        [InlineData(1, 100)]
+        [InlineData(10, 100)]
         [InlineData(50, 50)]
-        [InlineData(100, 1)]
+        [InlineData(100, 10)]
         public async Task TestPostMovieDirector(int movieId, int directorId)
         {
             HttpClient client = _factory.CreateClient();
