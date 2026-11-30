@@ -135,7 +135,7 @@ public class ActorsController : ControllerBase
 
     // POST: api/movies/{movieId}/actors/{actorId}
     [HttpPost("~/api/movies/{movieId}/actors/{actorId}")]
-    public async Task<ActionResult<ActorDto>> PostMovieActor(int? movieId, int? actorId)
+    public async Task<IActionResult> PostMovieActor(int? movieId, int? actorId)
     {
         if (movieId == null || actorId == null)
         {
@@ -168,7 +168,7 @@ public class ActorsController : ControllerBase
 
     // POST: api/movies/{movieId}/actors
     [HttpPost("~/api/movies/{movieId}/actors")]
-    public async Task<ActionResult<ActorDto>> PostMovieActorRole(int? movieId, MovieActorCreateDto movieActor)
+    public async Task<IActionResult> PostMovieActorRole(int? movieId, MovieActorCreateDto movieActor)
     {
         if (movieId == null)
         {
