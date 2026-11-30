@@ -143,7 +143,7 @@ public class DirectorsController : ControllerBase
 
     // POST: api/movies/{movieId}/directors/{directorId}
     [HttpPost("~/api/movies/{movieId}/directors/{directorId}")]
-    public async Task<ActionResult<DirectorDto>> PostMovieDirector(int? movieId, int? directorId)
+    public async Task<IActionResult> PostMovieDirector(int? movieId, int? directorId)
     {
         if (movieId == null || directorId == null)
         {
