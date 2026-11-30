@@ -39,7 +39,7 @@ namespace MovieApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Actor");
+                    b.ToTable("Actor", (string)null);
                 });
 
             modelBuilder.Entity("MovieApi.Models.Country", b =>
@@ -57,7 +57,7 @@ namespace MovieApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Country");
+                    b.ToTable("Country", (string)null);
                 });
 
             modelBuilder.Entity("MovieApi.Models.Director", b =>
@@ -78,7 +78,7 @@ namespace MovieApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Director");
+                    b.ToTable("Director", (string)null);
                 });
 
             modelBuilder.Entity("MovieApi.Models.Genre", b =>
@@ -96,7 +96,7 @@ namespace MovieApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Genre");
+                    b.ToTable("Genre", (string)null);
                 });
 
             modelBuilder.Entity("MovieApi.Models.Movie", b =>
@@ -130,7 +130,7 @@ namespace MovieApi.Migrations
 
                     b.HasIndex("DirectorId");
 
-                    b.ToTable("Movie");
+                    b.ToTable("Movie", (string)null);
                 });
 
             modelBuilder.Entity("MovieApi.Models.MovieActor", b =>
@@ -148,7 +148,7 @@ namespace MovieApi.Migrations
 
                     b.HasIndex("ActorId");
 
-                    b.ToTable("MovieActor");
+                    b.ToTable("MovieActor", (string)null);
                 });
 
             modelBuilder.Entity("MovieApi.Models.MovieDetails", b =>
@@ -177,7 +177,7 @@ namespace MovieApi.Migrations
                     b.HasIndex("MovieId")
                         .IsUnique();
 
-                    b.ToTable("MovieDetails");
+                    b.ToTable("MovieDetails", (string)null);
                 });
 
             modelBuilder.Entity("MovieApi.Models.Review", b =>
@@ -206,7 +206,7 @@ namespace MovieApi.Migrations
 
                     b.HasIndex("MovieId");
 
-                    b.ToTable("Review");
+                    b.ToTable("Review", (string)null);
                 });
 
             modelBuilder.Entity("MovieGenre", b =>
@@ -221,7 +221,7 @@ namespace MovieApi.Migrations
 
                     b.HasIndex("MoviesId");
 
-                    b.ToTable("MovieGenre");
+                    b.ToTable("MovieGenre", (string)null);
                 });
 
             modelBuilder.Entity("MovieApi.Models.Movie", b =>
