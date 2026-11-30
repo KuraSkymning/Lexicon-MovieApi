@@ -36,12 +36,14 @@ namespace MovieApi.Data
             modelBuilder.Entity<Movie>()
                 .HasOne(m => m.Director)
                 .WithMany(c => c.Movies)
-                .HasForeignKey(m => m.DirectorId);
+                .HasForeignKey(m => m.DirectorId)
+                .IsRequired(false);
 
             modelBuilder.Entity<Movie>()
                 .HasOne(m => m.Country)
                 .WithMany(c => c.Movies)
-                .HasForeignKey(m => m.CountryId);
+                .HasForeignKey(m => m.CountryId)
+                .IsRequired(false);
 
             modelBuilder.Entity<Review>()
                 .HasOne(r => r.Movie)
