@@ -40,7 +40,8 @@ namespace MovieApi.Repositories
 
         public async Task<Movie?> GetDetailedAsync(int id)
         {
-            return await _context.Movie.AsNoTracking()
+            return await _context.Movie
+                //.AsNoTracking()
                 .Include(m => m.Genres)
                 .Include(m => m.Country)
                 .Include(m => m.Director)
@@ -91,9 +92,9 @@ namespace MovieApi.Repositories
             {
                 movies = movies.Skip((page - 1) * pageSize);
             }
-            movies = movies.Take(pageSize);
+            var result = await movies.Take(pageSize).ToListAsync();
 
-            return (movies, total);
+            return (movies: result, total);
         }
 
         public async void Remove(Movie movie)

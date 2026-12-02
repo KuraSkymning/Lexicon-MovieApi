@@ -7,8 +7,9 @@ namespace MovieApi.Repositories
     {
         private readonly MovieContext _context;
         private IMovieRepository? _movieRepository;
-        private IReviewRepository? _reviewRepository;
         private IActorRepository? _actorRepository;
+        private IMovieActorRepository? _movieActorRepository;
+        private IReviewRepository? _reviewRepository;
         private ICountryRepository? _countryRepository;
         private IGenreRepository? _genreRepository;
 
@@ -59,6 +60,15 @@ namespace MovieApi.Repositories
             {
                 _genreRepository ??= new GenreRepository(_context);
                 return _genreRepository;
+            }
+        }
+
+        public IMovieActorRepository MovieActors
+        {
+            get
+            {
+                _movieActorRepository ??= new MovieActorRepository(_context);
+                return _movieActorRepository;
             }
         }
 
