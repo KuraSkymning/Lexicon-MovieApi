@@ -10,7 +10,7 @@ namespace MovieApi.Repositories
     {
         private readonly MovieContext _context;
 
-        ReviewRepository(MovieContext context)
+        public ReviewRepository(MovieContext context)
         {
             _context = context;
         }
@@ -18,7 +18,6 @@ namespace MovieApi.Repositories
         public async void Add(Review review)
         {
             _context.Review.Add(review);
-            await _context.SaveChangesAsync();
         }
 
         public async Task<bool> AnyAsync(int id)
@@ -39,13 +38,11 @@ namespace MovieApi.Repositories
         public async void Remove(Review review)
         {
             _context.Review.Remove(review);
-            await _context.SaveChangesAsync();
         }
 
         public async void Update(Review review)
         {
-            _context.Update(review);
-            await _context.SaveChangesAsync();
+            _context.Review.Update(review);
         }
     }
 }

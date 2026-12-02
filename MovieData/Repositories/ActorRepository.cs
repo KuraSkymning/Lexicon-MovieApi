@@ -10,15 +10,14 @@ namespace MovieApi.Repositories
     {
         private readonly MovieContext _context;
 
-        ActorRepository(MovieContext context)
+        public ActorRepository(MovieContext context)
         {
             _context = context;
         }
 
-        public async void Add(Actor actor)
+        public void Add(Actor actor)
         {
             _context.Actor.Add(actor);
-            await _context.SaveChangesAsync();
         }
 
         public async Task<bool> AnyAsync(int id)
@@ -39,13 +38,11 @@ namespace MovieApi.Repositories
         public async void Remove(Actor actor)
         {
             _context.Actor.Remove(actor);
-            await _context.SaveChangesAsync();
         }
 
         public async void Update(Actor actor)
         {
-            _context.Update(actor);
-            await _context.SaveChangesAsync();
+            _context.Actor.Update(actor);
         }
     }
 }
