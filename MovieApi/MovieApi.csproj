@@ -21,8 +21,4 @@
     <PackageReference Include="Scalar.AspNetCore" Version="3.3.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\MovieData\MovieData.csproj" />
-  </ItemGroup>
-
 </Project>
