@@ -51,7 +51,7 @@ namespace MovieApiTests
         [InlineData(10, 25)]
         public async Task TestGetMoviesWithPageSize(int page, int size)
         {
-            string url = $"/api/movies?page={page}&size={size}";
+            string url = $"/api/movies?page={page}&pageSize={size}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -198,7 +198,7 @@ namespace MovieApiTests
         public async Task TestPutMovie()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/movies/111";
+            string url = "/api/movies/99";
             MovieUpdateDto movie = new()
             {
                 Title = "Abc",
@@ -222,7 +222,7 @@ namespace MovieApiTests
                 .Include(m => m.Details)
                 .Include(m => m.Genres)
                 .Include(m => m.Country)
-                .FirstOrDefault(m => m.Id == 111);
+                .FirstOrDefault(m => m.Id == 99);
             Assert.NotNull(m);
             Assert.Equal(movie.Title, m.Title);
             Assert.Equal(movie.Year, m.Year);

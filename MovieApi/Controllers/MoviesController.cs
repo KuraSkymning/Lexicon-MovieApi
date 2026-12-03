@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
-using Microsoft.EntityFrameworkCore;
-using MovieApi.Data;
+using MovieApi.DomainContracts;
 using MovieApi.DTOs;
 using MovieApi.Models;
 
@@ -11,10 +10,11 @@ namespace MovieApi.Controllers;
 [ApiController]
 public class MoviesController : ControllerBase
 {
-    private readonly MovieContext _context;
-    public MoviesController(MovieContext context)
+    private readonly IUnitOfWork _unitOfWork;
+
+    public MoviesController(IUnitOfWork unitOfWork)
     {
-        _context = context;
+        _unitOfWork = unitOfWork;
     }
 
     // GET: api/Movies?genre=...&year=...&country=...&director=...&actor=...&language=...
@@ -22,62 +22,24 @@ public class MoviesController : ControllerBase
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovie(
         [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? country,
         [FromQuery] string? director, [FromQuery] string? actor, [FromQuery] string? language,
-        [FromQuery] int page, [FromQuery] int size)
+        [FromQuery] int page, [FromQuery] int pageSize)
     {
-        IQueryable<Movie> result = _context.Movie
-            .AsNoTracking()
-            .Include(m => m.Country)
-            .Include(m => m.Genres);
-
-        if (genre != null)
-        {
-            result = result.Where(m => m.Genres.Any(g => g.GenreName == genre));
-        }
-        if (year != null)
-        {
-            result = result.Where(m => m.Year == year);
-        }
-        if (country != null)
-        {
-            result = result.Where(m => m.Country != null && m.Country.CountryName == country);
-        }
-        if (director != null)
-        {
-            result = result.Where(m => m.Director != null && m.Director.Name == director);
-        }
-        if (actor != null)
-        {
-            result = result.Where(m => m.Actors.Any(a => a.Name == actor));
-        }
-        if (language != null)
-        {
-            result = result.Where(m => m.Details != null && m.Details.Language == language);
-        }
-
-        result = result.OrderBy(m => m.Id);
-
-        int total = await result.CountAsync();
-        size = size < 1 ? 15 : Math.Min(size, 30);
+        pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
         page = Math.Clamp(page, 1, 999999);
-        if (page > 1)
-        {
-            result = result.Skip((page - 1) * size);
-        }
-        result = result.Take(size);
-        HttpContext.Response.Headers.Link = GetLinkHeader(page, size, total, Request);
 
-        return await result.Select(m => MovieToMovieDto(m)).ToListAsync();
+        var (movies, total) = await _unitOfWork.Movies.GetFilteredAsync(
+            page, pageSize, genre, year, country, director, actor, language);
+
+        HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);
+
+        return movies.Select(m => MovieToMovieDto(m)).ToList();
     }
 
     // GET: api/Movies/5
     [HttpGet("{id}")]
     public async Task<ActionResult<MovieDto>> GetMovie(int id)
     {
-        Movie? movie = await _context.Movie
-            .AsNoTracking()
-            .Include(m => m.Country)
-            .Include(m => m.Genres)
-            .FirstOrDefaultAsync(m => m.Id == id);
+        Movie? movie = await _unitOfWork.Movies.GetAsync(id);
         if (movie == null)
         {
             return NotFound();
@@ -90,15 +52,8 @@ public class MoviesController : ControllerBase
     [HttpGet("{id}/details")]
     public async Task<ActionResult<MovieDetailDto>> GetMovieDetails(int id)
     {
-        Movie? movie = await _context.Movie
-            .AsNoTracking()
-            .Include(m => m.Genres)
-            .Include(m => m.Country)
-            .Include(m => m.Director)
-            .Include(m => m.Details)
-            .Include(m => m.Actors)
-            .Include(m => m.Reviews)
-            .FirstOrDefaultAsync(m => m.Id == id);
+        Movie? movie = await _unitOfWork.Movies.GetDetailedAsync(id);
+
         if (movie == null)
         {
             return NotFound();
@@ -127,7 +82,7 @@ public class MoviesController : ControllerBase
                     Name = a.Name,
                     BirthYear = a.BirthYear
                 },
-                Role = _context.MovieActor.Find(movie.Id, a.Id)?.Role
+                //Role = _unitOfWork.MovieActor.Find(movie.Id, a.Id)?.Role
             })],
             Reviews = [.. movie.Reviews.Select(r => new ReviewDto() {
                 Id = r.Id,
@@ -148,10 +103,7 @@ public class MoviesController : ControllerBase
             return BadRequest();
         }
 
-        Movie? existingMovie = await _context.Movie
-            .Include(m => m.Genres)
-            .Include(m => m.Details)
-            .FirstOrDefaultAsync(m => m.Id == id);
+        Movie? existingMovie = await _unitOfWork.Movies.GetAsync((int)id);
         if (existingMovie == null)
         {
             return NotFound();
@@ -190,7 +142,9 @@ public class MoviesController : ControllerBase
             existingMovie.Details = null;
         }
 
-        await _context.SaveChangesAsync();
+        _unitOfWork.Movies.Update(existingMovie);
+
+        await _unitOfWork.CompleteAsync();
 
         return NoContent();
     }
@@ -219,27 +173,30 @@ public class MoviesController : ControllerBase
             };
         }
 
-        _context.Movie.Add(m);
+        _unitOfWork.Movies.Add(m);
 
-        await _context.SaveChangesAsync();
+        await _unitOfWork.CompleteAsync();
 
-        MovieDto movieDto = MovieToMovieDto(m);
-        return CreatedAtAction("GetMovie", new { id = m.Id }, movieDto);
+        return CreatedAtAction("GetMovie", new { id = m.Id }, MovieToMovieDto(m));
     }
 
     // DELETE: api/Movies/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteMovie(int? id)
     {
-        Movie? movie = await _context.Movie.FindAsync(id);
+        if (id == null)
+            return BadRequest();
+
+        Movie? movie = await _unitOfWork.Movies.GetAsync((int)id);
+
         if (movie == null)
         {
             return NotFound();
         }
 
-        _context.Movie.Remove(movie);
+        _unitOfWork.Movies.Remove(movie);
 
-        await _context.SaveChangesAsync();
+        await _unitOfWork.CompleteAsync();
 
         return NoContent();
     }
@@ -259,31 +216,40 @@ public class MoviesController : ControllerBase
 
     private async Task<Country> GetCountry(string country)
     {
-        Country? result = await _context.Country
-            .FirstOrDefaultAsync(c => c.CountryName == country);
+        Country? result = await _unitOfWork.Countries.GetAsync(country);
+
         if (result == null)
         {
             result = new Country() { CountryName = country };
-            _context.Country.Add(result);
+            _unitOfWork.Countries.Add(result);
+            await _unitOfWork.CompleteAsync();
         }
+
         return result;
     }
 
     private async Task<List<Genre>> GetGenres(IEnumerable<string> genreNames)
     {
         genreNames = genreNames.Distinct();
-        List<Genre> existingGenres = await _context.Genre
-            .Where(g => genreNames.Contains(g.GenreName))
-            .ToListAsync();
+
+        IList<Genre> existingGenres = [];
+        foreach (string g in genreNames)
+        {
+            Genre? gen = await _unitOfWork.Genres.GetAsync(g);
+            if (gen != null)
+            {
+                existingGenres.Add(gen);
+            }
+        }
 
         List<Genre> genres = [];
         foreach (string name in genreNames)
         {
-            Genre? genre = existingGenres.Find(g => g.GenreName == name);
+            Genre? genre = existingGenres.FirstOrDefault(g => g.GenreName == name);
             if (genre == null)
             {
                 genre = new Genre() { GenreName = name };
-                _context.Genre.Add(genre);
+                _unitOfWork.Genres.Add(genre);
             }
             genres.Add(genre);
         }
@@ -291,19 +257,19 @@ public class MoviesController : ControllerBase
         return genres;
     }
 
-    public static string GetLinkHeader(int page, int pagesize, int total, HttpRequest request)
+    public static string GetLinkHeader(int page, int pageSize, int total, HttpRequest request)
     {
         string url = $"{request.Scheme}://{request.Host}{request.PathBase}{request.Path}";
         var queryString = QueryHelpers.ParseQuery(request.QueryString.ToString());
 
-        int last = total / pagesize + ((total % pagesize) != 0 ? 1 : 0);
+        int last = total / pageSize + ((total % pageSize) != 0 ? 1 : 0);
         if (last < 1)
         {
             last = 1;
         }
 
         queryString["page"] = "1";
-        queryString["size"] = pagesize.ToString();
+        queryString["size"] = pageSize.ToString();
         string result = "<" + QueryHelpers.AddQueryString(url, queryString) + ">; rel=\"first\"";
 
         if (page > 1)
