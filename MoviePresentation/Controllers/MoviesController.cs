@@ -13,6 +13,10 @@ public class MoviesController : ControllerBase
 {
     private readonly IMovieService _movieService;
 
+    public static int DefaultPageSize => 10;
+
+    public static int MaxPageSize => 100;
+
     public MoviesController(IMovieService movieService)
     {
         _movieService = movieService;
@@ -25,13 +29,14 @@ public class MoviesController : ControllerBase
         [FromQuery] string? director, [FromQuery] string? actor, [FromQuery] string? language,
         [FromQuery] int page, [FromQuery] int pageSize)
     {
-        pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
+        pageSize = pageSize < 1 ? DefaultPageSize : Math.Min(pageSize, MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
         var (movies, total) = await _movieService.GetFilteredAsync(
             page, pageSize, genre, year, country, director, actor, language);
 
         HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] = GetPaginationHeader(page, pageSize, total);
 
         return movies.Select(m => MovieToMovieDto(m)).ToList();
     }
@@ -300,5 +305,16 @@ public class MoviesController : ControllerBase
         result += ", <" + QueryHelpers.AddQueryString(url, queryString) + ">; rel=\"last\"";
 
         return result;
+    }
+
+    public static string GetPaginationHeader(int page, int pageSize, int total)
+    {
+        int last = total / pageSize + ((total % pageSize) != 0 ? 1 : 0);
+        if (last < 1)
+        {
+            last = 1;
+        }
+
+        return $"{{ totalItems: {total}, currentPage: {page}, totalPages: {last}, pageSize: {pageSize} }}";
     }
 }

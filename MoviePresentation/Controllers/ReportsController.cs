@@ -40,12 +40,16 @@ public class ReportsController : ControllerBase
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetWithMostReviews(
         [FromQuery] int page, [FromQuery] int pageSize)
     {
-        pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
+        pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
+            Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
         var (result, total) = await _reportService.GetMoviesWithMostReviews(page, pageSize);
 
-        HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers.Link =
+            MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] =
+            MoviesController.GetPaginationHeader(page, pageSize, total);
 
         return result.ToList();
     }
@@ -55,12 +59,16 @@ public class ReportsController : ControllerBase
     public async Task<ActionResult<IEnumerable<ActorDto>>> GetMostActive(
         [FromQuery] int page, [FromQuery] int pageSize)
     {
-        pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
+        pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
+            Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
         var (actors, total) = await _reportService.GetMostActiveActors(page, pageSize);
 
-        HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers.Link =
+            MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] =
+            MoviesController.GetPaginationHeader(page, pageSize, total);
 
         return actors.ToList();
     }

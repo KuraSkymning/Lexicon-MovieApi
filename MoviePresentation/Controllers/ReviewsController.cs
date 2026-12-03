@@ -23,12 +23,16 @@ public class ReviewsController : ControllerBase
     public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReview(
         [FromQuery] string? reviewerName, [FromQuery] int page, [FromQuery] int pageSize)
     {
-        pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
+        pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
+            Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
         var (result, total) = await _reviewService.GetFilteredAsync(page, pageSize, reviewerName);
 
-        HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers.Link =
+            MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] =
+            MoviesController.GetPaginationHeader(page, pageSize, total);
 
         return result.Select(r => new ReviewDto()
         {

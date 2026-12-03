@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using MovieApi.Controllers;
 using MovieApi.Data;
 using MovieApi.DTOs;
 using MovieApi.Models;
@@ -38,8 +39,8 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
-            Assert.Equal(15, body.Count);
-            for (int i = 0; i < 15; i++)
+            Assert.Equal(MoviesController.DefaultPageSize, body.Count);
+            for (int i = 0; i < MoviesController.DefaultPageSize; i++)
             {
                 Assert.Equal(i + 1, body[i].Id);
             }

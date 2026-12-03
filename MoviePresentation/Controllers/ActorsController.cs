@@ -23,12 +23,16 @@ public class ActorsController : ControllerBase
     public async Task<ActionResult<IEnumerable<ActorDto>>> GetActor(
         [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int pageSize)
     {
-        pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
+        pageSize = pageSize < 1 ? MoviesController.DefaultPageSize : 
+            Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
         var (result, total) = await _actorService.GetFilteredAsync(page, pageSize, birthYear);
 
-        HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers.Link = 
+            MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] = 
+            MoviesController.GetPaginationHeader(page, pageSize, total);
 
         return result.Select(a => new ActorDto()
         {
