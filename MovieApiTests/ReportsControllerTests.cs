@@ -37,7 +37,7 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
-            Assert.Equal(15, body.Count);
+            Assert.Equal(21, body.Count);
 
             foreach (GenreWithMoviesDto genre in body)
             {
@@ -58,7 +58,7 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
-            Assert.Equal(15, body.Count);
+            Assert.Equal(21, body.Count);
 
             MovieContext _context = _factory.CreateDbContext();
             foreach (GenreWithRatingDto genre in body)
