@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using MovieApi.DomainContracts;
 using MovieApi.DTOs;
 using MovieApi.Models;
+using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
 
@@ -9,10 +9,13 @@ namespace MovieApi.Controllers;
 [ApiController]
 public class ReviewsController : ControllerBase
 {
-    private readonly IUnitOfWork _unitOfWork;
-    public ReviewsController(IUnitOfWork unitOfWork)
+    private readonly IReviewService _reviewService;
+    private readonly IMovieService _movieService;
+
+    public ReviewsController(IReviewService reviewService, IMovieService movieService)
     {
-        _unitOfWork = unitOfWork;
+        _reviewService = reviewService;
+        _movieService = movieService;
     }
 
     // GET: api/Reviews?reviewerName=...
@@ -23,7 +26,7 @@ public class ReviewsController : ControllerBase
         pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _unitOfWork.Reviews.GetFilteredAsync(page, pageSize, reviewerName);
+        var (result, total) = await _reviewService.GetFilteredAsync(page, pageSize, reviewerName);
 
         HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, pageSize, total, Request);
 
@@ -46,7 +49,7 @@ public class ReviewsController : ControllerBase
             return NotFound();
         }
 
-        Movie? movie = await _unitOfWork.Movies.GetDetailedAsync((int)movieId);
+        Movie? movie = await _movieService.GetDetailedAsync((int)movieId);
 
         if (movie == null)
         {
@@ -67,7 +70,7 @@ public class ReviewsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<ReviewDto>> GetReview(int id)
     {
-        Review? review = await _unitOfWork.Reviews.GetAsync(id);
+        Review? review = await _reviewService.GetAsync(id);
 
         if (review == null)
         {
@@ -94,7 +97,7 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
-        Review? r = await _unitOfWork.Reviews.GetAsync((int)id);
+        Review? r = await _reviewService.GetAsync((int)id);
 
         if (r == null)
         {
@@ -105,7 +108,7 @@ public class ReviewsController : ControllerBase
         r.Comment = review.Comment;
         r.Rating = review.Rating;
 
-        await _unitOfWork.CompleteAsync();
+        await _reviewService.CompleteAsync();
 
         return NoContent();
     }
@@ -120,7 +123,7 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
-        if (!await _unitOfWork.Movies.AnyAsync((int)movieId))
+        if (!await _movieService.AnyAsync((int)movieId))
         {
             return NotFound();
         }
@@ -133,9 +136,9 @@ public class ReviewsController : ControllerBase
             MovieId = (int)movieId
         };
 
-        _unitOfWork.Reviews.Add(r);
+        _reviewService.Add(r);
 
-        await _unitOfWork.CompleteAsync();
+        await _reviewService.CompleteAsync();
 
         ReviewDto reviewDto = new()
         {
@@ -157,16 +160,16 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
-        Review? review = await _unitOfWork.Reviews.GetAsync((int)id);
+        Review? review = await _reviewService.GetAsync((int)id);
 
         if (review == null)
         {
             return NotFound();
         }
 
-        _unitOfWork.Reviews.Remove(review);
+        _reviewService.Remove(review);
 
-        await _unitOfWork.CompleteAsync();
+        await _reviewService.CompleteAsync();
 
         return NoContent();
     }

@@ -9,9 +9,13 @@ namespace MovieServices
 
         public IActorService ActorService => new ActorService(_unitOfWork);
 
+        public IDirectorService DirectorService => new DirectorService(_unitOfWork);
+
         public IMovieService MovieService => new MovieService(_unitOfWork);
 
-        public IReviewService ReviewService => throw new NotImplementedException();
+        public IReportService ReportService => new ReportService(_unitOfWork);
+
+        public IReviewService ReviewService => new ReviewService(_unitOfWork);
 
         public ServiceManager(IUnitOfWork unitOfWork)
         {

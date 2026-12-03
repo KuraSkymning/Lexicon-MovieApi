@@ -1,5 +1,4 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using MovieApi.Data;
 using MovieApi.DomainContracts;
 using MovieApi.Models;
@@ -18,11 +17,6 @@ namespace MovieApi.Repositories
         public async void Add(Review review)
         {
             _context.Review.Add(review);
-        }
-
-        public async Task<bool> AnyAsync(int id)
-        {
-            return (await _context.Review.FindAsync(id)) != null;
         }
 
         public async Task<(IEnumerable<Review> reviews, int total)> GetFilteredAsync(
@@ -55,11 +49,6 @@ namespace MovieApi.Repositories
         public async void Remove(Review review)
         {
             _context.Review.Remove(review);
-        }
-
-        public async void Update(Review review)
-        {
-            _context.Review.Update(review);
         }
     }
 }

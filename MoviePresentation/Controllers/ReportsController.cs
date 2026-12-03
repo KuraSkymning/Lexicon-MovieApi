@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using MovieApi.DomainContracts;
 using MovieApi.DTOs;
+using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
 
@@ -8,31 +8,32 @@ namespace MovieApi.Controllers;
 [ApiController]
 public class ReportsController : ControllerBase
 {
-    private readonly IUnitOfWork _unitOfWork;
-    public ReportsController(IUnitOfWork unitOfWork)
+    private readonly IReportService _reportService;
+
+    public ReportsController(IReportService reportService)
     {
-        _unitOfWork = unitOfWork;
+        _reportService = reportService;
     }
 
     // GET: api/reports/movies/top-5-per-genre
     [HttpGet("movies/top-5-per-genre")]
     public async Task<ActionResult<IEnumerable<GenreWithMoviesDto>>> GetTop5()
     {
-        return (await _unitOfWork.Reports.GetTop5MoviesPerGenre()).ToList();
+        return (await _reportService.GetTop5MoviesPerGenre()).ToList();
     }
 
     // GET: api/reports/movies/average-ratings
     [HttpGet("movies/average-ratings")]
     public async Task<ActionResult<IEnumerable<GenreWithRatingDto>>> GetAverageRatings()
     {
-        return (await _unitOfWork.Reports.GetAverageRatingsPerGenre()).ToList();
+        return (await _reportService.GetAverageRatingsPerGenre()).ToList();
     }
 
     // GET: /api/reports/movies/longest-per-country
     [HttpGet("movies/longest-per-country")]
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetLongestPerCountry()
     {
-        return (await _unitOfWork.Reports.GetLongestMoviesPerCountry()).ToList();
+        return (await _reportService.GetLongestMoviesPerCountry()).ToList();
     }
 
     [HttpGet("movies/with-most-reviews")]
@@ -42,7 +43,7 @@ public class ReportsController : ControllerBase
         pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _unitOfWork.Reports.GetMoviesWithMostReviews(page, pageSize);
+        var (result, total) = await _reportService.GetMoviesWithMostReviews(page, pageSize);
 
         HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, pageSize, total, Request);
 
@@ -57,7 +58,7 @@ public class ReportsController : ControllerBase
         pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
         page = Math.Clamp(page, 1, 999999);
 
-        var (actors, total) = await _unitOfWork.Reports.GetMostActiveActors(page, pageSize);
+        var (actors, total) = await _reportService.GetMostActiveActors(page, pageSize);
 
         HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, pageSize, total, Request);
 
@@ -67,6 +68,6 @@ public class ReportsController : ControllerBase
     [HttpGet("genres/popular")]
     public async Task<ActionResult<IEnumerable<string>>> GetGenresPopular()
     {
-        return (await _unitOfWork.Reports.GetGenresByPopularity()).ToList();
+        return (await _reportService.GetGenresByPopularity()).ToList();
     }
 }
