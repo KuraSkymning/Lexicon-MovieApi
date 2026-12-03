@@ -1,9 +1,7 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using MovieApi.Data;
 using MovieApi.DomainContracts;
 using MovieApi.Models;
-using System.Numerics;
 
 namespace MovieApi.Repositories
 {

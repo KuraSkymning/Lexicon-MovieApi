@@ -97,7 +97,7 @@ namespace MovieApiTests
         {
             HttpClient client = _factory.CreateClient();
             string url = "/api/actors/111";
-            ActorCreateDto actor = new()
+            ActorUpdateDto actor = new()
             {
                 Name = "Abc Def",
                 BirthYear = 2000

@@ -25,9 +25,26 @@ namespace MovieApi.Repositories
             return (await _context.Review.FindAsync(id)) != null;
         }
 
-        public async Task<IEnumerable<Review>> GetAllAsync()
+        public async Task<(IEnumerable<Review> reviews, int total)> GetFilteredAsync(
+            int page, int pageSize, string? reviewerName)
         {
-            return await _context.Review.ToListAsync();
+            IQueryable<Review> reviews = _context.Review.AsNoTracking();
+
+            if (reviewerName != null)
+            {
+                reviews = reviews.Where(r => r.ReviewerName == reviewerName);
+            }
+
+            reviews = reviews.OrderBy(m => m.Id);
+
+            int total = await reviews.CountAsync();
+            if (page > 1)
+            {
+                reviews = reviews.Skip((page - 1) * pageSize);
+            }
+            var result = await reviews.Take(pageSize).ToListAsync();
+
+            return (reviews: result, total);
         }
 
         public async Task<Review?> GetAsync(int id)
