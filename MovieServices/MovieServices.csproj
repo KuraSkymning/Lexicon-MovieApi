@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MovieContracts\MovieContracts.csproj" />
-    <ProjectReference Include="..\MovieCore\MovieCore.csproj" />
   </ItemGroup>
 
 </Project>
