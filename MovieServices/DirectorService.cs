@@ -2,7 +2,7 @@
 using MovieApi.Models;
 using MovieApi.ServiceContracts;
 
-namespace MovieServices
+namespace MovieApi.Services
 {
     public class DirectorService : IDirectorService
     {

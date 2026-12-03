@@ -1,7 +1,7 @@
 ﻿using MovieApi.DomainContracts;
 using MovieApi.ServiceContracts;
 
-namespace MovieServices
+namespace MovieApi.Services
 {
     public class ServiceManager : IServiceManager
     {
