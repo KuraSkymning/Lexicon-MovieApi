@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using MovieApi.DomainContracts;
 using MovieApi.DTOs;
 using MovieApi.Models;
+using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
 
@@ -9,10 +9,13 @@ namespace MovieApi.Controllers;
 [ApiController]
 public class DirectorsController : ControllerBase
 {
-    private readonly IUnitOfWork _unitOfWork;
-    public DirectorsController(IUnitOfWork unitOfWork)
+    private readonly IDirectorService _directorService;
+    private readonly IMovieService _movieService;
+
+    public DirectorsController(IDirectorService directorService, IMovieService movieService)
     {
-        _unitOfWork = unitOfWork;
+        _directorService = directorService;
+        _movieService = movieService;
     }
 
     // GET: api/Directors?birthYear=...
@@ -23,7 +26,7 @@ public class DirectorsController : ControllerBase
         pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _unitOfWork.Directors.GetFilteredAsync(page, pageSize, birthYear);
+        var (result, total) = await _directorService.GetFilteredAsync(page, pageSize, birthYear);
 
         HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, pageSize, total, Request);
 
@@ -40,7 +43,7 @@ public class DirectorsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<DirectorDto>> GetDirector(int id)
     {
-        Director? director = await _unitOfWork.Directors.GetAsync(id);
+        Director? director = await _directorService.GetAsync(id);
 
         if (director == null)
         {
@@ -73,9 +76,9 @@ public class DirectorsController : ControllerBase
             BirthYear = director.BirthYear
         };
 
-        _unitOfWork.Directors.Update(dir);
+        _directorService.Update(dir);
 
-        await _unitOfWork.CompleteAsync();
+        await _directorService.CompleteAsync();
 
         return NoContent();
     }
@@ -91,9 +94,9 @@ public class DirectorsController : ControllerBase
             BirthYear = director.BirthYear
         };
 
-        _unitOfWork.Directors.Add(d);
+        _directorService.Add(d);
 
-        await _unitOfWork.CompleteAsync();
+        await _directorService.CompleteAsync();
 
         DirectorDto directorDto = new()
         {
@@ -113,14 +116,14 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        Movie? movie = await _unitOfWork.Movies.GetDetailedAsync((int)movieId);
+        Movie? movie = await _movieService.GetDetailedAsync((int)movieId);
 
         if (movie == null)
         {
             return NotFound();
         }
 
-        Director? director = await _unitOfWork.Directors.GetAsync((int)directorId);
+        Director? director = await _directorService.GetAsync((int)directorId);
 
         if (director == null)
         {
@@ -132,7 +135,7 @@ public class DirectorsController : ControllerBase
             movie.Director = director;
         }
 
-        await _unitOfWork.CompleteAsync();
+        await _directorService.CompleteAsync();
 
         return NoContent();
     }
@@ -146,16 +149,16 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        Director? director = await _unitOfWork.Directors.GetAsync((int)id);
+        Director? director = await _directorService.GetAsync((int)id);
 
         if (director == null)
         {
             return NotFound();
         }
 
-        _unitOfWork.Directors.Remove(director);
+        _directorService.Remove(director);
 
-        await _unitOfWork.CompleteAsync();
+        await _directorService.CompleteAsync();
 
         return NoContent();
     }

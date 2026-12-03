@@ -19,11 +19,6 @@ namespace MovieApi.Repositories
             _context.Director.Add(director);
         }
 
-        public async Task<bool> AnyAsync(int id)
-        {
-            return (await _context.Director.FindAsync(id)) != null;
-        }
-
         public async Task<Director?> GetAsync(int id)
         {
             return await _context.Director
