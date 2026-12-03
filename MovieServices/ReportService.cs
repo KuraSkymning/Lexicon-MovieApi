@@ -2,7 +2,7 @@
 using MovieApi.DTOs;
 using MovieApi.ServiceContracts;
 
-namespace MovieServices
+namespace MovieApi.Services
 {
     public class ReportService : IReportService
     {
