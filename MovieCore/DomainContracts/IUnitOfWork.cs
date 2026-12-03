@@ -9,6 +9,7 @@
         IReviewRepository Reviews { get; }
         ICountryRepository Countries { get; }
         IGenreRepository Genres { get; }
+        IReportRepository Reports { get; }
         Task CompleteAsync();
     }
 }
