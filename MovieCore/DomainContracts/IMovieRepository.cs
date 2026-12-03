@@ -4,7 +4,6 @@ namespace MovieApi.DomainContracts
 {
     public interface IMovieRepository
     {
-        Task<IEnumerable<Movie>> GetAllAsync();
         Task<(IEnumerable<Movie> movies, int total)> GetFilteredAsync(
             int page,
             int pageSize,

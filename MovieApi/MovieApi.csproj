@@ -18,11 +18,13 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Scalar.AspNetCore" Version="3.3.0" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.4.2" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\MovieData\MovieData.csproj" />
+    <ProjectReference Include="..\MoviePresentation\MoviePresentation.csproj" />
+    <ProjectReference Include="..\MovieServices\MovieServices.csproj" />
   </ItemGroup>
 
 </Project>

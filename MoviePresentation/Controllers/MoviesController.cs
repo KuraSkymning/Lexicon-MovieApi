@@ -1,8 +1,9 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
-using MovieApi.DomainContracts;
 using MovieApi.DTOs;
 using MovieApi.Models;
+using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
 
@@ -10,11 +11,11 @@ namespace MovieApi.Controllers;
 [ApiController]
 public class MoviesController : ControllerBase
 {
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMovieService _movieService;
 
-    public MoviesController(IUnitOfWork unitOfWork)
+    public MoviesController(IMovieService movieService)
     {
-        _unitOfWork = unitOfWork;
+        _movieService = movieService;
     }
 
     // GET: api/Movies?genre=...&year=...&country=...&director=...&actor=...&language=...
@@ -27,7 +28,7 @@ public class MoviesController : ControllerBase
         pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
         page = Math.Clamp(page, 1, 999999);
 
-        var (movies, total) = await _unitOfWork.Movies.GetFilteredAsync(
+        var (movies, total) = await _movieService.GetFilteredAsync(
             page, pageSize, genre, year, country, director, actor, language);
 
         HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);
@@ -39,7 +40,7 @@ public class MoviesController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<MovieDto>> GetMovie(int id)
     {
-        Movie? movie = await _unitOfWork.Movies.GetAsync(id);
+        Movie? movie = await _movieService.GetAsync(id);
         if (movie == null)
         {
             return NotFound();
@@ -52,7 +53,7 @@ public class MoviesController : ControllerBase
     [HttpGet("{id}/details")]
     public async Task<ActionResult<MovieDetailDto>> GetMovieDetails(int id)
     {
-        Movie? movie = await _unitOfWork.Movies.GetDetailedAsync(id);
+        Movie? movie = await _movieService.GetDetailedAsync(id);
 
         if (movie == null)
         {
@@ -103,7 +104,7 @@ public class MoviesController : ControllerBase
             return BadRequest();
         }
 
-        Movie? existingMovie = await _unitOfWork.Movies.GetAsync((int)id);
+        Movie? existingMovie = await _movieService.GetAsync((int)id);
         if (existingMovie == null)
         {
             return NotFound();
@@ -142,9 +143,9 @@ public class MoviesController : ControllerBase
             existingMovie.Details = null;
         }
 
-        _unitOfWork.Movies.Update(existingMovie);
+        _movieService.Update(existingMovie);
 
-        await _unitOfWork.CompleteAsync();
+        await _movieService.CompleteAsync();
 
         return NoContent();
     }
@@ -173,9 +174,9 @@ public class MoviesController : ControllerBase
             };
         }
 
-        _unitOfWork.Movies.Add(m);
+        _movieService.Add(m);
 
-        await _unitOfWork.CompleteAsync();
+        await _movieService.CompleteAsync();
 
         return CreatedAtAction("GetMovie", new { id = m.Id }, MovieToMovieDto(m));
     }
@@ -187,16 +188,16 @@ public class MoviesController : ControllerBase
         if (id == null)
             return BadRequest();
 
-        Movie? movie = await _unitOfWork.Movies.GetAsync((int)id);
+        Movie? movie = await _movieService.GetAsync((int)id);
 
         if (movie == null)
         {
             return NotFound();
         }
 
-        _unitOfWork.Movies.Remove(movie);
+        _movieService.Remove(movie);
 
-        await _unitOfWork.CompleteAsync();
+        await _movieService.CompleteAsync();
 
         return NoContent();
     }
@@ -216,13 +217,13 @@ public class MoviesController : ControllerBase
 
     private async Task<Country> GetCountry(string country)
     {
-        Country? result = await _unitOfWork.Countries.GetAsync(country);
+        Country? result = await _movieService.GetCountryAsync(country);
 
         if (result == null)
         {
             result = new Country() { CountryName = country };
-            _unitOfWork.Countries.Add(result);
-            await _unitOfWork.CompleteAsync();
+            _movieService.AddCountry(result);
+            await _movieService.CompleteAsync();
         }
 
         return result;
@@ -235,7 +236,7 @@ public class MoviesController : ControllerBase
         IList<Genre> existingGenres = [];
         foreach (string g in genreNames)
         {
-            Genre? gen = await _unitOfWork.Genres.GetAsync(g);
+            Genre? gen = await _movieService.GetGenreAsync(g);
             if (gen != null)
             {
                 existingGenres.Add(gen);
@@ -249,7 +250,7 @@ public class MoviesController : ControllerBase
             if (genre == null)
             {
                 genre = new Genre() { GenreName = name };
-                _unitOfWork.Genres.Add(genre);
+                _movieService.AddGenre(genre);
             }
             genres.Add(genre);
         }
