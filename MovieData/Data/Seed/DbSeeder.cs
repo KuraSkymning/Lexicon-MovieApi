@@ -102,7 +102,8 @@ namespace MovieApi.Data.Seed
 
             foreach (Movie movie in seedData.Movies)
             {
-                for (int i = 0; i < rand.Next(0, 16); i++)
+                int n = rand.Next(0, 11);
+                for (int i = 0; i < n; i++)
                 {
                     movie.Reviews.Add(new Review()
                     {
