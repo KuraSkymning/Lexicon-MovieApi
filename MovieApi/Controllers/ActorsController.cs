@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using MovieApi.DomainContracts;
 using MovieApi.DTOs;
 using MovieApi.Models;
+using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
 
@@ -9,10 +9,13 @@ namespace MovieApi.Controllers;
 [ApiController]
 public class ActorsController : ControllerBase
 {
-    private readonly IUnitOfWork _unitOfWork;
-    public ActorsController(IUnitOfWork unitOfWork)
+    private readonly IActorService _actorService;
+    private readonly IMovieService _movieService;
+
+    public ActorsController(IActorService actorService, IMovieService movieService)
     {
-        _unitOfWork = unitOfWork;
+        _actorService = actorService;
+        _movieService = movieService;
     }
 
     // GET: api/Actors?birthYear=...
@@ -23,7 +26,7 @@ public class ActorsController : ControllerBase
         pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _unitOfWork.Actors.GetFilteredAsync(page, pageSize, birthYear);
+        var (result, total) = await _actorService.GetFilteredAsync(page, pageSize, birthYear);
 
         HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, pageSize, total, Request);
 
@@ -39,7 +42,7 @@ public class ActorsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<ActorWithMoviesDto>> GetActor(int id)
     {
-        Actor? actor = await _unitOfWork.Actors.GetDetailedAsync(id);
+        Actor? actor = await _actorService.GetDetailedAsync(id);
 
         if (actor == null)
         {
@@ -55,7 +58,7 @@ public class ActorsController : ControllerBase
 
         foreach (var movie in actor.Movies)
         {
-            var ma = await _unitOfWork.MovieActors.GetAsync(movie.Id, actor.Id);
+            var ma = await _movieService.GetMovieActorAsync(movie.Id, actor.Id);
             a.Movies.Add(new MovieWithRoleDto()
             {
                 Role = ma?.Role,
@@ -76,7 +79,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        Actor? a = await _unitOfWork.Actors.GetAsync((int)id);
+        Actor? a = await _actorService.GetAsync((int)id);
 
         if (a == null)
         {
@@ -87,9 +90,9 @@ public class ActorsController : ControllerBase
         a.Name = actor.Name;
         a.BirthYear = actor.BirthYear;
 
-        _unitOfWork.Actors.Update(a);
+        _actorService.Update(a);
 
-        await _unitOfWork.CompleteAsync();
+        await _actorService.CompleteAsync();
 
         return NoContent();
     }
@@ -105,9 +108,9 @@ public class ActorsController : ControllerBase
             BirthYear = actor.BirthYear
         };
 
-        _unitOfWork.Actors.Add(a);
+        _actorService.Add(a);
 
-        await _unitOfWork.CompleteAsync();
+        await _actorService.CompleteAsync();
 
         ActorDto actorDto = new()
         {
@@ -127,14 +130,14 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        Movie? movie = await _unitOfWork.Movies.GetDetailedAsync((int)movieId);
+        Movie? movie = await _movieService.GetDetailedAsync((int)movieId);
 
         if (movie == null)
         {
             return NotFound();
         }
 
-        Actor? actor = await _unitOfWork.Actors.GetAsync((int)actorId);
+        Actor? actor = await _actorService.GetAsync((int)actorId);
 
         if (actor == null)
         {
@@ -146,7 +149,7 @@ public class ActorsController : ControllerBase
             movie.Actors.Add(actor);
         }
 
-        await _unitOfWork.CompleteAsync();
+        await _actorService.CompleteAsync();
 
         return NoContent();
     }
@@ -160,17 +163,17 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        if (!await _unitOfWork.Movies.AnyAsync((int)movieId))
+        if (!await _movieService.AnyAsync((int)movieId))
         {
             return NotFound();
         }
 
-        if (!await _unitOfWork.Actors.AnyAsync(movieActor.ActorId))
+        if (!await _actorService.AnyAsync(movieActor.ActorId))
         {
             return NotFound();
         }
 
-        MovieActor? ma = await _unitOfWork.MovieActors.GetAsync((int)movieId, movieActor.ActorId);
+        MovieActor? ma = await _movieService.GetMovieActorAsync((int)movieId, movieActor.ActorId);
         if (ma == null)
         {
             ma = new MovieActor()
@@ -178,11 +181,11 @@ public class ActorsController : ControllerBase
                 MovieId = (int)movieId,
                 ActorId = movieActor.ActorId
             };
-            _unitOfWork.MovieActors.Add(ma);
+            _movieService.AddMovieActor(ma);
         }
         ma.Role = movieActor.Role;
 
-        await _unitOfWork.CompleteAsync();
+        await _actorService.CompleteAsync();
 
         return NoContent();
     }
@@ -196,27 +199,17 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        Actor? actor = await _unitOfWork.Actors.GetAsync((int)id);
+        Actor? actor = await _actorService.GetAsync((int)id);
 
         if (actor == null)
         {
             return NotFound();
         }
 
-        _unitOfWork.Actors.Remove(actor);
+        _actorService.Remove(actor);
 
-        await _unitOfWork.CompleteAsync();
+        await _actorService.CompleteAsync();
 
         return NoContent();
-    }
-
-    private async Task<bool> ActorExists(int? id)
-    {
-        if (id == null)
-        {
-            return false;
-        }
-
-        return await _unitOfWork.Actors.AnyAsync((int)id);
     }
 }

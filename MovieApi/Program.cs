@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using MovieApi.Data;
 using MovieApi.DomainContracts;
 using MovieApi.Repositories;
+using MovieApi.ServiceContracts;
+using MovieServices;
 using Scalar.AspNetCore;
 
 namespace MovieApi
@@ -20,6 +22,8 @@ namespace MovieApi
             builder.Services.AddControllers();
 
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddScoped<IMovieService, MovieService>();
+            builder.Services.AddScoped<IActorService, ActorService>();
 
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
