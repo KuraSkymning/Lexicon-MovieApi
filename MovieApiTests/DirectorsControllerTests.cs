@@ -98,7 +98,7 @@ namespace MovieApiTests
         {
             HttpClient client = _factory.CreateClient();
             string url = "/api/directors/123";
-            DirectorCreateDto director = new()
+            DirectorUpdateDto director = new()
             {
                 Name = "Abc Def",
                 BirthYear = 2000
