@@ -60,6 +60,24 @@ public class MoviesController : ControllerBase
             return NotFound();
         }
 
+        List<ActorWithRoleDto> actors = [];
+
+        foreach (Actor actor in movie.Actors)
+        {
+            MovieActor? movieActor = await _movieService.GetMovieActorAsync(movie.Id, actor.Id);
+
+            actors.Add(new ActorWithRoleDto
+            {
+                Actor = new ActorDto
+                {
+                    Id = actor.Id,
+                    Name = actor.Name,
+                    BirthYear = actor.BirthYear
+                },
+                Role = movieActor?.Role
+            });
+        }
+
         return new MovieDetailDto()
         {
             Id = movie.Id,
@@ -77,14 +95,7 @@ public class MoviesController : ControllerBase
                 Name = movie.Director.Name,
                 BirthYear = movie.Director.BirthYear,
             } : null,
-            Actors = [.. movie.Actors.Select(a => new ActorWithRoleDto() {
-                Actor = new ActorDto() {
-                    Id = a.Id,
-                    Name = a.Name,
-                    BirthYear = a.BirthYear
-                },
-                //Role = _unitOfWork.MovieActor.Find(movie.Id, a.Id)?.Role
-            })],
+            Actors = actors,
             Reviews = [.. movie.Reviews.Select(r => new ReviewDto() {
                 Id = r.Id,
                 ReviewerName = r.ReviewerName,
