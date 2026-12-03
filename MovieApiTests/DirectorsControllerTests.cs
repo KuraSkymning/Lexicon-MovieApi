@@ -42,6 +42,7 @@ namespace MovieApiTests
             for (int i = 0; i < 15; i++)
             {
                 Assert.Equal(i + 1, body[i].Id);
+                Assert.True(body[i].Movies.Count > 0);
             }
         }
     }

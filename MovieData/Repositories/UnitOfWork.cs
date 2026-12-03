@@ -9,6 +9,7 @@ namespace MovieApi.Repositories
         private IMovieRepository? _movieRepository;
         private IActorRepository? _actorRepository;
         private IMovieActorRepository? _movieActorRepository;
+        private IDirectorRepository? _directorRepository;
         private IReviewRepository? _reviewRepository;
         private ICountryRepository? _countryRepository;
         private IGenreRepository? _genreRepository;
@@ -27,21 +28,39 @@ namespace MovieApi.Repositories
             }
         }
 
-        public IReviewRepository Reviews
-        {
-            get
-            {
-                _reviewRepository ??= new ReviewRepository(_context);
-                return _reviewRepository;
-            }
-        }
-
         public IActorRepository Actors
         {
             get
             {
                 _actorRepository ??= new ActorRepository(_context);
                 return _actorRepository;
+            }
+        }
+
+        public IMovieActorRepository MovieActors
+        {
+            get
+            {
+                _movieActorRepository ??= new MovieActorRepository(_context);
+                return _movieActorRepository;
+            }
+        }
+
+        public IDirectorRepository Directors
+        {
+            get
+            {
+                _directorRepository ??= new DirectorRepository(_context);
+                return _directorRepository;
+            }
+        }
+
+        public IReviewRepository Reviews
+        {
+            get
+            {
+                _reviewRepository ??= new ReviewRepository(_context);
+                return _reviewRepository;
             }
         }
 
@@ -60,15 +79,6 @@ namespace MovieApi.Repositories
             {
                 _genreRepository ??= new GenreRepository(_context);
                 return _genreRepository;
-            }
-        }
-
-        public IMovieActorRepository MovieActors
-        {
-            get
-            {
-                _movieActorRepository ??= new MovieActorRepository(_context);
-                return _movieActorRepository;
             }
         }
 

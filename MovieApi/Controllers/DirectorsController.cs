@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using MovieApi.Data;
+using MovieApi.DomainContracts;
 using MovieApi.DTOs;
 using MovieApi.Models;
 
@@ -10,61 +9,39 @@ namespace MovieApi.Controllers;
 [ApiController]
 public class DirectorsController : ControllerBase
 {
-    private readonly MovieContext _context;
-    public DirectorsController(MovieContext context)
+    private readonly IUnitOfWork _unitOfWork;
+    public DirectorsController(IUnitOfWork unitOfWork)
     {
-        _context = context;
+        _unitOfWork = unitOfWork;
     }
 
     // GET: api/Directors?birthYear=...
     [HttpGet]
     public async Task<ActionResult<IEnumerable<DirectorDto>>> GetDirector(
-        [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int size)
+        [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int pageSize)
     {
-        IQueryable<Director> result = _context.Director
-            .AsNoTracking()
-            .Include(d => d.Movies)
-            .ThenInclude(m => m.Genres)
-            .Include(d => d.Movies)
-            .ThenInclude(m => m.Country);
-
-        if (birthYear != null)
-        {
-            result = result.Where(d => d.BirthYear == birthYear);
-        }
-
-        result = result.OrderBy(m => m.Id);
-
-        int total = await result.CountAsync();
-        size = size < 1 ? 15 : Math.Min(size, 30);
+        pageSize = pageSize < 1 ? 15 : Math.Min(pageSize, 30);
         page = Math.Clamp(page, 1, 999999);
-        if (page > 1)
-        {
-            result = result.Skip((page - 1) * size);
-        }
-        result = result.Take(size);
-        HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, size, total, Request);
 
-        return await result.Select(a => new DirectorDto()
+        var (result, total) = await _unitOfWork.Directors.GetFilteredAsync(page, pageSize, birthYear);
+
+        HttpContext.Response.Headers.Link = MoviesController.GetLinkHeader(page, pageSize, total, Request);
+
+        return result.Select(a => new DirectorDto()
         {
             Id = a.Id,
             Name = a.Name,
             BirthYear = a.BirthYear,
             Movies = a.Movies.Select(m => MoviesController.MovieToMovieDto(m)).ToList()
-        }).ToListAsync();
+        }).ToList();
     }
 
     // GET: api/Directors/5
     [HttpGet("{id}")]
     public async Task<ActionResult<DirectorDto>> GetDirector(int id)
     {
-        Director? director = await _context.Director
-            .AsNoTracking()
-            .Include(a => a.Movies)
-            .ThenInclude(m => m.Genres)
-            .Include(a => a.Movies)
-            .ThenInclude(m => m.Country)
-            .FirstOrDefaultAsync(a => a.Id == id);
+        Director? director = await _unitOfWork.Directors.GetAsync(id);
+
         if (director == null)
         {
             return NotFound();
@@ -89,30 +66,16 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        Director a = new()
+        Director dir = new()
         {
             Id = (int)id,
             Name = director.Name,
             BirthYear = director.BirthYear
         };
 
-        _context.Entry(a).State = EntityState.Modified;
+        _unitOfWork.Directors.Update(dir);
 
-        try
-        {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!DirectorExists(id))
-            {
-                return NotFound();
-            }
-            else
-            {
-                throw;
-            }
-        }
+        await _unitOfWork.CompleteAsync();
 
         return NoContent();
     }
@@ -128,9 +91,9 @@ public class DirectorsController : ControllerBase
             BirthYear = director.BirthYear
         };
 
-        _context.Director.Add(d);
+        _unitOfWork.Directors.Add(d);
 
-        await _context.SaveChangesAsync();
+        await _unitOfWork.CompleteAsync();
 
         DirectorDto directorDto = new()
         {
@@ -150,10 +113,16 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        Movie? movie = await _context.Movie.Include(m => m.Director)
-            .FirstOrDefaultAsync(m => m.Id == movieId);
-        Director? director = await _context.Director.FindAsync(directorId);
-        if (movie == null || director == null)
+        Movie? movie = await _unitOfWork.Movies.GetDetailedAsync((int)movieId);
+
+        if (movie == null)
+        {
+            return NotFound();
+        }
+
+        Director? director = await _unitOfWork.Directors.GetAsync((int)directorId);
+
+        if (director == null)
         {
             return NotFound();
         }
@@ -163,7 +132,7 @@ public class DirectorsController : ControllerBase
             movie.Director = director;
         }
 
-        await _context.SaveChangesAsync();
+        await _unitOfWork.CompleteAsync();
 
         return NoContent();
     }
@@ -172,23 +141,22 @@ public class DirectorsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteDirector(int? id)
     {
-        Director? director = await _context.Director
-            .Include(d => d.Movies)
-            .FirstOrDefaultAsync(d => d.Id == id);
+        if (id == null)
+        {
+            return BadRequest();
+        }
+
+        Director? director = await _unitOfWork.Directors.GetAsync((int)id);
+
         if (director == null)
         {
             return NotFound();
         }
 
-        _context.Director.Remove(director);
+        _unitOfWork.Directors.Remove(director);
 
-        await _context.SaveChangesAsync();
+        await _unitOfWork.CompleteAsync();
 
         return NoContent();
-    }
-
-    private bool DirectorExists(int? id)
-    {
-        return _context.Director.Any(e => e.Id == id);
     }
 }

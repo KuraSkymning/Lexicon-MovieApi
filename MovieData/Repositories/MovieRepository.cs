@@ -41,7 +41,6 @@ namespace MovieApi.Repositories
         public async Task<Movie?> GetDetailedAsync(int id)
         {
             return await _context.Movie
-                //.AsNoTracking()
                 .Include(m => m.Genres)
                 .Include(m => m.Country)
                 .Include(m => m.Director)
