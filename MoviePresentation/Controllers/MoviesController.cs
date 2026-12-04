@@ -17,9 +17,9 @@ public class MoviesController : ControllerBase
 
     public static int MaxPageSize => 100;
 
-    public MoviesController(IMovieService movieService)
+    public MoviesController(IServiceManager serviceManager)
     {
-        _movieService = movieService;
+        _movieService = serviceManager.MovieService;
     }
 
     // GET: api/Movies?genre=...&year=...&country=...&director=...&actor=...&language=...

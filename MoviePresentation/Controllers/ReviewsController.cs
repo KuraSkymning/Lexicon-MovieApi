@@ -12,10 +12,10 @@ public class ReviewsController : ControllerBase
     private readonly IReviewService _reviewService;
     private readonly IMovieService _movieService;
 
-    public ReviewsController(IReviewService reviewService, IMovieService movieService)
+    public ReviewsController(IServiceManager serviceManager)
     {
-        _reviewService = reviewService;
-        _movieService = movieService;
+        _reviewService = serviceManager.ReviewService;
+        _movieService = serviceManager.MovieService;
     }
 
     // GET: api/Reviews?reviewerName=...

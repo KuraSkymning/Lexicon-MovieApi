@@ -12,10 +12,10 @@ public class ActorsController : ControllerBase
     private readonly IActorService _actorService;
     private readonly IMovieService _movieService;
 
-    public ActorsController(IActorService actorService, IMovieService movieService)
+    public ActorsController(IServiceManager serviceManager)
     {
-        _actorService = actorService;
-        _movieService = movieService;
+        _actorService = serviceManager.ActorService;
+        _movieService = serviceManager.MovieService;
     }
 
     // GET: api/Actors?birthYear=...

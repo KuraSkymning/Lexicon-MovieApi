@@ -22,12 +22,12 @@ namespace MovieApi
             builder.Services.AddControllers();
 
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-            //builder.Services.AddScoped<IServiceManager, ServiceManager>();
-            builder.Services.AddScoped<IActorService, ActorService>();
-            builder.Services.AddScoped<IDirectorService, DirectorService>();
-            builder.Services.AddScoped<IMovieService, MovieService>();
-            builder.Services.AddScoped<IReportService, ReportService>();
-            builder.Services.AddScoped<IReviewService, ReviewService>();
+            builder.Services.AddScoped<IServiceManager, ServiceManager>();
+            //builder.Services.AddScoped<IActorService, ActorService>();
+            //builder.Services.AddScoped<IDirectorService, DirectorService>();
+            //builder.Services.AddScoped<IMovieService, MovieService>();
+            //builder.Services.AddScoped<IReportService, ReportService>();
+            //builder.Services.AddScoped<IReviewService, ReviewService>();
 
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();

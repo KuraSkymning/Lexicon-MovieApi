@@ -10,9 +10,9 @@ public class ReportsController : ControllerBase
 {
     private readonly IReportService _reportService;
 
-    public ReportsController(IReportService reportService)
+    public ReportsController(IServiceManager serviceManager)
     {
-        _reportService = reportService;
+        _reportService = serviceManager.ReportService;
     }
 
     // GET: api/reports/movies/top-5-per-genre
