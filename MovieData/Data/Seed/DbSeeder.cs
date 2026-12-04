@@ -22,28 +22,45 @@ namespace MovieApi.Data.Seed
             SeedDataDto seedData = JsonSerializer.Deserialize<SeedDataDto>(jsonString) ??
                 throw new ArgumentException("Felaktig seed-data");
 
+            UnifyGenres(seedData.Movies, movieContext);
+            UnifyDuplicates(seedData.Movies);
             AddRandomReviews(seedData);
 
-            movieContext.Movie.AddRange(UnifyDuplicates(seedData.Movies));
+            movieContext.Movie.AddRange(seedData.Movies);
             movieContext.SaveChanges();
         }
 
-        // Ersätt dubletter av Genre, Country, Actor och Director med kanoniska objekt
-        public static List<Movie> UnifyDuplicates(List<Movie> movies)
+        // Ersätt Genre med kanoniska objekt
+        public static void UnifyGenres(List<Movie> movies, MovieContext movieContext)
         {
             Dictionary<string, Genre> genres = [];
+            foreach (Genre genre in movieContext.Genre)
+            {
+                genres[genre.GenreName] = genre;
+            }
+
             foreach (Movie movie in movies)
             {
-                movie.Genres = [.. movie.Genres.Select(genre =>
-                {
-                    if (!genres.TryGetValue(genre.GenreName, out Genre? existingGenre))
-                    {
-                        genres.Add(genre.GenreName, genre);
-                        return genre;
-                    }
-                    return existingGenre;
-                })];
+                movie.Genres = [.. movie.Genres.Select(g => genres[g.GenreName])];
             }
+        }
+
+        // Ersätt dubletter av Country, Actor och Director med kanoniska objekt
+        public static List<Movie> UnifyDuplicates(List<Movie> movies)
+        {
+            //Dictionary<string, Genre> genres = [];
+            //foreach (Movie movie in movies)
+            //{
+            //    movie.Genres = [.. movie.Genres.Select(genre =>
+            //    {
+            //        if (!genres.TryGetValue(genre.GenreName, out Genre? existingGenre))
+            //        {
+            //            genres.Add(genre.GenreName, genre);
+            //            return genre;
+            //        }
+            //        return existingGenre;
+            //    })];
+            //}
 
             Dictionary<string, Country> countries = [];
             foreach (Movie movie in movies)

@@ -58,6 +58,35 @@ namespace MovieApi.Data
                 .HasMany(m => m.Actors)
                 .WithMany(a => a.Movies)
                 .UsingEntity<MovieActor>();
+
+            List<string> genres = [
+                "action",
+                "adventure",
+                "animation",
+                "biography",
+                "comedy",
+                "crime",
+                "documentary",
+                "drama",
+                "family",
+                "fantasy",
+                "film-noir",
+                "history",
+                "horror",
+                "music",
+                "musical",
+                "mystery",
+                "romance",
+                "sci-fi",
+                "sport",
+                "thriller",
+                "war",
+                "western",
+            ];
+
+            int id = 1;
+            modelBuilder.Entity<Genre>().HasData(genres.Select(genre =>
+                new Genre { Id = id++, GenreName = genre }));
         }
     }
 }
