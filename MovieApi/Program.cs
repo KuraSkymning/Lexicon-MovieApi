@@ -33,25 +33,6 @@ namespace MovieApi
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
-            builder.Services.AddProblemDetails(options =>
-                options.CustomizeProblemDetails = (context) =>
-                {
-                    if (context.HttpContext.Items.ContainsKey("detail"))
-                    {
-                        context.ProblemDetails.Status =
-                            (int?)context.HttpContext.Items["status"];
-                        context.HttpContext.Response.StatusCode =
-                            (int)context.ProblemDetails.Status!;
-                        context.ProblemDetails.Type =
-                            (string?)context.HttpContext.Items["type"];
-                        context.ProblemDetails.Title =
-                            (string?)context.HttpContext.Items["title"];
-                        context.ProblemDetails.Detail =
-                            (string?)context.HttpContext.Items["detail"];
-                    }
-                }
-            );
-
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
