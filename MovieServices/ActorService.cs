@@ -1,6 +1,7 @@
 ﻿using MovieApi.DomainContracts;
 using MovieApi.Models;
 using MovieApi.ServiceContracts;
+using System.Net;
 
 namespace MovieApi.Services
 {
@@ -13,19 +14,24 @@ namespace MovieApi.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<(IEnumerable<Actor> actors, int total)> GetFilteredAsync(int page, int pageSize, int? birthYear)
+        public async Task<(IEnumerable<Actor> actors, int total)>
+            GetFilteredAsync(int page, int pageSize, int? birthYear)
         {
             return await _unitOfWork.Actors.GetFilteredAsync(page, pageSize, birthYear);
         }
 
-        public async Task<Actor?> GetAsync(int id)
+        public async Task<Actor?> MustGetAsync(int id)
         {
-            return await _unitOfWork.Actors.GetAsync(id);
+            return await _unitOfWork.Actors.GetAsync(id) ??
+                throw new HttpResponseException((int)HttpStatusCode.NotFound,
+                    $"Kan inte hitta skådespelare: {id}");
         }
 
-        public async Task<Actor?> GetDetailedAsync(int id)
+        public async Task<Actor?> MustGetDetailedAsync(int id)
         {
-            return await _unitOfWork.Actors.GetDetailedAsync(id);
+            return await _unitOfWork.Actors.GetDetailedAsync(id) ??
+                throw new HttpResponseException((int)HttpStatusCode.NotFound,
+                    $"Kan inte hitta skådespelare: {id}");
         }
 
         public async Task<bool> AnyAsync(int id)

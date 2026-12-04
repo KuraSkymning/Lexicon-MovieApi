@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MovieApi.Controllers;
 using MovieApi.Data;
 using MovieApi.DTOs;
@@ -45,6 +46,37 @@ namespace MovieApiTests
                 Assert.Equal(i + 1, body[i].Id);
                 Assert.True(body[i].Movies.Count > 0);
             }
+        }
+
+        [Theory]
+        [InlineData(3)]
+        [InlineData(33)]
+        public async Task TestGetDirector(int id)
+        {
+            string url = $"/api/directors/{id}";
+
+            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
+
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            DirectorDto? body = JsonSerializer.Deserialize<DirectorDto>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.NotNull(body);
+        }
+
+        [Theory]
+        [InlineData(3333)]
+        public async Task TestGetDirectorUnknown(int id)
+        {
+            string url = $"/api/directors/{id}";
+
+            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
+
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            ProblemDetails? body = JsonSerializer.Deserialize<ProblemDetails>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            Assert.NotNull(body);
         }
     }
 

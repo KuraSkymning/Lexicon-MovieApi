@@ -46,14 +46,14 @@ public class ActorsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<ActorWithMoviesDto>> GetActor(int id)
     {
-        Actor? actor = await _actorService.GetDetailedAsync(id);
+        Actor? actor = await _actorService.MustGetDetailedAsync(id);
 
         if (actor == null)
         {
             return NotFound();
         }
 
-        ActorWithMoviesDto a = new ActorWithMoviesDto()
+        ActorWithMoviesDto a = new ()
         {
             Id = actor.Id,
             Name = actor.Name,
@@ -83,7 +83,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        Actor? a = await _actorService.GetAsync((int)id);
+        Actor? a = await _actorService.MustGetAsync((int)id);
 
         if (a == null)
         {
@@ -141,7 +141,7 @@ public class ActorsController : ControllerBase
             return NotFound();
         }
 
-        Actor? actor = await _actorService.GetAsync((int)actorId);
+        Actor? actor = await _actorService.MustGetAsync((int)actorId);
 
         if (actor == null)
         {
@@ -203,7 +203,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        Actor? actor = await _actorService.GetAsync((int)id);
+        Actor? actor = await _actorService.MustGetAsync((int)id);
 
         if (actor == null)
         {

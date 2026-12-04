@@ -1,6 +1,7 @@
 ﻿using MovieApi.DomainContracts;
 using MovieApi.Models;
 using MovieApi.ServiceContracts;
+using System.Net;
 
 namespace MovieApi.Services
 {
@@ -13,14 +14,16 @@ namespace MovieApi.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<(IEnumerable<Director> directors, int total)> GetFilteredAsync(int page, int pageSize, int? birthYear)
+        public async Task<(IEnumerable<Director> directors, int total)>
+            GetFilteredAsync(int page, int pageSize, int? birthYear)
         {
             return await _unitOfWork.Directors.GetFilteredAsync(page, pageSize, birthYear);
         }
 
-        public async Task<Director?> GetAsync(int id)
+        public async Task<Director?> MustGetAsync(int id)
         {
-            return await _unitOfWork.Directors.GetAsync(id);
+            return await _unitOfWork.Directors.GetAsync(id) ??
+                throw new HttpResponseException((int)HttpStatusCode.NotFound, $"Kan inte hitta regissör: {id}");
         }
 
         public void Add(Director director)

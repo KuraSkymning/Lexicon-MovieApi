@@ -47,7 +47,7 @@ public class DirectorsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<DirectorDto>> GetDirector(int id)
     {
-        Director? director = await _directorService.GetAsync(id);
+        Director? director = await _directorService.MustGetAsync(id);
 
         if (director == null)
         {
@@ -127,7 +127,7 @@ public class DirectorsController : ControllerBase
             return NotFound();
         }
 
-        Director? director = await _directorService.GetAsync((int)directorId);
+        Director? director = await _directorService.MustGetAsync((int)directorId);
 
         if (director == null)
         {
@@ -153,7 +153,7 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        Director? director = await _directorService.GetAsync((int)id);
+        Director? director = await _directorService.MustGetAsync((int)id);
 
         if (director == null)
         {
