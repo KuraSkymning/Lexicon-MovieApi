@@ -315,6 +315,6 @@ public class MoviesController : ControllerBase
             last = 1;
         }
 
-        return $"{{ totalItems: {total}, currentPage: {page}, totalPages: {last}, pageSize: {pageSize} }}";
+        return $"{{ \"totalItems\": {total}, \"currentPage\": {page}, \"totalPages\": {last}, \"pageSize\": {pageSize} }}";
     }
 }
