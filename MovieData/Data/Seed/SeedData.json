@@ -10144,6 +10144,123 @@
       "Country": {
         "CountryName": "United States"
       }
+    },
+    {
+      "Title": "Man on Wire",
+      "Year": 2008,
+      "Duration": 94,
+      "Genres": [
+        {
+          "GenreName": "documentary"
+        },
+        {
+          "GenreName": "crime"
+        }
+      ],
+      "Director": {
+        "Name": "James Marsh",
+        "BirthYear": 1963
+      },
+      "Actors": [
+        {
+          "Name": "Philippe Petit",
+          "BirthYear": 1949
+        },
+        {
+          "Name": "Jean François Heckel",
+          "BirthYear": 1946
+        },
+        {
+          "Name": "Jean-Louis Blondeau",
+          "BirthYear": 1947
+        }
+      ],
+      "Details": {
+        "Synopsis": "A look at tightrope walker Philippe Petit's daring, but illegal, high-wire routine performed between New York City's World Trade Center's twin towers in 1974, what some consider, \"the artistic crime of the century\".",
+        "Language": "English",
+        "Budget": 150000
+      },
+      "Country": {
+        "CountryName": "United Kingdom"
+      }
+    },
+    {
+      "Title": "Gimme Shelter",
+      "Year": 1970,
+      "Duration": 91,
+      "Genres": [
+        {
+          "GenreName": "documentary"
+        },
+        {
+          "GenreName": "music"
+        }
+      ],
+      "Director": {
+        "Name": "Albert Maysles",
+        "BirthYear": 1926
+      },
+      "Actors": [
+        {
+          "Name": "Mick Jagger",
+          "BirthYear": 1943
+        },
+        {
+          "Name": "Keith Richards",
+          "BirthYear": 1943
+        },
+        {
+          "Name": "Mick Taylor",
+          "BirthYear": 1948
+        }
+      ],
+      "Details": {
+        "Synopsis": "When three hundred thousand members of the Love Generation collided with a few dozen Hells Angels at San Francisco's Altamont Speedway, the bloody slash that transformed a decade's dreams into disillusionment was immortalized on this film.",
+        "Language": "English",
+        "Budget": 100000
+      },
+      "Country": {
+        "CountryName": "United States"
+      }
+    },
+    {
+      "Title": "Cobain: Montage of Heck",
+      "Year": 2015,
+      "Duration": 132,
+      "Genres": [
+        {
+          "GenreName": "documentary"
+        },
+        {
+          "GenreName": "music"
+        }
+      ],
+      "Director": {
+        "Name": "Brett Morgen",
+        "BirthYear": 1968
+      },
+      "Actors": [
+        {
+          "Name": "Kurt Cobain",
+          "BirthYear": 1967
+        },
+        {
+          "Name": "Wendy O'Connor",
+          "BirthYear": 1947
+        },
+        {
+          "Name": "Don Cobain",
+          "BirthYear": 1945
+        }
+      ],
+      "Details": {
+        "Synopsis": "An authorized documentary on the late musician Kurt Cobain, from his early days in Aberdeen, Washington to his success and downfall with the grunge band Nirvana.",
+        "Language": "English",
+        "Budget": 200000
+      },
+      "Country": {
+        "CountryName": "United States"
+      }
     }
   ]
 }

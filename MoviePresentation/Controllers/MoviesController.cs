@@ -131,7 +131,16 @@ public class MoviesController : ControllerBase
         existingMovie.Duration = movie.Duration;
         existingMovie.Country = movie.Country != null ? await GetCountry(movie.Country) : null;
 
-        List<Genre> genres = await GetGenres(movie.Genres);
+        var (genres, unknownGenre) = await GetGenres(movie.Genres);
+
+        if (unknownGenre != null)
+        {
+            return Problem(
+                statusCode: StatusCodes.Status400BadRequest,
+                title: "Okänd genre",
+                detail: $"Okänd genre: {unknownGenre}");
+        }
+
         foreach (Genre genre in existingMovie.Genres.ToList())
         {
             if (!genres.Contains(genre))
@@ -171,12 +180,22 @@ public class MoviesController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Movie>> PostMovie(MovieCreateDto movie)
     {
+        var (genres, unknownGenre) = await GetGenres(movie.Genres);
+
+        if (unknownGenre != null)
+        {
+            return Problem(
+                statusCode: StatusCodes.Status400BadRequest,
+                title: "Okänd genre",
+                detail: $"Okänd genre: {unknownGenre}");
+        }
+
         Movie m = new()
         {
             Title = movie.Title,
             Year = movie.Year,
             Duration = movie.Duration,
-            Genres = await GetGenres(movie.Genres),
+            Genres = genres,
             Country = movie.Country != null ? await GetCountry(movie.Country) : null
         };
 
@@ -245,33 +264,22 @@ public class MoviesController : ControllerBase
         return result;
     }
 
-    private async Task<List<Genre>> GetGenres(IEnumerable<string> genreNames)
+    private async Task<(List<Genre>, string?)> GetGenres(IEnumerable<string> genreNames)
     {
         genreNames = genreNames.Distinct();
 
-        IList<Genre> existingGenres = [];
+        List<Genre> genres = [];
         foreach (string g in genreNames)
         {
             Genre? gen = await _movieService.GetGenreAsync(g);
-            if (gen != null)
+            if (gen == null)
             {
-                existingGenres.Add(gen);
+                return ([], g);
             }
+            genres.Add(gen);
         }
 
-        List<Genre> genres = [];
-        foreach (string name in genreNames)
-        {
-            Genre? genre = existingGenres.FirstOrDefault(g => g.GenreName == name);
-            if (genre == null)
-            {
-                genre = new Genre() { GenreName = name };
-                _movieService.AddGenre(genre);
-            }
-            genres.Add(genre);
-        }
-
-        return genres;
+        return (genres, null);
     }
 
     public static string GetLinkHeader(int page, int pageSize, int total, HttpRequest request)

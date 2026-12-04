@@ -196,6 +196,30 @@ namespace MovieApiTests
         }
 
         [Fact]
+        public async Task TestPostMovieWithUnknownGenre()
+        {
+            HttpClient client = _factory.CreateClient();
+            string url = "/api/movies";
+            MovieCreateDto movie = new()
+            {
+                Title = "Abc",
+                Year = 2026,
+                Duration = 99,
+                Genres = ["qwerty"],
+                Country = "Sweden",
+                Synopsis = "Bla bla bla...",
+                Language = "Swedish",
+                Budget = 10000
+            };
+            var content = new StringContent(JsonSerializer.Serialize(movie));
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+            var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task TestPutMovie()
         {
             HttpClient client = _factory.CreateClient();

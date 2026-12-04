@@ -21,7 +21,6 @@ namespace MovieApi.ServiceContracts
         void Remove(Movie movie);
 
         Task<Genre?> GetGenreAsync(string genre);
-        void AddGenre(Genre genre);
 
         Task<Country?> GetCountryAsync(string country);
         void AddCountry(Country country);

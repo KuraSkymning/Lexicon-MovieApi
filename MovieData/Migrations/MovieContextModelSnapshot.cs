@@ -39,7 +39,7 @@ namespace MovieApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Actor", (string)null);
+                    b.ToTable("Actor");
                 });
 
             modelBuilder.Entity("MovieApi.Models.Country", b =>
@@ -57,7 +57,7 @@ namespace MovieApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Country", (string)null);
+                    b.ToTable("Country");
                 });
 
             modelBuilder.Entity("MovieApi.Models.Director", b =>
@@ -78,7 +78,7 @@ namespace MovieApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Director", (string)null);
+                    b.ToTable("Director");
                 });
 
             modelBuilder.Entity("MovieApi.Models.Genre", b =>
@@ -96,7 +96,119 @@ namespace MovieApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Genre", (string)null);
+                    b.ToTable("Genre");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            GenreName = "action"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            GenreName = "adventure"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            GenreName = "animation"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            GenreName = "biography"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            GenreName = "comedy"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            GenreName = "crime"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            GenreName = "documentary"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            GenreName = "drama"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            GenreName = "family"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            GenreName = "fantasy"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            GenreName = "film-noir"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            GenreName = "history"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            GenreName = "horror"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            GenreName = "music"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            GenreName = "musical"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            GenreName = "mystery"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            GenreName = "romance"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            GenreName = "sci-fi"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            GenreName = "sport"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            GenreName = "thriller"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            GenreName = "war"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            GenreName = "western"
+                        });
                 });
 
             modelBuilder.Entity("MovieApi.Models.Movie", b =>
@@ -130,7 +242,7 @@ namespace MovieApi.Migrations
 
                     b.HasIndex("DirectorId");
 
-                    b.ToTable("Movie", (string)null);
+                    b.ToTable("Movie");
                 });
 
             modelBuilder.Entity("MovieApi.Models.MovieActor", b =>
@@ -148,7 +260,7 @@ namespace MovieApi.Migrations
 
                     b.HasIndex("ActorId");
 
-                    b.ToTable("MovieActor", (string)null);
+                    b.ToTable("MovieActor");
                 });
 
             modelBuilder.Entity("MovieApi.Models.MovieDetails", b =>
@@ -177,7 +289,7 @@ namespace MovieApi.Migrations
                     b.HasIndex("MovieId")
                         .IsUnique();
 
-                    b.ToTable("MovieDetails", (string)null);
+                    b.ToTable("MovieDetails");
                 });
 
             modelBuilder.Entity("MovieApi.Models.Review", b =>
@@ -206,7 +318,7 @@ namespace MovieApi.Migrations
 
                     b.HasIndex("MovieId");
 
-                    b.ToTable("Review", (string)null);
+                    b.ToTable("Review");
                 });
 
             modelBuilder.Entity("MovieGenre", b =>
@@ -221,7 +333,7 @@ namespace MovieApi.Migrations
 
                     b.HasIndex("MoviesId");
 
-                    b.ToTable("MovieGenre", (string)null);
+                    b.ToTable("MovieGenre");
                 });
 
             modelBuilder.Entity("MovieApi.Models.Movie", b =>

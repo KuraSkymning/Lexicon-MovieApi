@@ -62,11 +62,6 @@ namespace MovieApi.Services
             return await _unitOfWork.Genres.GetAsync(genre);
         }
 
-        public void AddGenre(Genre genre)
-        {
-            _unitOfWork.Genres.Add(genre);
-        }
-
         public async Task<Country?> GetCountryAsync(string country)
         {
             return await _unitOfWork.Countries.GetAsync(country);
