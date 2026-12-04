@@ -5,17 +5,57 @@ namespace MovieApi.Services
 {
     public class ServiceManager : IServiceManager
     {
-        private IUnitOfWork _unitOfWork;
+        private readonly IUnitOfWork _unitOfWork;
+        private IActorService? _actorService;
+        private IDirectorService? _directorService;
+        private IMovieService? _movieService;
+        private IReportService? _reportService;
+        private IReviewService? _reviewService;
 
-        public IActorService ActorService => new ActorService(_unitOfWork);
+        public IActorService ActorService
+        {
+            get
+            {
+                _actorService ??= new ActorService(_unitOfWork);
+                return _actorService;
+            }
+        }
 
-        public IDirectorService DirectorService => new DirectorService(_unitOfWork);
+        public IDirectorService DirectorService
+        {
+            get
+            {
+                _directorService ??= new DirectorService(_unitOfWork);
+                return _directorService;
+            }
+        }
 
-        public IMovieService MovieService => new MovieService(_unitOfWork);
+        public IMovieService MovieService
+        {
+            get
+            {
+                _movieService ??= new MovieService(_unitOfWork);
+                return _movieService;
+            }
+        }
 
-        public IReportService ReportService => new ReportService(_unitOfWork);
+        public IReportService ReportService
+        {
+            get
+            {
+                _reportService ??= new ReportService(_unitOfWork);
+                return _reportService;
+            }
+        }
 
-        public IReviewService ReviewService => new ReviewService(_unitOfWork);
+        public IReviewService ReviewService
+        {
+            get
+            {
+                _reviewService ??= new ReviewService(_unitOfWork);
+                return _reviewService;
+            }
+        }
 
         public ServiceManager(IUnitOfWork unitOfWork)
         {
