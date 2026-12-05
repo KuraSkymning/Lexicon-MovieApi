@@ -53,7 +53,7 @@ public class ReviewsController : ControllerBase
             return NotFound();
         }
 
-        Movie? movie = await _movieService.GetDetailedAsync((int)movieId);
+        Movie? movie = await _movieService.MustGetDetailedAsync((int)movieId);
 
         if (movie == null)
         {

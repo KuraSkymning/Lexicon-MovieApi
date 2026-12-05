@@ -1,6 +1,7 @@
 ﻿using MovieApi.DomainContracts;
 using MovieApi.Models;
 using MovieApi.ServiceContracts;
+using System.Net;
 
 namespace MovieApi.Services
 {
@@ -27,14 +28,18 @@ namespace MovieApi.Services
                 director, actor, language);
         }
 
-        public Task<Movie?> GetAsync(int id)
+        public Task<Movie?> MustGetAsync(int id)
         {
-            return _unitOfWork.Movies.GetAsync(id);
+            return _unitOfWork.Movies.GetAsync(id) ??
+                throw new HttpResponseException((int)HttpStatusCode.NotFound,
+                    $"Kan inte hitta film: {id}");
         }
 
-        public Task<Movie?> GetDetailedAsync(int id)
+        public Task<Movie?> MustGetDetailedAsync(int id)
         {
-            return _unitOfWork.Movies.GetDetailedAsync(id);
+            return _unitOfWork.Movies.GetDetailedAsync(id) ??
+                throw new HttpResponseException((int)HttpStatusCode.NotFound,
+                    $"Kan inte hitta film: {id}");
         }
 
         public Task<bool> AnyAsync(int id)

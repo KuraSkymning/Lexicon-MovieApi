@@ -134,7 +134,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        Movie? movie = await _movieService.GetDetailedAsync((int)movieId);
+        Movie? movie = await _movieService.MustGetDetailedAsync((int)movieId);
 
         if (movie == null)
         {

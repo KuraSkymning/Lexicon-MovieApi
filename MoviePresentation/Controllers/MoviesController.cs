@@ -45,7 +45,8 @@ public class MoviesController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<MovieDto>> GetMovie(int id)
     {
-        Movie? movie = await _movieService.GetAsync(id);
+        Movie? movie = await _movieService.MustGetAsync(id);
+
         if (movie == null)
         {
             return NotFound();
@@ -58,7 +59,7 @@ public class MoviesController : ControllerBase
     [HttpGet("{id}/details")]
     public async Task<ActionResult<MovieDetailDto>> GetMovieDetails(int id)
     {
-        Movie? movie = await _movieService.GetDetailedAsync(id);
+        Movie? movie = await _movieService.MustGetDetailedAsync(id);
 
         if (movie == null)
         {
@@ -120,7 +121,8 @@ public class MoviesController : ControllerBase
             return BadRequest();
         }
 
-        Movie? existingMovie = await _movieService.GetAsync((int)id);
+        Movie? existingMovie = await _movieService.MustGetAsync((int)id);
+
         if (existingMovie == null)
         {
             return NotFound();
@@ -223,7 +225,7 @@ public class MoviesController : ControllerBase
         if (id == null)
             return BadRequest();
 
-        Movie? movie = await _movieService.GetAsync((int)id);
+        Movie? movie = await _movieService.MustGetAsync((int)id);
 
         if (movie == null)
         {
