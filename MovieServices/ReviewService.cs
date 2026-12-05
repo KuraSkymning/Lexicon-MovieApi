@@ -1,6 +1,7 @@
 ﻿using MovieApi.DomainContracts;
 using MovieApi.Models;
 using MovieApi.ServiceContracts;
+using System.Net;
 
 namespace MovieApi.Services
 {
@@ -19,9 +20,11 @@ namespace MovieApi.Services
             return await _unitOfWork.Reviews.GetFilteredAsync(page, pageSize, reviewerName);
         }
 
-        public async Task<Review?> GetAsync(int id)
+        public async Task<Review?> MustGetAsync(int id)
         {
-            return await _unitOfWork.Reviews.GetAsync(id);
+            return await _unitOfWork.Reviews.GetAsync(id) ??
+                throw new HttpResponseException((int)HttpStatusCode.NotFound,
+                    $"Kan inte hitta recension: {id}");
         }
 
         public void Add(Review review)

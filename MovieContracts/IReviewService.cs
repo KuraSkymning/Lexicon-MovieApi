@@ -6,7 +6,7 @@ namespace MovieApi.ServiceContracts
     {
         Task<(IEnumerable<Review> reviews, int total)> GetFilteredAsync(
             int page, int pageSize, string? reviewerName);
-        Task<Review?> GetAsync(int id);
+        Task<Review?> MustGetAsync(int id);
         void Add(Review review);
         void Remove(Review review);
         Task CompleteAsync();

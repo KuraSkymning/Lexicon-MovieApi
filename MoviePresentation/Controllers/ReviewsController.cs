@@ -20,7 +20,7 @@ public class ReviewsController : ControllerBase
 
     // GET: api/Reviews?reviewerName=...
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReview(
+    public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReviews(
         [FromQuery] string? reviewerName, [FromQuery] int page, [FromQuery] int pageSize)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
@@ -74,7 +74,7 @@ public class ReviewsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<ReviewDto>> GetReview(int id)
     {
-        Review? review = await _reviewService.GetAsync(id);
+        Review? review = await _reviewService.MustGetAsync(id);
 
         if (review == null)
         {
@@ -101,7 +101,7 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
-        Review? r = await _reviewService.GetAsync((int)id);
+        Review? r = await _reviewService.MustGetAsync((int)id);
 
         if (r == null)
         {
@@ -164,7 +164,7 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
-        Review? review = await _reviewService.GetAsync((int)id);
+        Review? review = await _reviewService.MustGetAsync((int)id);
 
         if (review == null)
         {
