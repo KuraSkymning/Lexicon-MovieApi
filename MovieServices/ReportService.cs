@@ -13,34 +13,34 @@ namespace MovieApi.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<IEnumerable<GenreWithMoviesDto>> GetTop5MoviesPerGenre()
+        public Task<IEnumerable<GenreWithMoviesDto>> GetTop5MoviesPerGenre()
         {
-            return await _unitOfWork.Reports.GetTop5MoviesPerGenre();
+            return _unitOfWork.Reports.GetTop5MoviesPerGenre();
         }
 
-        public async Task<IEnumerable<GenreWithRatingDto>> GetAverageRatingsPerGenre()
+        public Task<IEnumerable<GenreWithRatingDto>> GetAverageRatingsPerGenre()
         {
-            return await _unitOfWork.Reports.GetAverageRatingsPerGenre();
+            return _unitOfWork.Reports.GetAverageRatingsPerGenre();
         }
 
-        public async Task<IEnumerable<MovieDto>> GetLongestMoviesPerCountry()
+        public Task<IEnumerable<MovieDto>> GetLongestMoviesPerCountry()
         {
-            return await _unitOfWork.Reports.GetLongestMoviesPerCountry();
+            return _unitOfWork.Reports.GetLongestMoviesPerCountry();
         }
 
-        public async Task<(IEnumerable<MovieDto> movies, int total)> GetMoviesWithMostReviews(int page, int pageSize)
+        public Task<(IEnumerable<MovieDto> movies, int total)> GetMoviesWithMostReviews(int page, int pageSize)
         {
-            return await _unitOfWork.Reports.GetMoviesWithMostReviews(page, pageSize);
+            return _unitOfWork.Reports.GetMoviesWithMostReviews(page, pageSize);
         }
 
-        public async Task<(IEnumerable<ActorDto> actors, int total)> GetMostActiveActors(int page, int pageSize)
+        public Task<(IEnumerable<ActorDto> actors, int total)> GetMostActiveActors(int page, int pageSize)
         {
-            return await _unitOfWork.Reports.GetMostActiveActors(page, pageSize);
+            return _unitOfWork.Reports.GetMostActiveActors(page, pageSize);
         }
 
-        public async Task<IEnumerable<string>> GetGenresByPopularity()
+        public Task<IEnumerable<string>> GetGenresByPopularity()
         {
-            return await _unitOfWork.Reports.GetGenresByPopularity();
+            return _unitOfWork.Reports.GetGenresByPopularity();
         }
 
         public async Task CompleteAsync()

@@ -1,7 +1,7 @@
 ﻿using MovieApi.DomainContracts;
 using MovieApi.Models;
 using MovieApi.ServiceContracts;
-using System.Net;
+using Microsoft.AspNetCore.Http;
 
 namespace MovieApi.Services
 {
@@ -23,7 +23,7 @@ namespace MovieApi.Services
         public async Task<Review?> MustGetAsync(int id)
         {
             return await _unitOfWork.Reviews.GetAsync(id) ??
-                throw new HttpResponseException((int)HttpStatusCode.NotFound,
+                throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta recension: {id}");
         }
 

@@ -1,7 +1,7 @@
-﻿using MovieApi.DomainContracts;
+﻿using Microsoft.AspNetCore.Http;
+using MovieApi.DomainContracts;
 using MovieApi.Models;
 using MovieApi.ServiceContracts;
-using System.Net;
 
 namespace MovieApi.Services
 {
@@ -23,7 +23,8 @@ namespace MovieApi.Services
         public async Task<Director?> MustGetAsync(int id)
         {
             return await _unitOfWork.Directors.GetAsync(id) ??
-                throw new HttpResponseException((int)HttpStatusCode.NotFound, $"Kan inte hitta regissör: {id}");
+                throw new HttpResponseException(StatusCodes.Status404NotFound,
+                    $"Kan inte hitta regissör: {id}");
         }
 
         public void Add(Director director)

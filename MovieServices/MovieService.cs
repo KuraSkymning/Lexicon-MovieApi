@@ -1,7 +1,7 @@
-﻿using MovieApi.DomainContracts;
+﻿using Microsoft.AspNetCore.Http;
+using MovieApi.DomainContracts;
 using MovieApi.Models;
 using MovieApi.ServiceContracts;
-using System.Net;
 
 namespace MovieApi.Services
 {
@@ -31,14 +31,14 @@ namespace MovieApi.Services
         public async Task<Movie?> MustGetAsync(int id)
         {
             return await _unitOfWork.Movies.GetAsync(id) ??
-                throw new HttpResponseException((int)HttpStatusCode.NotFound,
+                throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta film: {id}");
         }
 
         public async Task<Movie?> MustGetDetailedAsync(int id)
         {
             return await _unitOfWork.Movies.GetDetailedAsync(id) ??
-                throw new HttpResponseException((int)HttpStatusCode.NotFound,
+                throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta film: {id}");
         }
 
@@ -77,9 +77,9 @@ namespace MovieApi.Services
             _unitOfWork.Countries.Add(country);
         }
 
-        public async Task<MovieActor?> GetMovieActorAsync(int movieId, int actorId)
+        public Task<MovieActor?> GetMovieActorAsync(int movieId, int actorId)
         {
-            return await _unitOfWork.MovieActors.GetAsync(movieId, actorId);
+            return _unitOfWork.MovieActors.GetAsync(movieId, actorId);
         }
 
         public void AddMovieActor(MovieActor movieActor)

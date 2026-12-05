@@ -1,7 +1,7 @@
-﻿using MovieApi.DomainContracts;
+﻿using Microsoft.AspNetCore.Http;
+using MovieApi.DomainContracts;
 using MovieApi.Models;
 using MovieApi.ServiceContracts;
-using System.Net;
 
 namespace MovieApi.Services
 {
@@ -23,14 +23,14 @@ namespace MovieApi.Services
         public async Task<Actor?> MustGetAsync(int id)
         {
             return await _unitOfWork.Actors.GetAsync(id) ??
-                throw new HttpResponseException((int)HttpStatusCode.NotFound,
+                throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta skådespelare: {id}");
         }
 
         public async Task<Actor?> MustGetDetailedAsync(int id)
         {
             return await _unitOfWork.Actors.GetDetailedAsync(id) ??
-                throw new HttpResponseException((int)HttpStatusCode.NotFound,
+                throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta skådespelare: {id}");
         }
 
