@@ -62,6 +62,7 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
+            Assert.Equal(id, body.Id);
         }
 
         [Theory]
@@ -77,6 +78,8 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
             Assert.NotNull(body);
+            Assert.True(body.Detail?.Length > 0);
+            Assert.Equal((int)response.StatusCode, body.Status);
         }
     }
 

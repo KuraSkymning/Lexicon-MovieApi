@@ -14,10 +14,10 @@ namespace MovieApi.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<(IEnumerable<Director> directors, int total)>
+        public Task<(IEnumerable<Director> directors, int total)>
             GetFilteredAsync(int page, int pageSize, int? birthYear)
         {
-            return await _unitOfWork.Directors.GetFilteredAsync(page, pageSize, birthYear);
+            return _unitOfWork.Directors.GetFilteredAsync(page, pageSize, birthYear);
         }
 
         public async Task<Director?> MustGetAsync(int id)

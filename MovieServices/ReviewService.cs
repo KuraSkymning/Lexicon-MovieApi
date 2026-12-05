@@ -14,10 +14,10 @@ namespace MovieApi.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<(IEnumerable<Review> reviews, int total)> GetFilteredAsync(
+        public Task<(IEnumerable<Review> reviews, int total)> GetFilteredAsync(
             int page, int pageSize, string? reviewerName)
         {
-            return await _unitOfWork.Reviews.GetFilteredAsync(page, pageSize, reviewerName);
+            return _unitOfWork.Reviews.GetFilteredAsync(page, pageSize, reviewerName);
         }
 
         public async Task<Review?> MustGetAsync(int id)

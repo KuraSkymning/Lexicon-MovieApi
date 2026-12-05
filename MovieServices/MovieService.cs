@@ -28,16 +28,16 @@ namespace MovieApi.Services
                 director, actor, language);
         }
 
-        public Task<Movie?> MustGetAsync(int id)
+        public async Task<Movie?> MustGetAsync(int id)
         {
-            return _unitOfWork.Movies.GetAsync(id) ??
+            return await _unitOfWork.Movies.GetAsync(id) ??
                 throw new HttpResponseException((int)HttpStatusCode.NotFound,
                     $"Kan inte hitta film: {id}");
         }
 
-        public Task<Movie?> MustGetDetailedAsync(int id)
+        public async Task<Movie?> MustGetDetailedAsync(int id)
         {
-            return _unitOfWork.Movies.GetDetailedAsync(id) ??
+            return await _unitOfWork.Movies.GetDetailedAsync(id) ??
                 throw new HttpResponseException((int)HttpStatusCode.NotFound,
                     $"Kan inte hitta film: {id}");
         }

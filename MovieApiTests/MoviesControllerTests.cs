@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MovieApi.Controllers;
 using MovieApi.Data;
@@ -130,6 +131,57 @@ namespace MovieApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
             Assert.Empty(body);
+        }
+
+        [Theory]
+        [InlineData(2)]
+        [InlineData(222)]
+        public async Task TestGetMovie(int id)
+        {
+            string url = $"/api/movies/{id}";
+
+            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
+
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            MovieDto? body = JsonSerializer.Deserialize<MovieDto>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.Equal(id, body.Id);
+        }
+
+        [Theory]
+        [InlineData(3333)]
+        public async Task TestGetMovieUnknown(int id)
+        {
+            string url = $"/api/movies/{id}";
+
+            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
+
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            ProblemDetails? body = JsonSerializer.Deserialize<ProblemDetails>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.True(body.Detail?.Length > 0);
+            Assert.Equal((int)response.StatusCode, body.Status);
+        }
+
+        [Theory]
+        [InlineData(3333)]
+        public async Task TestGetMovieDetailsUnknown(int id)
+        {
+            string url = $"/api/movies/{id}/details";
+
+            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
+
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            ProblemDetails? body = JsonSerializer.Deserialize<ProblemDetails>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.True(body.Detail?.Length > 0);
+            Assert.Equal((int)response.StatusCode, body.Status);
         }
     }
 

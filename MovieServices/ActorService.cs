@@ -14,10 +14,10 @@ namespace MovieApi.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<(IEnumerable<Actor> actors, int total)>
+        public Task<(IEnumerable<Actor> actors, int total)>
             GetFilteredAsync(int page, int pageSize, int? birthYear)
         {
-            return await _unitOfWork.Actors.GetFilteredAsync(page, pageSize, birthYear);
+            return _unitOfWork.Actors.GetFilteredAsync(page, pageSize, birthYear);
         }
 
         public async Task<Actor?> MustGetAsync(int id)
@@ -34,9 +34,9 @@ namespace MovieApi.Services
                     $"Kan inte hitta skådespelare: {id}");
         }
 
-        public async Task<bool> AnyAsync(int id)
+        public Task<bool> AnyAsync(int id)
         {
-            return await _unitOfWork.Actors.AnyAsync(id);
+            return _unitOfWork.Actors.AnyAsync(id);
         }
 
         public void Add(Actor actor)
