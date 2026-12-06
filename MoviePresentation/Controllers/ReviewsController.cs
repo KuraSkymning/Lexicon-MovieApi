@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
-using MovieApi.Models;
 using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
@@ -18,7 +17,7 @@ public class ReviewsController : ControllerBase
         _movieService = serviceManager.MovieService;
     }
 
-    // GET: api/Reviews?reviewerName=...
+    // GET: api/reviews?page=...&pageSize=...&reviewerName=...
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReviews(
         [FromQuery] string? reviewerName, [FromQuery] int page, [FromQuery] int pageSize)
@@ -27,24 +26,17 @@ public class ReviewsController : ControllerBase
             Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _reviewService.GetFilteredAsync(page, pageSize, reviewerName);
+        var (result, total) = await _reviewService.GetFiltered(page, pageSize, reviewerName);
 
         HttpContext.Response.Headers.Link =
             MoviesController.GetLinkHeader(page, pageSize, total, Request);
         HttpContext.Response.Headers["X-Pagination"] =
             MoviesController.GetPaginationHeader(page, pageSize, total);
 
-        return result.Select(r => new ReviewDto()
-        {
-            Id = r.Id,
-            ReviewerName = r.ReviewerName,
-            Comment = r.Comment,
-            Rating = r.Rating,
-            MovieId = r.MovieId
-        }).ToList();
+        return result.ToList();
     }
 
-    // GET: api/movies/{movieId}/reviews
+    // GET: api/movies/7/reviews
     [HttpGet("~/api/movies/{movieId}/reviews")]
     public async Task<ActionResult<IEnumerable<ReviewDto>>> GetMovieReviews(int? movieId)
     {
@@ -53,45 +45,19 @@ public class ReviewsController : ControllerBase
             return NotFound();
         }
 
-        Movie? movie = await _movieService.MustGetDetailedAsync((int)movieId);
+        MovieDetailDto movie = await _movieService.GetDetails((int)movieId);
 
-        if (movie == null)
-        {
-            return NotFound();
-        }
-
-        return movie.Reviews.Select(r => new ReviewDto()
-        {
-            Id = r.Id,
-            ReviewerName = r.ReviewerName,
-            Comment = r.Comment,
-            Rating = r.Rating,
-            MovieId = r.MovieId
-        }).ToList();
+        return movie.Reviews.ToList();
     }
 
-    // GET: api/Reviews/5
+    // GET: api/reviews/5
     [HttpGet("{id}")]
     public async Task<ActionResult<ReviewDto>> GetReview(int id)
     {
-        Review? review = await _reviewService.MustGetAsync(id);
-
-        if (review == null)
-        {
-            return NotFound();
-        }
-
-        return new ReviewDto()
-        {
-            Id = review.Id,
-            ReviewerName = review.ReviewerName,
-            Comment = review.Comment,
-            Rating = review.Rating,
-            MovieId = review.MovieId
-        };
+        return await _reviewService.Get(id);
     }
 
-    // PUT: api/Reviews/5
+    // PUT: api/reviews/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
     public async Task<IActionResult> PutReview(int? id, ReviewUpdateDto review)
@@ -101,23 +67,12 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
-        Review? r = await _reviewService.MustGetAsync((int)id);
-
-        if (r == null)
-        {
-            return NotFound();
-        }
-
-        r.ReviewerName = review.ReviewerName;
-        r.Comment = review.Comment;
-        r.Rating = review.Rating;
-
-        await _reviewService.CompleteAsync();
+        _reviewService.Update((int)id, review);
 
         return NoContent();
     }
 
-    // POST: api/movies/{movieId}/reviews
+    // POST: api/movies/7/reviews
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost("~/api/movies/{movieId}/reviews")]
     public async Task<ActionResult<ReviewDto>> PostReview(int? movieId, ReviewCreateDto review)
@@ -127,35 +82,12 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
-        if (!await _movieService.AnyAsync((int)movieId))
-        {
-            return NotFound();
-        }
+        ReviewDto dto = await _reviewService.Add((int)movieId, review);
 
-        Review r = new()
-        {
-            ReviewerName = review.ReviewerName,
-            Comment = review.Comment,
-            Rating = review.Rating,
-            MovieId = (int)movieId
-        };
-
-        _reviewService.Add(r);
-
-        await _reviewService.CompleteAsync();
-
-        ReviewDto reviewDto = new()
-        {
-            Id = r.Id,
-            ReviewerName = r.ReviewerName,
-            Comment = r.Comment,
-            Rating = r.Rating,
-            MovieId = r.MovieId
-        };
-        return CreatedAtAction("GetReview", new { id = r.Id }, reviewDto);
+        return CreatedAtAction("GetReview", new { id = dto.Id }, dto);
     }
 
-    // DELETE: api/Review/5
+    // DELETE: api/reviews/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteReview(int? id)
     {
@@ -164,16 +96,7 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
-        Review? review = await _reviewService.MustGetAsync((int)id);
-
-        if (review == null)
-        {
-            return NotFound();
-        }
-
-        _reviewService.Remove(review);
-
-        await _reviewService.CompleteAsync();
+        _reviewService.Remove((int)id);
 
         return NoContent();
     }

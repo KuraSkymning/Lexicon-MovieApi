@@ -1,7 +1,8 @@
-﻿using MovieApi.DomainContracts;
+﻿using Microsoft.AspNetCore.Http;
+using MovieApi.DomainContracts;
+using MovieApi.DTOs;
 using MovieApi.Models;
 using MovieApi.ServiceContracts;
-using Microsoft.AspNetCore.Http;
 
 namespace MovieApi.Services
 {
@@ -14,31 +15,88 @@ namespace MovieApi.Services
             _unitOfWork = unitOfWork;
         }
 
-        public Task<(IEnumerable<Review> reviews, int total)> GetFilteredAsync(
+        public async Task<(IEnumerable<ReviewDto> reviews, int total)> GetFiltered(
             int page, int pageSize, string? reviewerName)
         {
-            return _unitOfWork.Reviews.GetFilteredAsync(page, pageSize, reviewerName);
+            var (result, total) = await _unitOfWork.Reviews.GetFilteredAsync(page, pageSize, reviewerName);
+
+            return (result.Select(r => new ReviewDto()
+            {
+                Id = r.Id,
+                ReviewerName = r.ReviewerName,
+                Comment = r.Comment,
+                Rating = r.Rating,
+                MovieId = r.MovieId
+            }).ToList(), total);
         }
 
-        public async Task<Review?> MustGetAsync(int id)
+        public async Task<ReviewDto> Get(int id)
         {
-            return await _unitOfWork.Reviews.GetAsync(id) ??
+            Review? review = await _unitOfWork.Reviews.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta recension: {id}");
+
+            return new ReviewDto()
+            {
+                Id = review.Id,
+                ReviewerName = review.ReviewerName,
+                Comment = review.Comment,
+                Rating = review.Rating,
+                MovieId = review.MovieId
+            };
         }
 
-        public void Add(Review review)
+        public async Task<ReviewDto> Add(int movieId, ReviewCreateDto review)
         {
-            _unitOfWork.Reviews.Add(review);
+            if (!await _unitOfWork.Movies.AnyAsync((int)movieId))
+            {
+                throw new HttpResponseException(StatusCodes.Status404NotFound,
+                    $"Kan inte hitta film: {movieId}");
+            }
+
+            Review r = new()
+            {
+                ReviewerName = review.ReviewerName,
+                Comment = review.Comment,
+                Rating = review.Rating,
+                MovieId = (int)movieId
+            };
+
+            _unitOfWork.Reviews.Add(r);
+
+            await _unitOfWork.CompleteAsync();
+
+            return new ReviewDto()
+            {
+                Id = r.Id,
+                ReviewerName = r.ReviewerName,
+                Comment = r.Comment,
+                Rating = r.Rating,
+                MovieId = r.MovieId
+            };
         }
 
-        public void Remove(Review review)
+        public async void Update(int id, ReviewUpdateDto review)
         {
+            Review r = await _unitOfWork.Reviews.GetAsync(id) ??
+                throw new HttpResponseException(StatusCodes.Status404NotFound,
+                    $"Kan inte hitta recension: {id}");
+
+            r.ReviewerName = review.ReviewerName;
+            r.Comment = review.Comment;
+            r.Rating = review.Rating;
+
+            await _unitOfWork.CompleteAsync();
+        }
+
+        public async void Remove(int id)
+        {
+            Review review = await _unitOfWork.Reviews.GetAsync(id) ??
+                throw new HttpResponseException(StatusCodes.Status404NotFound,
+                    $"Kan inte hitta recension: {id}");
+
             _unitOfWork.Reviews.Remove(review);
-        }
 
-        public async Task CompleteAsync()
-        {
             await _unitOfWork.CompleteAsync();
         }
     }

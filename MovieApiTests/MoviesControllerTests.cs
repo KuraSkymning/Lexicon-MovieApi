@@ -7,6 +7,8 @@ using MovieApi.Models;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
+using System.Text.RegularExpressions;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace MovieApiTests
 {
@@ -309,6 +311,54 @@ namespace MovieApiTests
             Assert.Equal(movie.Synopsis, m.Details?.Synopsis);
             Assert.Equal(movie.Language, m.Details?.Language);
             Assert.Equal(movie.Budget, m.Details?.Budget);
+        }
+
+        [Theory]
+        [InlineData(44, 1999, null, "Swedish")]
+        [InlineData(44, 2003, "Sweden", "Swedish")]
+        public async Task TestPatchMovie(int id, int? year, string? country, string? language)
+        {
+            HttpClient client = _factory.CreateClient();
+            string url = $"/api/movies/{id}";
+            List<string> ops = [];
+            if (year != null)
+            {
+                ops.Add($@"{{ ""op"": ""replace"", ""path"": ""/year"", ""value"": {year} }}");
+            }
+            if (country != null)
+            {
+                ops.Add($@"{{ ""op"": ""replace"", ""path"": ""/country"", ""value"": {JsonSerializer.Serialize(country)} }}");
+            }
+            if (language != null)
+            {
+                ops.Add($@"{{ ""op"": ""replace"", ""path"": ""/language"", ""value"": {JsonSerializer.Serialize(language)} }}");
+            }
+            var content = new StringContent($"[{string.Join(",", ops)}]");
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json-patch+json");
+
+            var response = await client.PatchAsync(url, content, TestContext.Current.CancellationToken);
+
+            Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+
+            MovieContext movieContext = _factory.CreateDbContext();
+            Movie? m = movieContext.Movie.AsNoTracking()
+                .Include(m => m.Details)
+                .Include(m => m.Genres)
+                .Include(m => m.Country)
+                .FirstOrDefault(m => m.Id == id);
+            Assert.NotNull(m);
+            if (year != null)
+            {
+                Assert.Equal(year, m.Year);
+            }
+            if (country != null)
+            {
+                Assert.Equal(country, m.Country?.CountryName);
+            }
+            if (language != null)
+            {
+                Assert.Equal(language, m.Details?.Language);
+            }
         }
 
         [Theory]

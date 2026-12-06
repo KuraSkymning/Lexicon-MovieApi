@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
-using MovieApi.Models;
 using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
@@ -18,7 +17,7 @@ public class DirectorsController : ControllerBase
         _movieService = serviceManager.MovieService;
     }
 
-    // GET: api/Directors?birthYear=...
+    // GET: api/directors?page=...&pageSize=...&birthYear=...
     [HttpGet]
     public async Task<ActionResult<IEnumerable<DirectorDto>>> GetDirector(
         [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int pageSize)
@@ -27,43 +26,29 @@ public class DirectorsController : ControllerBase
             Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _directorService.GetFilteredAsync(page, pageSize, birthYear);
+        var (result, total) = await _directorService.GetFiltered(page, pageSize, birthYear);
 
         HttpContext.Response.Headers.Link =
             MoviesController.GetLinkHeader(page, pageSize, total, Request);
         HttpContext.Response.Headers["X-Pagination"] =
             MoviesController.GetPaginationHeader(page, pageSize, total);
 
-        return result.Select(a => new DirectorDto()
-        {
-            Id = a.Id,
-            Name = a.Name,
-            BirthYear = a.BirthYear,
-            Movies = a.Movies.Select(m => MoviesController.MovieToMovieDto(m)).ToList()
-        }).ToList();
+        return result.ToList();
     }
 
-    // GET: api/Directors/5
+    // GET: api/directors/5
     [HttpGet("{id}")]
-    public async Task<ActionResult<DirectorDto>> GetDirector(int id)
+    public async Task<ActionResult<DirectorDto>> GetDirector(int? id)
     {
-        Director? director = await _directorService.MustGetAsync(id);
-
-        if (director == null)
+        if (id == null)
         {
-            return NotFound();
+            return BadRequest();
         }
 
-        return new DirectorDto()
-        {
-            Id = director.Id,
-            Name = director.Name,
-            BirthYear = director.BirthYear,
-            Movies = [.. director.Movies.Select(m => MoviesController.MovieToMovieDto(m))]
-        };
+        return await _directorService.Get((int)id);
     }
 
-    // PUT: api/Directors/5
+    // PUT: api/directors/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
     public async Task<IActionResult> PutDirector(int? id, DirectorUpdateDto director)
@@ -73,42 +58,19 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        Director dir = new()
-        {
-            Id = (int)id,
-            Name = director.Name,
-            BirthYear = director.BirthYear
-        };
-
-        _directorService.Update(dir);
-
-        await _directorService.CompleteAsync();
+        _directorService.Update((int)id, director);
 
         return NoContent();
     }
 
-    // POST: api/Directors
+    // POST: api/directors
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
     public async Task<ActionResult<DirectorDto>> PostDirector(DirectorCreateDto director)
     {
-        Director d = new()
-        {
-            Name = director.Name,
-            BirthYear = director.BirthYear
-        };
+        DirectorDto dto = await _directorService.Add(director);
 
-        _directorService.Add(d);
-
-        await _directorService.CompleteAsync();
-
-        DirectorDto directorDto = new()
-        {
-            Id = d.Id,
-            Name = d.Name,
-            BirthYear = d.BirthYear
-        };
-        return CreatedAtAction("GetDirector", new { id = d.Id }, directorDto);
+        return CreatedAtAction("GetDirector", new { id = dto.Id }, dto);
     }
 
     // POST: api/movies/{movieId}/directors/{directorId}
@@ -120,31 +82,12 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        Movie? movie = await _movieService.MustGetDetailedAsync((int)movieId);
-
-        if (movie == null)
-        {
-            return NotFound();
-        }
-
-        Director? director = await _directorService.MustGetAsync((int)directorId);
-
-        if (director == null)
-        {
-            return NotFound();
-        }
-
-        if (movie.Director == null || movie.Director.Id != directorId)
-        {
-            movie.Director = director;
-        }
-
-        await _directorService.CompleteAsync();
+        _directorService.AddMovieDirector((int)movieId, (int)directorId);
 
         return NoContent();
     }
 
-    // DELETE: api/Directors/5
+    // DELETE: api/directors/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteDirector(int? id)
     {
@@ -153,16 +96,7 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        Director? director = await _directorService.MustGetAsync((int)id);
-
-        if (director == null)
-        {
-            return NotFound();
-        }
-
-        _directorService.Remove(director);
-
-        await _directorService.CompleteAsync();
+        _directorService.Remove((int)id);
 
         return NoContent();
     }

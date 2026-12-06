@@ -36,6 +36,7 @@ public class ReportsController : ControllerBase
         return (await _reportService.GetLongestMoviesPerCountry()).ToList();
     }
 
+    // GET: /api/reports/movies/with-most-reviews?page=...&pageSize=...
     [HttpGet("movies/with-most-reviews")]
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetWithMostReviews(
         [FromQuery] int page, [FromQuery] int pageSize)
@@ -54,7 +55,7 @@ public class ReportsController : ControllerBase
         return result.ToList();
     }
 
-    // GET: /api/reports/actors/most-active
+    // GET: /api/reports/actors/most-active?page=...&pageSize=...
     [HttpGet("actors/most-active")]
     public async Task<ActionResult<IEnumerable<ActorDto>>> GetMostActive(
         [FromQuery] int page, [FromQuery] int pageSize)

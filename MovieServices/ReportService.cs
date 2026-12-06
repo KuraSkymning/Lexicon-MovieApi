@@ -42,10 +42,5 @@ namespace MovieApi.Services
         {
             return _unitOfWork.Reports.GetGenresByPopularity();
         }
-
-        public async Task CompleteAsync()
-        {
-            await _unitOfWork.CompleteAsync();
-        }
     }
 }
