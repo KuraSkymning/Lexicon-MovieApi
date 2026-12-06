@@ -24,7 +24,7 @@ public class ActorsController : ControllerBase
             Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _actorService.GetFilteredAsync(page, pageSize, birthYear);
+        var (result, total) = await _actorService.GetFiltered(page, pageSize, birthYear);
 
         HttpContext.Response.Headers.Link =
             MoviesController.GetLinkHeader(page, pageSize, total, Request);

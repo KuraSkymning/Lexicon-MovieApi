@@ -32,7 +32,7 @@ public class MoviesController : ControllerBase
         pageSize = pageSize < 1 ? DefaultPageSize : Math.Min(pageSize, MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (movies, total) = await _movieService.GetFilteredAsync(
+        var (movies, total) = await _movieService.GetFiltered(
             page, pageSize, genre, year, country, director, actor, language);
 
         HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);

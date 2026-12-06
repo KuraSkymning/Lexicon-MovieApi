@@ -4,7 +4,7 @@ namespace MovieApi.ServiceContracts
 {
     public interface IMovieService
     {
-        Task<(IEnumerable<MovieDto> movies, int total)> GetFilteredAsync(
+        Task<(IEnumerable<MovieDto> movies, int total)> GetFiltered(
             int page, int pageSize, string? genre, int? year, string? country,
             string? director, string? actor, string? language);
         Task<MovieDto> Get(int id);
