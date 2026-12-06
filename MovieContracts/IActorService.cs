@@ -9,7 +9,7 @@ namespace MovieApi.ServiceContracts
         Task<ActorDto> Add(ActorCreateDto actor);
         Task AddMovieActor(int movieId, int actorId);
         Task AddMovieActorRole(int movieId, MovieActorCreateDto movieActor);
-        void Update(int id, ActorUpdateDto actor);
-        void Remove(int id);
+        Task Update(int id, ActorUpdateDto actor);
+        Task Remove(int id);
     }
 }

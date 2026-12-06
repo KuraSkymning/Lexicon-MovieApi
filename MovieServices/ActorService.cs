@@ -74,7 +74,7 @@ namespace MovieApi.Services
             };
         }
 
-        public async void Update(int id, ActorUpdateDto actor)
+        public async Task Update(int id, ActorUpdateDto actor)
         {
             Actor a = await _unitOfWork.Actors.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -88,7 +88,7 @@ namespace MovieApi.Services
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void Remove(int id)
+        public async Task Remove(int id)
         {
             Actor actor = await _unitOfWork.Actors.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,

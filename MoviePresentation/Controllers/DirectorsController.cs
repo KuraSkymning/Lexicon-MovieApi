@@ -58,7 +58,7 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        _directorService.Update((int)id, director);
+        await _directorService.Update((int)id, director);
 
         return NoContent();
     }
@@ -82,7 +82,7 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        _directorService.AddMovieDirector((int)movieId, (int)directorId);
+        await _directorService.AddMovieDirector((int)movieId, (int)directorId);
 
         return NoContent();
     }
@@ -96,7 +96,7 @@ public class DirectorsController : ControllerBase
             return BadRequest();
         }
 
-        _directorService.Remove((int)id);
+        await _directorService.Remove((int)id);
 
         return NoContent();
     }

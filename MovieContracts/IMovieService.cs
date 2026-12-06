@@ -10,7 +10,7 @@ namespace MovieApi.ServiceContracts
         Task<MovieDto> Get(int id);
         Task<MovieDetailDto> GetDetails(int id);
         Task<MovieDto> Add(MovieCreateDto movie);
-        void Update(int id, MovieUpdateDto movie);
-        void Remove(int id);
+        Task Update(int id, MovieUpdateDto movie);
+        Task Remove(int id);
     }
 }

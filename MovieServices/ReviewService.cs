@@ -81,7 +81,7 @@ namespace MovieApi.Services
             };
         }
 
-        public async void Update(int id, ReviewUpdateDto review)
+        public async Task Update(int id, ReviewUpdateDto review)
         {
             Review r = await _unitOfWork.Reviews.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -94,7 +94,7 @@ namespace MovieApi.Services
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void Remove(int id)
+        public async Task Remove(int id)
         {
             Review review = await _unitOfWork.Reviews.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,

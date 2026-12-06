@@ -51,7 +51,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        _actorService.Update((int)id, actor);
+        await _actorService.Update((int)id, actor);
 
         return NoContent();
     }
@@ -103,7 +103,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        _actorService.Remove((int)id);
+        await _actorService.Remove((int)id);
 
         return NoContent();
     }

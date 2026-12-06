@@ -117,7 +117,7 @@ namespace MovieApi.Services
             return MovieToMovieDto(m);
         }
 
-        public async void Update(int id, MovieUpdateDto movie)
+        public async Task Update(int id, MovieUpdateDto movie)
         {
             Movie m = await _unitOfWork.Movies.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -163,7 +163,7 @@ namespace MovieApi.Services
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void Remove(int id)
+        public async Task Remove(int id)
         {
             Movie movie = await _unitOfWork.Movies.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
