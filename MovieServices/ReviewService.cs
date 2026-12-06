@@ -56,7 +56,12 @@ namespace MovieApi.Services
             if (movie.Reviews.Count >= 10)
             {
                 throw new HttpResponseException(StatusCodes.Status400BadRequest,
-                    $"Denna film har redan 10 recensioner. Kan inte lägga till fler.");
+                    $"Denna film har redan 10 recensioner. Det går inte att lägga till fler.");
+            }
+            else if (movie.Year < (DateTime.Now.Year - 20) && movie.Reviews.Count >= 5)
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Denna film är över 20 år och har redan 5 recensioner. Det går inte att lägga till fler.");
             }
 
             Review r = new()

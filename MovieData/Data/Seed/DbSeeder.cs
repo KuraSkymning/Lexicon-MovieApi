@@ -117,9 +117,10 @@ namespace MovieApi.Data.Seed
         {
             Random rand = new(4711);
 
+            int twentyYearsAgo = DateTime.Now.Year - 20;
             foreach (Movie movie in seedData.Movies)
             {
-                int n = rand.Next(0, 11);
+                int n = movie.Year < twentyYearsAgo ? rand.Next(0, 6) : rand.Next(0, 11);
                 for (int i = 0; i < n; i++)
                 {
                     movie.Reviews.Add(new Review()
