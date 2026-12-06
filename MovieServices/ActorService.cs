@@ -99,7 +99,7 @@ namespace MovieApi.Services
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void AddMovieActor(int movieId, int actorId)
+        public async Task AddMovieActor(int movieId, int actorId)
         {
             Movie movie = await _unitOfWork.Movies.GetDetailedAsync(movieId) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -112,12 +112,16 @@ namespace MovieApi.Services
             if (!movie.Actors.Any(a => a.Id == actorId))
             {
                 movie.Actors.Add(actor);
+            } else
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Skådespelaren är redan kopplad till filmen");
             }
 
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void AddMovieActorRole(int movieId, MovieActorCreateDto movieActor)
+        public async Task AddMovieActorRole(int movieId, MovieActorCreateDto movieActor)
         {
             if (!await _unitOfWork.Movies.AnyAsync(movieId))
             {

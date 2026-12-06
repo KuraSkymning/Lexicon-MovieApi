@@ -75,7 +75,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        _actorService.AddMovieActor((int)movieId, (int)actorId);
+        await _actorService.AddMovieActor((int)movieId, (int)actorId);
 
         return NoContent();
     }
@@ -89,7 +89,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        _actorService.AddMovieActorRole((int)movieId, movieActor);
+        await _actorService.AddMovieActorRole((int)movieId, movieActor);
 
         return NoContent();
     }

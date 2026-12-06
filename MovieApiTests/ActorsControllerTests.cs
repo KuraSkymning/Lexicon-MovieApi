@@ -199,6 +199,28 @@ namespace MovieApiTests
         }
 
         [Theory]
+        [InlineData(1, 100)]
+        [InlineData(50, 50)]
+        [InlineData(100, 1)]
+        public async Task TestPostMovieActorTwice(int movieId, int actorId)
+        {
+            HttpClient client = _factory.CreateClient();
+            string url = $"api/movies/{movieId}/actors/{actorId}";
+            var content = new StringContent("");
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+            await client.PostAsync(url, content, TestContext.Current.CancellationToken);
+            var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
+
+            var s = await response!.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            ProblemDetails? body = JsonSerializer.Deserialize<ProblemDetails>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.Equal(body.Status, (int)response.StatusCode);
+        }
+
+        [Theory]
         [InlineData(1, 100, "Abc")]
         [InlineData(100, 1, "Xyz")]
         public async Task TestPostMovieActorRole(int movieId, int actorId, string role)

@@ -80,7 +80,7 @@ namespace MovieApi.Services
             };
         }
 
-        public async void AddMovieDirector(int movieId, int directorId)
+        public async Task AddMovieDirector(int movieId, int directorId)
         {
             Movie movie = await _unitOfWork.Movies.GetDetailedAsync((int)movieId) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
