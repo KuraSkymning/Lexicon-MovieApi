@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MovieApi.Controllers;
 using MovieApi.Data;
 using MovieApi.DTOs;
@@ -104,10 +105,11 @@ namespace MovieApiTests
             _factory.CreateDbContext();
         }
 
-        [Fact]
-        public async Task TestPostReview()
+        [Theory]
+        [InlineData(13)]
+        [InlineData(135)]
+        public async Task TestPostReview(int movieId)
         {
-            int movieId = 12;
             HttpClient client = _factory.CreateClient();
             string url = $"api/movies/{movieId}/reviews";
             ReviewCreateDto review = new()
@@ -137,6 +139,69 @@ namespace MovieApiTests
             Assert.Equal(review.ReviewerName, r.ReviewerName);
             Assert.Equal(review.Comment, r.Comment);
             Assert.Equal(review.Rating, r.Rating);
+        }
+
+        [Fact]
+        public async Task TestPostReviewUnknownMovie()
+        {
+            int movieId = 1234;
+            HttpClient client = _factory.CreateClient();
+            string url = $"api/movies/{movieId}/reviews";
+            ReviewCreateDto review = new()
+            {
+                ReviewerName = "Abc Def",
+                Comment = "Bla bla bla...",
+                Rating = 3,
+            };
+
+            var content = new StringContent(JsonSerializer.Serialize(review));
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+            var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
+
+            var s = await response!.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            ProblemDetails? body = JsonSerializer.Deserialize<ProblemDetails>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.Equal(body.Status, (int)response.StatusCode);
+        }
+
+        [Fact]
+        public async Task TestPostReviewTooMany()
+        {
+            int movieId = 12;
+            HttpClient client = _factory.CreateClient();
+            string url = $"api/movies/{movieId}/reviews";
+            ReviewCreateDto review = new()
+            {
+                ReviewerName = "Abc Def",
+                Comment = "Bla bla bla...",
+                Rating = 3,
+            };
+
+            HttpResponseMessage? response = null;
+            for (int i = 0; i < 11; i++)
+            {
+                var content = new StringContent(JsonSerializer.Serialize(review));
+                content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+                response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
+            }
+
+            var s = await response!.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            ProblemDetails? body = JsonSerializer.Deserialize<ProblemDetails>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.Equal(body.Status, (int)response.StatusCode);
+
+            MovieContext movieContext = _factory.CreateDbContext();
+            Movie? movie = movieContext.Movie.AsNoTracking()
+                .Include(m => m.Reviews)
+                .FirstOrDefault(m => m.Id == movieId);
+            Assert.NotNull(movie);
+            Assert.Equal(10, movie.Reviews.Count);
         }
 
         [Fact]

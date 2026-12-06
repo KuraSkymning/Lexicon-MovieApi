@@ -48,10 +48,15 @@ namespace MovieApi.Services
 
         public async Task<ReviewDto> Add(int movieId, ReviewCreateDto review)
         {
-            if (!await _unitOfWork.Movies.AnyAsync((int)movieId))
-            {
+
+            Movie? movie = await _unitOfWork.Movies.GetDetailedAsync((int)movieId) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta film: {movieId}");
+
+            if (movie.Reviews.Count >= 10)
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Denna film har redan 10 recensioner. Kan inte lägga till fler.");
             }
 
             Review r = new()
