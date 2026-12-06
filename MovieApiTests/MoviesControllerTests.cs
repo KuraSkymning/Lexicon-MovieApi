@@ -7,8 +7,6 @@ using MovieApi.Models;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
-using System.Text.RegularExpressions;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace MovieApiTests
 {
@@ -250,7 +248,7 @@ namespace MovieApiTests
         }
 
         [Fact]
-        public async Task TestPostMovieWithUnknownGenre()
+        public async Task TestPostMovieWithNegativeBudget()
         {
             HttpClient client = _factory.CreateClient();
             string url = "/api/movies";
@@ -263,7 +261,7 @@ namespace MovieApiTests
                 Country = "Sweden",
                 Synopsis = "Bla bla bla...",
                 Language = "Swedish",
-                Budget = 10000
+                Budget = -1
             };
             var content = new StringContent(JsonSerializer.Serialize(movie));
             content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
