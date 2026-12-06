@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using MovieApi.DTOs;
@@ -216,6 +217,87 @@ public class MoviesController : ControllerBase
         await _movieService.CompleteAsync();
 
         return CreatedAtAction("GetMovie", new { id = m.Id }, MovieToMovieDto(m));
+    }
+
+    // PATCH: api/Movies/5
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPatch("{id}")]
+    [Consumes("application/json-patch+json")]
+    public async Task<IActionResult> PatchMovie(int? id, [FromBody] JsonPatchDocument<MoviePatchDto> patchDoc)
+    {
+        if (id == null)
+        {
+            return BadRequest();
+        }
+
+        Movie? movie = await _movieService.MustGetAsync((int)id);
+
+        if (movie == null)
+        {
+            return NotFound();
+        }
+
+        MoviePatchDto dto = new()
+        {
+            Title = movie.Title,
+            Year = movie.Year,
+            Duration = movie.Duration,
+            Country = movie.Country?.CountryName,
+            Genres = movie.Genres.Select(g => g.GenreName).ToList(),
+            Language = movie.Details?.Language,
+            Synopsis = movie.Details?.Synopsis,
+            Budget = movie.Details?.Budget,
+        };
+
+        patchDoc.ApplyTo(dto);
+
+        movie.Title = dto.Title;
+        movie.Year = dto.Year;
+        movie.Duration = dto.Duration;
+        movie.Country = dto.Country != null ? await GetCountry(dto.Country) : null;
+
+        var (genres, unknownGenre) = await GetGenres(dto.Genres);
+
+        if (unknownGenre != null)
+        {
+            return Problem(
+                statusCode: StatusCodes.Status400BadRequest,
+                title: "Okänd genre",
+                detail: $"Okänd genre: {unknownGenre}");
+        }
+
+        foreach (Genre genre in movie.Genres.ToList())
+        {
+            if (!genres.Contains(genre))
+            {
+                movie.Genres.Remove(genre);
+            }
+        }
+        foreach (Genre genre in genres)
+        {
+            if (!movie.Genres.Contains(genre))
+            {
+                movie.Genres.Add(genre);
+            }
+        }
+
+        if (dto.Synopsis != null || dto.Language != null || dto.Budget != null)
+        {
+            movie.Details ??= new MovieDetails();
+            movie.Details.Synopsis = dto.Synopsis;
+            movie.Details.Language = dto.Language;
+            movie.Details.Budget = dto.Budget;
+        }
+        else if (movie.Details != null)
+        {
+            movie.Details = null;
+        }
+
+        _movieService.Update(movie);
+
+        await _movieService.CompleteAsync();
+
+        return NoContent();
     }
 
     // DELETE: api/Movies/5
