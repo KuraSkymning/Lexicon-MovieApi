@@ -28,14 +28,14 @@ namespace MovieApi.Services
                 director, actor, language);
         }
 
-        public async Task<Movie?> MustGetAsync(int id)
+        public async Task<Movie> MustGetAsync(int id)
         {
             return await _unitOfWork.Movies.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta film: {id}");
         }
 
-        public async Task<Movie?> MustGetDetailedAsync(int id)
+        public async Task<Movie> MustGetDetailedAsync(int id)
         {
             return await _unitOfWork.Movies.GetDetailedAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,

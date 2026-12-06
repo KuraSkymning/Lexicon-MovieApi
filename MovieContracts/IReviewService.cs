@@ -1,14 +1,14 @@
-﻿using MovieApi.Models;
+﻿using MovieApi.DTOs;
 
 namespace MovieApi.ServiceContracts
 {
     public interface IReviewService
     {
-        Task<(IEnumerable<Review> reviews, int total)> GetFilteredAsync(
+        Task<(IEnumerable<ReviewDto> reviews, int total)> GetFiltered(
             int page, int pageSize, string? reviewerName);
-        Task<Review?> MustGetAsync(int id);
-        void Add(Review review);
-        void Remove(Review review);
-        Task CompleteAsync();
+        Task<ReviewDto> Get(int id);
+        Task<ReviewDto> Add(int movieId, ReviewCreateDto review);
+        Task Update(int id, ReviewUpdateDto review);
+        Task Remove(int id);
     }
 }
