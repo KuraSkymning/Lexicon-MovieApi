@@ -38,7 +38,7 @@ public class ActorsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<ActorWithMoviesDto>> GetActor(int id)
     {
-        return await _actorService.GetDetailed(id);
+        return await _actorService.Get(id);
     }
 
     // PUT: api/actors/5

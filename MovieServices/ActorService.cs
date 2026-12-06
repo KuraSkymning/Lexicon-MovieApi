@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Http;
-using MovieApi.Controllers;
 using MovieApi.DomainContracts;
 using MovieApi.DTOs;
 using MovieApi.Models;
@@ -16,8 +15,8 @@ namespace MovieApi.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<(IEnumerable<ActorDto> actors, int total)>
-            GetFilteredAsync(int page, int pageSize, int? birthYear)
+        public async Task<(IEnumerable<ActorDto> actors, int total)> GetFilteredAsync(
+            int page, int pageSize, int? birthYear)
         {
             var (result, total) = await _unitOfWork.Actors.GetFilteredAsync(page, pageSize, birthYear);
 
@@ -29,21 +28,7 @@ namespace MovieApi.Services
             }), total);
         }
 
-        public async Task<ActorDto> Get(int id)
-        {
-            Actor actor = await _unitOfWork.Actors.GetAsync(id) ??
-                throw new HttpResponseException(StatusCodes.Status404NotFound,
-                    $"Kan inte hitta skådespelare: {id}");
-
-            return new ActorDto()
-            {
-                Id = actor.Id,
-                Name = actor.Name,
-                BirthYear = actor.BirthYear
-            };
-        }
-
-        public async Task<ActorWithMoviesDto> GetDetailed(int id)
+        public async Task<ActorWithMoviesDto> Get(int id)
         {
             Actor actor = await _unitOfWork.Actors.GetDetailedAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -62,16 +47,11 @@ namespace MovieApi.Services
                 a.Movies.Add(new MovieWithRoleDto()
                 {
                     Role = ma?.Role,
-                    Movie = MoviesController.MovieToMovieDto(movie)
+                    Movie = MovieService.MovieToMovieDto(movie)
                 });
             }
 
             return a;
-        }
-
-        public Task<bool> AnyAsync(int id)
-        {
-            return _unitOfWork.Actors.AnyAsync(id);
         }
 
         public async Task<ActorDto> Add(ActorCreateDto actor)

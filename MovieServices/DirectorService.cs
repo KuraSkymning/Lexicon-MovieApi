@@ -15,8 +15,8 @@ namespace MovieApi.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<(IEnumerable<DirectorDto> directors, int total)>
-            GetFiltered(int page, int pageSize, int? birthYear)
+        public async Task<(IEnumerable<DirectorDto> directors, int total)> GetFiltered(
+            int page, int pageSize, int? birthYear)
         {
             var (result, total) = await _unitOfWork.Directors.GetFilteredAsync(page, pageSize, birthYear);
 

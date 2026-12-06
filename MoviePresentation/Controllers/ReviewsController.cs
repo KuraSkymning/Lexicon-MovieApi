@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
-using MovieApi.Models;
 using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
@@ -46,16 +45,9 @@ public class ReviewsController : ControllerBase
             return NotFound();
         }
 
-        Movie movie = await _movieService.MustGetDetailedAsync((int)movieId);
+        MovieDetailDto movie = await _movieService.GetDetails((int)movieId);
 
-        return movie.Reviews.Select(r => new ReviewDto()
-        {
-            Id = r.Id,
-            ReviewerName = r.ReviewerName,
-            Comment = r.Comment,
-            Rating = r.Rating,
-            MovieId = r.MovieId
-        }).ToList();
+        return movie.Reviews.ToList();
     }
 
     // GET: api/reviews/5
