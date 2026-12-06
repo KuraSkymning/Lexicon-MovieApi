@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
-using MovieApi.Models;
 using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;

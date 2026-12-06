@@ -1,16 +1,17 @@
-﻿using MovieApi.Models;
+﻿using MovieApi.DTOs;
 
 namespace MovieApi.ServiceContracts
 {
     public interface IActorService
     {
-        Task<(IEnumerable<Actor> actors, int total)> GetFilteredAsync(int page, int pageSize, int? birthYear);
-        Task<Actor?> MustGetAsync(int id);
-        Task<Actor?> MustGetDetailedAsync(int id);
+        Task<(IEnumerable<ActorDto> actors, int total)> GetFilteredAsync(int page, int pageSize, int? birthYear);
+        Task<ActorDto> Get(int id);
+        Task<ActorWithMoviesDto> GetDetailed(int id);
         Task<bool> AnyAsync(int id);
-        void Add(Actor actor);
-        void Update(Actor actor);
-        void Remove(Actor actor);
-        Task CompleteAsync();
+        Task<ActorDto> Add(ActorCreateDto actor);
+        void AddMovieActor(int movieId, int actorId);
+        void AddMovieActorRole(int movieId, MovieActorCreateDto movieActor);
+        void Update(int id, ActorUpdateDto actor);
+        void Remove(int id);
     }
 }

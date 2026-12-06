@@ -75,7 +75,7 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
-        await _reviewService.Update((int)id, review);
+        _reviewService.Update((int)id, review);
 
         return NoContent();
     }
@@ -104,7 +104,7 @@ public class ReviewsController : ControllerBase
             return BadRequest();
         }
 
-        await _reviewService.Remove((int)id);
+        _reviewService.Remove((int)id);
 
         return NoContent();
     }
