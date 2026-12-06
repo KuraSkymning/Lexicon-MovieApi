@@ -8,7 +8,7 @@ namespace MovieApi.ServiceContracts
             int page, int pageSize, string? reviewerName);
         Task<ReviewDto> Get(int id);
         Task<ReviewDto> Add(int movieId, ReviewCreateDto review);
-        Task Update(int id, ReviewUpdateDto review);
-        Task Remove(int id);
+        void Update(int id, ReviewUpdateDto review);
+        void Remove(int id);
     }
 }
