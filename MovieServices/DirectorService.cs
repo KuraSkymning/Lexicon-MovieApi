@@ -80,7 +80,7 @@ namespace MovieApi.Services
             };
         }
 
-        public async void AddMovieDirector(int movieId, int directorId)
+        public async Task AddMovieDirector(int movieId, int directorId)
         {
             Movie movie = await _unitOfWork.Movies.GetDetailedAsync((int)movieId) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -98,7 +98,7 @@ namespace MovieApi.Services
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void Update(int id, DirectorUpdateDto director)
+        public async Task Update(int id, DirectorUpdateDto director)
         {
             Director d = new()
             {
@@ -112,7 +112,7 @@ namespace MovieApi.Services
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void Remove(int id)
+        public async Task Remove(int id)
         {
             Director director = await _unitOfWork.Directors.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,

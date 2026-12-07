@@ -2,6 +2,7 @@
 using MovieApi.Data;
 using MovieApi.DomainContracts;
 using MovieApi.Models;
+using System.Linq.Expressions;
 
 namespace MovieApi.Repositories
 {
@@ -24,9 +25,9 @@ namespace MovieApi.Repositories
             return (await _context.Movie.FindAsync(id)) != null;
         }
 
-        public async Task<IEnumerable<Movie>> GetAllAsync()
+        public async Task<bool> AnyAsync(Expression<Func<Movie, bool>> pm)
         {
-            return await _context.Movie.ToListAsync();
+            return await _context.Movie.AsNoTracking().FirstOrDefaultAsync(pm) != null;
         }
 
         public async Task<Movie?> GetAsync(int id)

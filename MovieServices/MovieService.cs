@@ -110,6 +110,8 @@ namespace MovieApi.Services
                 };
             }
 
+            await ValidateMovie(m);
+
             _unitOfWork.Movies.Add(m);
 
             await _unitOfWork.CompleteAsync();
@@ -117,7 +119,7 @@ namespace MovieApi.Services
             return MovieToMovieDto(m);
         }
 
-        public async void Update(int id, MovieUpdateDto movie)
+        public async Task Update(int id, MovieUpdateDto movie)
         {
             Movie m = await _unitOfWork.Movies.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -158,12 +160,14 @@ namespace MovieApi.Services
                 m.Details = null;
             }
 
+            await ValidateMovie(m);
+
             _unitOfWork.Movies.Update(m);
 
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void Remove(int id)
+        public async Task Remove(int id)
         {
             Movie movie = await _unitOfWork.Movies.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -215,6 +219,22 @@ namespace MovieApi.Services
             }
 
             return result;
+        }
+
+        private async Task ValidateMovie(Movie movie)
+        {
+            if (movie.Genres.Any(g => g.GenreName == "documentary") &&
+                movie.Details?.Budget > 1000000)
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Denna film är en dokumentär. Dokumentärar får inte ha en budget på över 1.000.000.");
+            }
+
+            if (await _unitOfWork.Movies.AnyAsync(m => m.Title == movie.Title && m.Id != movie.Id))
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Det finns redan en film med denna titel.");
+            }
         }
     }
 }

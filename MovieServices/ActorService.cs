@@ -74,7 +74,7 @@ namespace MovieApi.Services
             };
         }
 
-        public async void Update(int id, ActorUpdateDto actor)
+        public async Task Update(int id, ActorUpdateDto actor)
         {
             Actor a = await _unitOfWork.Actors.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -88,7 +88,7 @@ namespace MovieApi.Services
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void Remove(int id)
+        public async Task Remove(int id)
         {
             Actor actor = await _unitOfWork.Actors.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -99,11 +99,18 @@ namespace MovieApi.Services
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void AddMovieActor(int movieId, int actorId)
+        public async Task AddMovieActor(int movieId, int actorId)
         {
             Movie movie = await _unitOfWork.Movies.GetDetailedAsync(movieId) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta film: {movieId}");
+
+            if (movie.Genres.Any(g => g.GenreName == "documentary") &&
+                movie.Actors.Count >= 10)
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Denna film är en dokumentär och har redan 10 skådespelare. Det går inte att lägga till fler.");
+            }
 
             Actor actor = await _unitOfWork.Actors.GetAsync(actorId) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -113,11 +120,16 @@ namespace MovieApi.Services
             {
                 movie.Actors.Add(actor);
             }
+            else
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Skådespelaren är redan kopplad till filmen");
+            }
 
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void AddMovieActorRole(int movieId, MovieActorCreateDto movieActor)
+        public async Task AddMovieActorRole(int movieId, MovieActorCreateDto movieActor)
         {
             if (!await _unitOfWork.Movies.AnyAsync(movieId))
             {

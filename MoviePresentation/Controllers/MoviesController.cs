@@ -75,7 +75,7 @@ public class MoviesController : ControllerBase
             return BadRequest();
         }
 
-        _movieService.Update((int)id, movie);
+        await _movieService.Update((int)id, movie);
 
         return NoContent();
     }
@@ -117,7 +117,7 @@ public class MoviesController : ControllerBase
 
         patchDoc.ApplyTo(dto);
 
-        _movieService.Update((int)id, dto);
+        await _movieService.Update((int)id, dto);
 
         return NoContent();
     }
@@ -131,7 +131,7 @@ public class MoviesController : ControllerBase
             return BadRequest();
         }
 
-        _movieService.Remove((int)id);
+        await _movieService.Remove((int)id);
 
         return NoContent();
     }

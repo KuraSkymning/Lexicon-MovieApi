@@ -1,4 +1,5 @@
 ﻿using MovieApi.Models;
+using System.Linq.Expressions;
 
 namespace MovieApi.DomainContracts
 {
@@ -14,6 +15,7 @@ namespace MovieApi.DomainContracts
             string? actor,
             string? language);
         Task<Movie?> GetAsync(int id);
+        Task<bool> AnyAsync(Expression<Func<Movie, bool>> pm);
         Task<Movie?> GetDetailedAsync(int id);
         Task<bool> AnyAsync(int id);
         void Add(Movie movie);

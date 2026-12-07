@@ -48,10 +48,20 @@ namespace MovieApi.Services
 
         public async Task<ReviewDto> Add(int movieId, ReviewCreateDto review)
         {
-            if (!await _unitOfWork.Movies.AnyAsync((int)movieId))
-            {
+
+            Movie? movie = await _unitOfWork.Movies.GetDetailedAsync((int)movieId) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta film: {movieId}");
+
+            if (movie.Reviews.Count >= 10)
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Denna film har redan 10 recensioner. Det går inte att lägga till fler.");
+            }
+            else if (movie.Year < (DateTime.Now.Year - 20) && movie.Reviews.Count >= 5)
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Denna film är över 20 år och har redan 5 recensioner. Det går inte att lägga till fler.");
             }
 
             Review r = new()
@@ -76,7 +86,7 @@ namespace MovieApi.Services
             };
         }
 
-        public async void Update(int id, ReviewUpdateDto review)
+        public async Task Update(int id, ReviewUpdateDto review)
         {
             Review r = await _unitOfWork.Reviews.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
@@ -89,7 +99,7 @@ namespace MovieApi.Services
             await _unitOfWork.CompleteAsync();
         }
 
-        public async void Remove(int id)
+        public async Task Remove(int id)
         {
             Review review = await _unitOfWork.Reviews.GetAsync(id) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,

@@ -51,7 +51,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        _actorService.Update((int)id, actor);
+        await _actorService.Update((int)id, actor);
 
         return NoContent();
     }
@@ -75,7 +75,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        _actorService.AddMovieActor((int)movieId, (int)actorId);
+        await _actorService.AddMovieActor((int)movieId, (int)actorId);
 
         return NoContent();
     }
@@ -89,7 +89,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        _actorService.AddMovieActorRole((int)movieId, movieActor);
+        await _actorService.AddMovieActorRole((int)movieId, movieActor);
 
         return NoContent();
     }
@@ -103,7 +103,7 @@ public class ActorsController : ControllerBase
             return BadRequest();
         }
 
-        _actorService.Remove((int)id);
+        await _actorService.Remove((int)id);
 
         return NoContent();
     }
