@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using Microsoft.AspNetCore.Mvc;
@@ -7,7 +8,9 @@ using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/v{version:apiVersion}/[controller]")]
+[ApiVersion("1.0")]
+[ApiVersion("2.0")]
 [ApiController]
 public class MoviesController : ControllerBase
 {
@@ -24,7 +27,8 @@ public class MoviesController : ControllerBase
 
     // GET: api/Movies?genre=...&year=...&country=...&director=...&actor=...&language=...
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovie(
+    [MapToApiVersion("1.0")]
+    public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovieV1(
         [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? country,
         [FromQuery] string? director, [FromQuery] string? actor, [FromQuery] string? language,
         [FromQuery] int page, [FromQuery] int pageSize)
@@ -39,6 +43,26 @@ public class MoviesController : ControllerBase
         HttpContext.Response.Headers["X-Pagination"] = GetPaginationHeader(page, pageSize, total);
 
         return movies.ToList();
+    }
+
+    // GET: api/Movies?genre=...&year=...&country=...&director=...&actor=...&language=...
+    [HttpGet]
+    [MapToApiVersion("2.0")]
+    public async Task<ActionResult<PagedResultDto<MovieDto>>> GetMovieV2(
+        [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? country,
+        [FromQuery] string? director, [FromQuery] string? actor, [FromQuery] string? language,
+        [FromQuery] int page, [FromQuery] int pageSize)
+    {
+        pageSize = pageSize < 1 ? DefaultPageSize : Math.Min(pageSize, MaxPageSize);
+        page = Math.Clamp(page, 1, 999999);
+
+        var (movies, total) = await _movieService.GetFiltered(
+            page, pageSize, genre, year, country, director, actor, language);
+
+        HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] = GetPaginationHeader(page, pageSize, total);
+
+        return ToPagedResult(movies, page, pageSize, total);
     }
 
     // GET: api/Movies/5
@@ -178,5 +202,27 @@ public class MoviesController : ControllerBase
         }
 
         return $"{{ \"totalItems\": {total}, \"currentPage\": {page}, \"totalPages\": {last}, \"pageSize\": {pageSize} }}";
+    }
+
+    public static PagedResultDto<T> ToPagedResult<T>(IEnumerable<T> movies,
+        int page, int pageSize, int total)
+    {
+        int last = total / pageSize + ((total % pageSize) != 0 ? 1 : 0);
+        if (last < 1)
+        {
+            last = 1;
+        }
+
+        return new PagedResultDto<T>()
+        {
+            Data = [.. movies],
+            Meta = new PagedResultMeta()
+            {
+                CurrentPage = page,
+                PageSize = pageSize,
+                TotalItems = total,
+                TotalPages = last
+            }
+        };
     }
 }

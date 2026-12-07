@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.EntityFrameworkCore;
 using MovieApi.Data;
 using MovieApi.DomainContracts;
@@ -18,6 +19,20 @@ namespace MovieApi
 
             // Add services to the container.
             builder.Services.AddDbContext<MovieContext>(options => options.UseSqlServer(connectionString));
+
+            builder.Services.AddApiVersioning(options =>
+            {
+                options.ApiVersionReader = new UrlSegmentApiVersionReader();
+                options.DefaultApiVersion = new ApiVersion(2, 0);
+                options.ReportApiVersions = true;
+            })
+            .AddApiExplorer(options =>
+            {
+                options.GroupNameFormat = "'v'VVV";
+                options.SubstituteApiVersionInUrl = true;
+            })
+            .AddMvc()
+            .AddOpenApi();
 
             builder.Services.AddControllers(options =>
             {
@@ -40,8 +55,8 @@ namespace MovieApi
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
-                app.MapOpenApi();
-                app.MapScalarApiReference();
+                app.MapOpenApi().WithDocumentPerVersion();
+                app.MapScalarApiReference(options => options.AddDocuments("v1", "v2"));
             }
 
             app.UseHttpsRedirection();

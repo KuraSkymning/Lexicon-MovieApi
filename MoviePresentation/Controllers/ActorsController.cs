@@ -1,10 +1,13 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
 using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/v{version:apiVersion}/[controller]")]
+[ApiVersion("1.0")]
+[ApiVersion("2.0")]
 [ApiController]
 public class ActorsController : ControllerBase
 {
@@ -17,7 +20,8 @@ public class ActorsController : ControllerBase
 
     // GET: api/actors?birthYear=...
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<ActorDto>>> GetActor(
+    [MapToApiVersion("1.0")]
+    public async Task<ActionResult<IEnumerable<ActorDto>>> GetActorV1(
         [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int pageSize)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
@@ -32,6 +36,26 @@ public class ActorsController : ControllerBase
             MoviesController.GetPaginationHeader(page, pageSize, total);
 
         return result.ToList();
+    }
+
+    // GET: api/actors?birthYear=...
+    [HttpGet]
+    [MapToApiVersion("2.0")]
+    public async Task<ActionResult<PagedResultDto<ActorDto>>> GetActorV2(
+        [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int pageSize)
+    {
+        pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
+            Math.Min(pageSize, MoviesController.MaxPageSize);
+        page = Math.Clamp(page, 1, 999999);
+
+        var (result, total) = await _actorService.GetFiltered(page, pageSize, birthYear);
+
+        HttpContext.Response.Headers.Link =
+            MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] =
+            MoviesController.GetPaginationHeader(page, pageSize, total);
+
+        return MoviesController.ToPagedResult(result, page, pageSize, total);
     }
 
     // GET: api/actors/5
@@ -67,7 +91,7 @@ public class ActorsController : ControllerBase
     }
 
     // POST: api/movies/{movieId}/actors/{actorId}
-    [HttpPost("~/api/movies/{movieId}/actors/{actorId}")]
+    [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/actors/{actorId}")]
     public async Task<IActionResult> PostMovieActor(int? movieId, int? actorId)
     {
         if (movieId == null || actorId == null)
@@ -81,7 +105,7 @@ public class ActorsController : ControllerBase
     }
 
     // POST: api/movies/{movieId}/actors
-    [HttpPost("~/api/movies/{movieId}/actors")]
+    [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/actors")]
     public async Task<IActionResult> PostMovieActorRole(int? movieId, MovieActorCreateDto movieActor)
     {
         if (movieId == null)

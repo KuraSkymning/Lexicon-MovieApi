@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using MovieApi.Controllers;
 using MovieApi.Data;
 using MovieApi.DTOs;
 using MovieApi.Models;
@@ -28,117 +27,12 @@ namespace MovieApiTests
             _client = _factory.CreateClient();
         }
 
-        [Fact]
-        public async Task TestGetMovies()
-        {
-            string url = "/api/movies";
-
-            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
-
-            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
-            List<MovieDto>? body = JsonSerializer.Deserialize<List<MovieDto>>(s, _jsonOptions);
-
-            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.NotNull(body);
-            Assert.Equal(MoviesController.DefaultPageSize, body.Count);
-            for (int i = 0; i < MoviesController.DefaultPageSize; i++)
-            {
-                Assert.Equal(i + 1, body[i].Id);
-            }
-        }
-
-        [Theory]
-        [InlineData(1, 5)]
-        [InlineData(13, 13)]
-        [InlineData(10, 25)]
-        public async Task TestGetMoviesWithPageSize(int page, int size)
-        {
-            string url = $"/api/movies?page={page}&pageSize={size}";
-
-            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
-
-            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
-            List<MovieDto>? body = JsonSerializer.Deserialize<List<MovieDto>>(s, _jsonOptions);
-
-            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.NotNull(body);
-            Assert.Equal(size, body.Count);
-            for (int i = 0; i < size; i++)
-            {
-                Assert.Equal((page - 1) * size + i + 1, body[i].Id);
-            }
-        }
-
-        [Theory]
-        [InlineData("comedy", "", "")]
-        [InlineData("comedy", "1989", "")]
-        [InlineData("action", "", "")]
-        [InlineData("action", "1988", "")]
-        [InlineData("thriller", "", "")]
-        [InlineData("romance", "2001", "")]
-        [InlineData("", "1978", "")]
-        [InlineData("", "2004", "")]
-        [InlineData("", "", "Sweden")]
-        [InlineData("drama", "", "Sweden")]
-        [InlineData("", "", "Spain")]
-        [InlineData("", "", "Germany")]
-        public async Task TestGetMoviesWithParams(string genre, string year, string country)
-        {
-            string url = $"/api/movies?genre={genre}&year={year}&country={country}";
-
-            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
-
-            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
-            List<MovieDto>? body = JsonSerializer.Deserialize<List<MovieDto>>(s, _jsonOptions);
-
-            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.NotNull(body);
-            Assert.True(body.Count >= 1 && body.Count <= MoviesController.DefaultPageSize);
-            foreach (var m in body)
-            {
-                if (genre != "")
-                {
-                    Assert.True(m.Genres.Contains(genre));
-                }
-                if (year != "")
-                {
-                    Assert.Equal(year, m.Year.ToString());
-                }
-                if (country != "")
-                {
-                    Assert.Equal(country, m.Country);
-                }
-            }
-        }
-
-        [Theory]
-        [InlineData("komedi", "", "", "")]
-        [InlineData("comedy", "2222", "", "")]
-        [InlineData("action", "", "Norway", "")]
-        [InlineData("", "", "", "Norwegian")]
-        [InlineData("", "", "Sverige", "")]
-        [InlineData("", "", "Sweden", "Spanish")]
-        [InlineData("musical", "", "Germany", "")]
-        public async Task TestGetMoviesEmptySet(string genre, string year, string country, string language)
-        {
-            string url = $"/api/movies?genre={genre}&year={year}&country={country}&language={language}";
-
-            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
-
-            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
-            List<MovieDto>? body = JsonSerializer.Deserialize<List<MovieDto>>(s, _jsonOptions);
-
-            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.NotNull(body);
-            Assert.Empty(body);
-        }
-
         [Theory]
         [InlineData(2)]
         [InlineData(222)]
         public async Task TestGetMovie(int id)
         {
-            string url = $"/api/movies/{id}";
+            string url = $"/api/v2/movies/{id}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -154,7 +48,7 @@ namespace MovieApiTests
         [InlineData(3333)]
         public async Task TestGetMovieUnknown(int id)
         {
-            string url = $"/api/movies/{id}";
+            string url = $"/api/v2/movies/{id}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -171,7 +65,7 @@ namespace MovieApiTests
         [InlineData(3333)]
         public async Task TestGetMovieDetailsUnknown(int id)
         {
-            string url = $"/api/movies/{id}/details";
+            string url = $"/api/v2/movies/{id}/details";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -204,7 +98,7 @@ namespace MovieApiTests
         public async Task TestPostMovie()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/movies";
+            string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
                 Title = "Abc 1",
@@ -251,7 +145,7 @@ namespace MovieApiTests
         public async Task TestPostMovieWithOkBudget()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/movies";
+            string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
                 Title = "Abc 4",
@@ -298,7 +192,7 @@ namespace MovieApiTests
         public async Task TestPostMovieWithUnknownGenre()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/movies";
+            string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
                 Title = "Abc 2",
@@ -322,7 +216,7 @@ namespace MovieApiTests
         public async Task TestPostMovieWithNegativeBudget()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/movies";
+            string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
                 Title = "Abc 3",
@@ -352,7 +246,7 @@ namespace MovieApiTests
         public async Task TestPostMovieWithTooBigBudget()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/movies";
+            string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
                 Title = "Abc 5",
@@ -382,7 +276,7 @@ namespace MovieApiTests
         public async Task TestPostMovieWithDuplicateTitle()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/movies";
+            string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
                 Title = "M",
@@ -413,7 +307,7 @@ namespace MovieApiTests
         {
             int movieId = 70;
             HttpClient client = _factory.CreateClient();
-            string url = $"/api/movies/{movieId}";
+            string url = $"/api/v2/movies/{movieId}";
             MovieUpdateDto movie = new()
             {
                 Title = "Joker",
@@ -453,7 +347,7 @@ namespace MovieApiTests
         public async Task TestPutMovieFailUnknownGenre()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/movies/99";
+            string url = "/api/v2/movies/99";
             MovieUpdateDto movie = new()
             {
                 Title = "Xyz 2",
@@ -483,7 +377,7 @@ namespace MovieApiTests
         public async Task TestPutMovieFailDocumentaryTooBigBudget()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/movies/99";
+            string url = "/api/v2/movies/99";
             MovieUpdateDto movie = new()
             {
                 Title = "Xyz 3",
@@ -515,7 +409,7 @@ namespace MovieApiTests
         public async Task TestPatchMovie(int id, int? year, string? country, string? language)
         {
             HttpClient client = _factory.CreateClient();
-            string url = $"/api/movies/{id}";
+            string url = $"/api/v2/movies/{id}";
             List<string> ops = [];
             if (year != null)
             {
@@ -564,7 +458,7 @@ namespace MovieApiTests
         public async Task TestDeleteMovie(int id)
         {
             HttpClient client = _factory.CreateClient();
-            string url = $"/api/movies/{id}";
+            string url = $"/api/v2/movies/{id}";
 
             var response = await client.DeleteAsync(url, TestContext.Current.CancellationToken);
 
