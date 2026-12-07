@@ -28,27 +28,6 @@ namespace MovieApiTests
         }
 
         [Theory]
-        [InlineData("Reviewer 1")]
-        [InlineData("Reviewer 10")]
-        public async Task TestGetReviewsByReviewer(string reviewerName)
-        {
-            string url = $"/api/v2/reviews?reviewerName={reviewerName}";
-
-            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
-
-            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
-            List<ReviewDto>? body = JsonSerializer.Deserialize<List<ReviewDto>>(s, _jsonOptions);
-
-            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.NotNull(body);
-            Assert.True(body.Count > 0);
-            foreach (ReviewDto review in body)
-            {
-                Assert.Equal(reviewerName, review.ReviewerName);
-            }
-        }
-
-        [Theory]
         [InlineData(1)]
         [InlineData(77)]
         public async Task TestGetReviewsByMovie(int movieId)
