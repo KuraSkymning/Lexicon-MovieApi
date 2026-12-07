@@ -238,7 +238,7 @@ namespace MovieApiTests
             string url = $"api/movies/{movieId}/actors/{actorId}";
             var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
 
-            var s = await response!.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
             ProblemDetails? body = JsonSerializer.Deserialize<ProblemDetails>(s, _jsonOptions);
 
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
