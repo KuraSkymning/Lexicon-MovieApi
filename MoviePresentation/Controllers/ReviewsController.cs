@@ -22,7 +22,8 @@ public class ReviewsController : ControllerBase
 
     // GET: api/reviews?page=...&pageSize=...&reviewerName=...
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReviews(
+    [MapToApiVersion("1.0")]
+    public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReviewsV1(
         [FromQuery] string? reviewerName, [FromQuery] int page, [FromQuery] int pageSize)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
@@ -37,6 +38,26 @@ public class ReviewsController : ControllerBase
             MoviesController.GetPaginationHeader(page, pageSize, total);
 
         return result.ToList();
+    }
+
+    // GET: api/reviews?page=...&pageSize=...&reviewerName=...
+    [HttpGet]
+    [MapToApiVersion("2.0")]
+    public async Task<ActionResult<PagedResultDto<ReviewDto>>> GetReviewsV2(
+        [FromQuery] string? reviewerName, [FromQuery] int page, [FromQuery] int pageSize)
+    {
+        pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
+            Math.Min(pageSize, MoviesController.MaxPageSize);
+        page = Math.Clamp(page, 1, 999999);
+
+        var (result, total) = await _reviewService.GetFiltered(page, pageSize, reviewerName);
+
+        HttpContext.Response.Headers.Link =
+            MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] =
+            MoviesController.GetPaginationHeader(page, pageSize, total);
+
+        return MoviesController.ToPagedResult(result, page, pageSize, total);
     }
 
     // GET: api/movies/7/reviews
