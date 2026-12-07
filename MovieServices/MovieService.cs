@@ -198,7 +198,7 @@ namespace MovieApi.Services
             List<Genre> genres = [];
             foreach (string genre in genreNames)
             {
-                Genre? gen = await _unitOfWork.Genres.GetAsync(genre) ??
+                Genre? gen = await _unitOfWork.Genres.GetAsync(genre.ToLower()) ??
                     throw new HttpResponseException(StatusCodes.Status400BadRequest,
                         $"Okänd genre: {genre}");
 
