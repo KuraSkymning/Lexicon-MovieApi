@@ -1,10 +1,13 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
 using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/v{version:apiVersion}/[controller]")]
+[ApiVersion("1.0")]
+[ApiVersion("2.0")]
 [ApiController]
 public class ActorsController : ControllerBase
 {
@@ -67,7 +70,7 @@ public class ActorsController : ControllerBase
     }
 
     // POST: api/movies/{movieId}/actors/{actorId}
-    [HttpPost("~/api/movies/{movieId}/actors/{actorId}")]
+    [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/actors/{actorId}")]
     public async Task<IActionResult> PostMovieActor(int? movieId, int? actorId)
     {
         if (movieId == null || actorId == null)
@@ -81,7 +84,7 @@ public class ActorsController : ControllerBase
     }
 
     // POST: api/movies/{movieId}/actors
-    [HttpPost("~/api/movies/{movieId}/actors")]
+    [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/actors")]
     public async Task<IActionResult> PostMovieActorRole(int? movieId, MovieActorCreateDto movieActor)
     {
         if (movieId == null)

@@ -31,7 +31,7 @@ namespace MovieApiTests
         [Fact]
         public async Task TestGetReviews()
         {
-            string url = "/api/reviews";
+            string url = "/api/v2/reviews";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -52,7 +52,7 @@ namespace MovieApiTests
         [InlineData("Reviewer 10")]
         public async Task TestGetReviewsByReviewer(string reviewerName)
         {
-            string url = $"/api/reviews?reviewerName={reviewerName}";
+            string url = $"/api/v2/reviews?reviewerName={reviewerName}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -73,7 +73,7 @@ namespace MovieApiTests
         [InlineData(77)]
         public async Task TestGetReviewsByMovie(int movieId)
         {
-            string url = $"/api/movies/{movieId}/reviews";
+            string url = $"/api/v2/movies/{movieId}/reviews";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -111,7 +111,7 @@ namespace MovieApiTests
         public async Task TestPostReview(int movieId)
         {
             HttpClient client = _factory.CreateClient();
-            string url = $"api/movies/{movieId}/reviews";
+            string url = $"api/v2/movies/{movieId}/reviews";
             ReviewCreateDto review = new()
             {
                 ReviewerName = "Abc Def",
@@ -146,7 +146,7 @@ namespace MovieApiTests
         {
             int movieId = 1234;
             HttpClient client = _factory.CreateClient();
-            string url = $"api/movies/{movieId}/reviews";
+            string url = $"api/v2/movies/{movieId}/reviews";
             ReviewCreateDto review = new()
             {
                 ReviewerName = "Abc Def",
@@ -172,7 +172,7 @@ namespace MovieApiTests
         {
             int movieId = 130;
             HttpClient client = _factory.CreateClient();
-            string url = $"api/movies/{movieId}/reviews";
+            string url = $"api/v2/movies/{movieId}/reviews";
             ReviewCreateDto review = new()
             {
                 ReviewerName = "Abc Def",
@@ -209,7 +209,7 @@ namespace MovieApiTests
         {
             int movieId = 1;
             HttpClient client = _factory.CreateClient();
-            string url = $"api/movies/{movieId}/reviews";
+            string url = $"api/v2/movies/{movieId}/reviews";
             ReviewCreateDto review = new()
             {
                 ReviewerName = "Abc Def",
@@ -246,7 +246,7 @@ namespace MovieApiTests
         {
             int reviewId = 44;
             HttpClient client = _factory.CreateClient();
-            string url = $"/api/reviews/{reviewId}";
+            string url = $"/api/v2/reviews/{reviewId}";
             ReviewUpdateDto review = new()
             {
                 ReviewerName = "Xyz Def",
@@ -276,7 +276,7 @@ namespace MovieApiTests
         public async Task TestDeleteReview(int id)
         {
             HttpClient client = _factory.CreateClient();
-            string url = $"/api/reviews/{id}";
+            string url = $"/api/v2/reviews/{id}";
 
             var response = await client.DeleteAsync(url, TestContext.Current.CancellationToken);
 

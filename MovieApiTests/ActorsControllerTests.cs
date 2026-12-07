@@ -31,7 +31,7 @@ namespace MovieApiTests
         [Fact]
         public async Task TestGetActors()
         {
-            string url = "/api/actors";
+            string url = "/api/v2/actors";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -52,7 +52,7 @@ namespace MovieApiTests
         [InlineData(333)]
         public async Task TestGetActor(int id)
         {
-            string url = $"/api/actors/{id}";
+            string url = $"/api/v2/actors/{id}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -68,7 +68,7 @@ namespace MovieApiTests
         [InlineData(3333)]
         public async Task TestGetActorUnknown(int id)
         {
-            string url = $"/api/actors/{id}";
+            string url = $"/api/v2/actors/{id}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -101,7 +101,7 @@ namespace MovieApiTests
         public async Task TestPostActor()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/actors";
+            string url = "/api/v2/actors";
             ActorCreateDto actor = new()
             {
                 Name = "Abc Def",
@@ -132,7 +132,7 @@ namespace MovieApiTests
         public async Task TestPutActor()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/actors/111";
+            string url = "/api/v2/actors/111";
             ActorUpdateDto actor = new()
             {
                 Name = "Abc Def",
@@ -160,7 +160,7 @@ namespace MovieApiTests
         public async Task TestDeleteActor(int id)
         {
             HttpClient client = _factory.CreateClient();
-            string url = $"/api/actors/{id}";
+            string url = $"/api/v2/actors/{id}";
 
             var response = await client.DeleteAsync(url, TestContext.Current.CancellationToken);
 
@@ -178,7 +178,7 @@ namespace MovieApiTests
         public async Task TestPostMovieActor(int movieId, int actorId)
         {
             HttpClient client = _factory.CreateClient();
-            string url = $"api/movies/{movieId}/actors/{actorId}";
+            string url = $"api/v2/movies/{movieId}/actors/{actorId}";
             var content = new StringContent("");
             content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
 
@@ -205,7 +205,7 @@ namespace MovieApiTests
         public async Task TestPostMovieActorTwice(int movieId, int actorId)
         {
             HttpClient client = _factory.CreateClient();
-            string url = $"api/movies/{movieId}/actors/{actorId}";
+            string url = $"api/v2/movies/{movieId}/actors/{actorId}";
             var content = new StringContent("");
             content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
 
@@ -230,12 +230,12 @@ namespace MovieApiTests
 
             for (int aId = 1; aId <= 10; aId++)
             {
-                string lurl = $"api/movies/{movieId}/actors/{aId}";
+                string lurl = $"api/v2/movies/{movieId}/actors/{aId}";
                 await client.PostAsync(lurl, content, TestContext.Current.CancellationToken);
             }
 
             int actorId = 11;
-            string url = $"api/movies/{movieId}/actors/{actorId}";
+            string url = $"api/v2/movies/{movieId}/actors/{actorId}";
             var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
 
             var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
@@ -261,7 +261,7 @@ namespace MovieApiTests
         public async Task TestPostMovieActorRole(int movieId, int actorId, string role)
         {
             HttpClient client = _factory.CreateClient();
-            string url = $"api/movies/{movieId}/actors";
+            string url = $"api/v2/movies/{movieId}/actors";
             MovieActorCreateDto actor = new()
             {
                 ActorId = actorId,

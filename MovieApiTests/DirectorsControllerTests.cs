@@ -31,7 +31,7 @@ namespace MovieApiTests
         [Fact]
         public async Task TestGetDirectors()
         {
-            string url = "/api/directors";
+            string url = "/api/v2/directors";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -53,7 +53,7 @@ namespace MovieApiTests
         [InlineData(33)]
         public async Task TestGetDirector(int id)
         {
-            string url = $"/api/directors/{id}";
+            string url = $"/api/v2/directors/{id}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -69,7 +69,7 @@ namespace MovieApiTests
         [InlineData(3333)]
         public async Task TestGetDirectorUnknown(int id)
         {
-            string url = $"/api/directors/{id}";
+            string url = $"/api/v2/directors/{id}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -102,7 +102,7 @@ namespace MovieApiTests
         public async Task TestPostDirector()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/directors";
+            string url = "/api/v2/directors";
             DirectorCreateDto director = new()
             {
                 Name = "Abc Def",
@@ -133,7 +133,7 @@ namespace MovieApiTests
         public async Task TestPutDirector()
         {
             HttpClient client = _factory.CreateClient();
-            string url = "/api/directors/123";
+            string url = "/api/v2/directors/123";
             DirectorUpdateDto director = new()
             {
                 Name = "Abc Def",
@@ -161,7 +161,7 @@ namespace MovieApiTests
         public async Task TestDeleteDirector(int id)
         {
             HttpClient client = _factory.CreateClient();
-            string url = $"/api/directors/{id}";
+            string url = $"/api/v2/directors/{id}";
 
             var response = await client.DeleteAsync(url, TestContext.Current.CancellationToken);
 
@@ -179,7 +179,7 @@ namespace MovieApiTests
         public async Task TestPostMovieDirector(int movieId, int directorId)
         {
             HttpClient client = _factory.CreateClient();
-            string url = $"api/movies/{movieId}/directors/{directorId}";
+            string url = $"api/v2/movies/{movieId}/directors/{directorId}";
             var content = new StringContent("");
             content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
 

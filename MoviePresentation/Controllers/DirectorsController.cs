@@ -1,20 +1,21 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
 using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/v{version:apiVersion}/[controller]")]
+[ApiVersion("1.0")]
+[ApiVersion("2.0")]
 [ApiController]
 public class DirectorsController : ControllerBase
 {
     private readonly IDirectorService _directorService;
-    private readonly IMovieService _movieService;
 
     public DirectorsController(IServiceManager serviceManager)
     {
         _directorService = serviceManager.DirectorService;
-        _movieService = serviceManager.MovieService;
     }
 
     // GET: api/directors?page=...&pageSize=...&birthYear=...
@@ -74,7 +75,7 @@ public class DirectorsController : ControllerBase
     }
 
     // POST: api/movies/{movieId}/directors/{directorId}
-    [HttpPost("~/api/movies/{movieId}/directors/{directorId}")]
+    [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/directors/{directorId}")]
     public async Task<IActionResult> PostMovieDirector(int? movieId, int? directorId)
     {
         if (movieId == null || directorId == null)

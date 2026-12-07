@@ -1,10 +1,13 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
 using MovieApi.ServiceContracts;
 
 namespace MovieApi.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/v{version:apiVersion}/[controller]")]
+[ApiVersion("1.0")]
+[ApiVersion("2.0")]
 [ApiController]
 public class ReviewsController : ControllerBase
 {
@@ -37,7 +40,7 @@ public class ReviewsController : ControllerBase
     }
 
     // GET: api/movies/7/reviews
-    [HttpGet("~/api/movies/{movieId}/reviews")]
+    [HttpGet("~/api/v{version:apiVersion}/movies/{movieId}/reviews")]
     public async Task<ActionResult<IEnumerable<ReviewDto>>> GetMovieReviews(int? movieId)
     {
         if (movieId == null)
@@ -74,7 +77,7 @@ public class ReviewsController : ControllerBase
 
     // POST: api/movies/7/reviews
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPost("~/api/movies/{movieId}/reviews")]
+    [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/reviews")]
     public async Task<ActionResult<ReviewDto>> PostReview(int? movieId, ReviewCreateDto review)
     {
         if (movieId == null)

@@ -28,7 +28,7 @@ namespace MovieApiTests
         [Fact(Skip = "GetTop5() fungerar inte med SQLite")]
         public async Task TestGetTop5()
         {
-            string url = "/api/reports/movies/top-5-per-genre";
+            string url = "/api/v2/reports/movies/top-5-per-genre";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -51,7 +51,7 @@ namespace MovieApiTests
         [Fact]
         public async Task TestAverageRatings()
         {
-            string url = "/api/reports/movies/average-ratings";
+            string url = "/api/v2/reports/movies/average-ratings";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -80,7 +80,7 @@ namespace MovieApiTests
         [Fact]
         public async Task TestLongestPerCountry()
         {
-            string url = "/api/reports/movies/longest-per-country";
+            string url = "/api/v2/reports/movies/longest-per-country";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -107,7 +107,7 @@ namespace MovieApiTests
         [Fact]
         public async Task TestWithMostReviews()
         {
-            string url = "/api/reports/movies/with-most-reviews";
+            string url = "/api/v2/reports/movies/with-most-reviews";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -133,7 +133,7 @@ namespace MovieApiTests
         [Fact]
         public async Task TestMostActive()
         {
-            string url = "/api/reports/actors/most-active";
+            string url = "/api/v2/reports/actors/most-active";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -159,7 +159,7 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPopular()
         {
-            string url = "/api/reports/genres/popular";
+            string url = "/api/v2/reports/genres/popular";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
