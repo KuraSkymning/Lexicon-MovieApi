@@ -41,7 +41,8 @@ public class ReportsController : ControllerBase
 
     // GET: /api/reports/movies/with-most-reviews?page=...&pageSize=...
     [HttpGet("movies/with-most-reviews")]
-    public async Task<ActionResult<IEnumerable<MovieDto>>> GetWithMostReviews(
+    [MapToApiVersion("1.0")]
+    public async Task<ActionResult<IEnumerable<MovieDto>>> GetWithMostReviewsV1(
         [FromQuery] int page, [FromQuery] int pageSize)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
@@ -58,9 +59,30 @@ public class ReportsController : ControllerBase
         return result.ToList();
     }
 
+    // GET: /api/reports/movies/with-most-reviews?page=...&pageSize=...
+    [HttpGet("movies/with-most-reviews")]
+    [MapToApiVersion("2.0")]
+    public async Task<ActionResult<PagedResultDto<MovieDto>>> GetWithMostReviewsV2(
+        [FromQuery] int page, [FromQuery] int pageSize)
+    {
+        pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
+            Math.Min(pageSize, MoviesController.MaxPageSize);
+        page = Math.Clamp(page, 1, 999999);
+
+        var (result, total) = await _reportService.GetMoviesWithMostReviews(page, pageSize);
+
+        HttpContext.Response.Headers.Link =
+            MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] =
+            MoviesController.GetPaginationHeader(page, pageSize, total);
+
+        return MoviesController.ToPagedResult(result, page, pageSize, total);
+    }
+
     // GET: /api/reports/actors/most-active?page=...&pageSize=...
     [HttpGet("actors/most-active")]
-    public async Task<ActionResult<IEnumerable<ActorDto>>> GetMostActive(
+    [MapToApiVersion("1.0")]
+    public async Task<ActionResult<IEnumerable<ActorDto>>> GetMostActiveV1(
         [FromQuery] int page, [FromQuery] int pageSize)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
@@ -75,6 +97,26 @@ public class ReportsController : ControllerBase
             MoviesController.GetPaginationHeader(page, pageSize, total);
 
         return actors.ToList();
+    }
+
+    // GET: /api/reports/actors/most-active?page=...&pageSize=...
+    [HttpGet("actors/most-active")]
+    [MapToApiVersion("2.0")]
+    public async Task<ActionResult<PagedResultDto<ActorDto>>> GetMostActiveV2(
+        [FromQuery] int page, [FromQuery] int pageSize)
+    {
+        pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
+            Math.Min(pageSize, MoviesController.MaxPageSize);
+        page = Math.Clamp(page, 1, 999999);
+
+        var (actors, total) = await _reportService.GetMostActiveActors(page, pageSize);
+
+        HttpContext.Response.Headers.Link =
+            MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] =
+            MoviesController.GetPaginationHeader(page, pageSize, total);
+
+        return MoviesController.ToPagedResult(actors, page, pageSize, total);
     }
 
     [HttpGet("genres/popular")]
