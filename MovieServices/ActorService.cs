@@ -105,6 +105,13 @@ namespace MovieApi.Services
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta film: {movieId}");
 
+            if (movie.Genres.Any(g => g.GenreName == "documentary") &&
+                movie.Actors.Count >= 10)
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Denna film är en dokumentär och har redan 10 skådespelare. Det går inte att lägga till fler.");
+            }
+
             Actor actor = await _unitOfWork.Actors.GetAsync(actorId) ??
                 throw new HttpResponseException(StatusCodes.Status404NotFound,
                     $"Kan inte hitta skådespelare: {actorId}");
@@ -112,7 +119,8 @@ namespace MovieApi.Services
             if (!movie.Actors.Any(a => a.Id == actorId))
             {
                 movie.Actors.Add(actor);
-            } else
+            }
+            else
             {
                 throw new HttpResponseException(StatusCodes.Status400BadRequest,
                     $"Skådespelaren är redan kopplad till filmen");
