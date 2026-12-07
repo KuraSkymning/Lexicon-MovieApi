@@ -20,7 +20,8 @@ public class DirectorsController : ControllerBase
 
     // GET: api/directors?page=...&pageSize=...&birthYear=...
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<DirectorDto>>> GetDirector(
+    [MapToApiVersion("1.0")]
+    public async Task<ActionResult<IEnumerable<DirectorDto>>> GetDirectorV1(
         [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int pageSize)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
@@ -35,6 +36,26 @@ public class DirectorsController : ControllerBase
             MoviesController.GetPaginationHeader(page, pageSize, total);
 
         return result.ToList();
+    }
+
+    // GET: api/directors?page=...&pageSize=...&birthYear=...
+    [HttpGet]
+    [MapToApiVersion("2.0")]
+    public async Task<ActionResult<PagedResultDto<DirectorDto>>> GetDirectorV2(
+        [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int pageSize)
+    {
+        pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
+            Math.Min(pageSize, MoviesController.MaxPageSize);
+        page = Math.Clamp(page, 1, 999999);
+
+        var (result, total) = await _directorService.GetFiltered(page, pageSize, birthYear);
+
+        HttpContext.Response.Headers.Link =
+            MoviesController.GetLinkHeader(page, pageSize, total, Request);
+        HttpContext.Response.Headers["X-Pagination"] =
+            MoviesController.GetPaginationHeader(page, pageSize, total);
+
+        return MoviesController.ToPagedResult(result, page, pageSize, total);
     }
 
     // GET: api/directors/5
