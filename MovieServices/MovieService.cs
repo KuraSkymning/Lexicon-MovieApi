@@ -110,7 +110,7 @@ namespace MovieApi.Services
                 };
             }
 
-            ValidateMovie(m);
+            await ValidateMovie(m);
 
             _unitOfWork.Movies.Add(m);
 
@@ -160,7 +160,7 @@ namespace MovieApi.Services
                 m.Details = null;
             }
 
-            ValidateMovie(m);
+            await ValidateMovie(m);
 
             _unitOfWork.Movies.Update(m);
 
@@ -221,13 +221,19 @@ namespace MovieApi.Services
             return result;
         }
 
-        private void ValidateMovie(Movie movie)
+        private async Task ValidateMovie(Movie movie)
         {
             if (movie.Genres.Any(g => g.GenreName == "documentary") &&
                 movie.Details?.Budget > 1000000)
             {
                 throw new HttpResponseException(StatusCodes.Status400BadRequest,
                     $"Denna film är en dokumentär. Dokumentärar får inte ha en budget på över 1.000.000.");
+            }
+
+            if (await _unitOfWork.Movies.AnyAsync(m => m.Title == movie.Title && m.Id != movie.Id))
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Det finns redan en film med denna titel.");
             }
         }
     }

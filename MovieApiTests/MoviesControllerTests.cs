@@ -339,7 +339,13 @@ namespace MovieApiTests
 
             var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
 
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            ProblemDetails? body = JsonSerializer.Deserialize<ProblemDetails>(s, _jsonOptions);
+
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.NotNull(body);
+            //Assert.True(body.Detail?.Length > 0);
+            Assert.Equal((int)response.StatusCode, body.Status);
         }
 
         [Fact]
@@ -363,17 +369,54 @@ namespace MovieApiTests
 
             var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
 
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            ProblemDetails? body = JsonSerializer.Deserialize<ProblemDetails>(s, _jsonOptions);
+
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.True(body.Detail?.Length > 0);
+            Assert.Equal((int)response.StatusCode, body.Status);
+        }
+
+        [Fact]
+        public async Task TestPostMovieWithDuplicateTitle()
+        {
+            HttpClient client = _factory.CreateClient();
+            string url = "/api/movies";
+            MovieCreateDto movie = new()
+            {
+                Title = "M",
+                Year = 2026,
+                Duration = 99,
+                Genres = ["documentary"],
+                Country = "Sweden",
+                Synopsis = "Bla bla bla...",
+                Language = "Swedish",
+                Budget = 10000
+            };
+            var content = new StringContent(JsonSerializer.Serialize(movie));
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+            var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
+
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            ProblemDetails? body = JsonSerializer.Deserialize<ProblemDetails>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.True(body.Detail?.Length > 0);
+            Assert.Equal((int)response.StatusCode, body.Status);
         }
 
         [Fact]
         public async Task TestPutMovie()
         {
+            int movieId = 70;
             HttpClient client = _factory.CreateClient();
-            string url = "/api/movies/99";
+            string url = $"/api/movies/{movieId}";
             MovieUpdateDto movie = new()
             {
-                Title = "Xyz 1",
+                Title = "Joker",
                 Year = 2026,
                 Duration = 99,
                 Genres = ["drama"],
@@ -394,7 +437,7 @@ namespace MovieApiTests
                 .Include(m => m.Details)
                 .Include(m => m.Genres)
                 .Include(m => m.Country)
-                .FirstOrDefault(m => m.Id == 99);
+                .FirstOrDefault(m => m.Id == movieId);
             Assert.NotNull(m);
             Assert.Equal(movie.Title, m.Title);
             Assert.Equal(movie.Year, m.Year);
@@ -432,7 +475,8 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
             Assert.NotNull(body);
-            Assert.Equal(body.Status, (int)response.StatusCode);
+            Assert.True(body.Detail?.Length > 0);
+            Assert.Equal((int)response.StatusCode, body.Status);
         }
 
         [Fact]
@@ -461,7 +505,8 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
             Assert.NotNull(body);
-            Assert.Equal(body.Status, (int)response.StatusCode);
+            Assert.True(body.Detail?.Length > 0);
+            Assert.Equal((int)response.StatusCode, body.Status);
         }
 
         [Theory]
