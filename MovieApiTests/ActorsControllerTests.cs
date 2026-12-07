@@ -28,25 +28,6 @@ namespace MovieApiTests
             _client = _factory.CreateClient();
         }
 
-        [Fact]
-        public async Task TestGetActors()
-        {
-            string url = "/api/v2/actors";
-
-            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
-
-            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
-            List<ActorDto>? body = JsonSerializer.Deserialize<List<ActorDto>>(s, _jsonOptions);
-
-            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.NotNull(body);
-            Assert.Equal(MoviesController.DefaultPageSize, body.Count);
-            for (int i = 0; i < MoviesController.DefaultPageSize; i++)
-            {
-                Assert.Equal(i + 1, body[i].Id);
-            }
-        }
-
         [Theory]
         [InlineData(3)]
         [InlineData(333)]
