@@ -1,0 +1,49 @@
+@page "/actors/create"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@inject MovieApiService MovieApi
+@inject NavigationManager NavigationManager
+
+<PageTitle>Skapa</PageTitle>
+
+<h1>Skapa</h1>
+
+<h2>Skådespelare</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Actor" OnValidSubmit="AddActor" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert" />
+            <div class="mb-3">
+                <label for="name" class="form-label">Namn:</label>
+                <InputText id="name" @bind-Value="Actor.Name" class="form-control" />
+                <ValidationMessage For="() => Actor.Name" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="birthyear" class="form-label">Födelseår:</label>
+                <InputNumber id="birthyear" @bind-Value="Actor.BirthYear" class="form-control" />
+                <ValidationMessage For="() => Actor.BirthYear" class="text-danger" />
+            </div>
+            <button type="submit" class="btn btn-primary">Skapa</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/actors">Tillbaka till listan</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private ActorCreateDto Actor { get; set; } = default!;
+
+    protected override void OnInitialized() => Actor ??= new() { Name = "" };
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddActor()
+    {
+        await MovieApi.CreateActorAsync(Actor);
+        NavigationManager.NavigateTo("/actors");
+    }
+}

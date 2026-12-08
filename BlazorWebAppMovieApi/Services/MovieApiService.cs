@@ -26,17 +26,7 @@ namespace BlazorWebAppMovieApi.Services
             }
 
             return await client.GetFromJsonAsync<PagedResultDto<MovieDto>>(url) ??
-                new PagedResultDto<MovieDto>()
-                {
-                    Data = [],
-                    Meta = new PagedResultMeta()
-                    {
-                        CurrentPage = 1,
-                        PageSize = 10,
-                        TotalItems = 0,
-                        TotalPages = 1
-                    }
-                };
+                EmptyPagedResult<MovieDto>(pageSize);
         }
 
         public async Task<MovieDto?> GetMovieAsync(int id)
@@ -74,6 +64,47 @@ namespace BlazorWebAppMovieApi.Services
             await client.DeleteAsync($"movies/{id}");
         }
 
+        public async Task<PagedResultDto<ActorDto>> GetActorsAsync(int page, int pageSize, string name)
+        {
+            using HttpClient client = CreateClient();
+            string url = $"actors?page={page}&pageSize={pageSize}";
+            if (name != "")
+            {
+                url += $"&name={Uri.EscapeDataString(name)}";
+            }
+
+            return await client.GetFromJsonAsync<PagedResultDto<ActorDto>>(url) ??
+                EmptyPagedResult<ActorDto>(pageSize);
+        }
+
+        public async Task<ActorWithMoviesDto?> GetActorAsync(int id)
+        {
+            using HttpClient client = CreateClient();
+
+            return await client.GetFromJsonAsync<ActorWithMoviesDto>($"actors/{id}");
+        }
+
+        public async Task CreateActorAsync(ActorCreateDto actor)
+        {
+            using HttpClient client = CreateClient();
+
+            await client.PostAsJsonAsync<ActorCreateDto>($"actors", actor);
+        }
+
+        public async Task UpdateActorAsync(int id, ActorUpdateDto actor)
+        {
+            using HttpClient client = CreateClient();
+
+            await client.PutAsJsonAsync<ActorUpdateDto>($"actors/{id}", actor);
+        }
+
+        public async Task DeleteActorAsync(int id)
+        {
+            using HttpClient client = CreateClient();
+
+            await client.DeleteAsync($"actors/{id}");
+        }
+
         public async Task<bool> MovieExistsAsync(int id)
         {
             using HttpClient client = CreateClient();
@@ -87,6 +118,36 @@ namespace BlazorWebAppMovieApi.Services
             {
                 return false;
             }
+        }
+
+        public async Task<bool> ActorExistsAsync(int id)
+        {
+            using HttpClient client = CreateClient();
+
+            try
+            {
+                await client.GetFromJsonAsync<MovieDto>($"actors/{id}");
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private PagedResultDto<T> EmptyPagedResult<T>(int pageSize)
+        {
+            return new PagedResultDto<T>()
+            {
+                Data = [],
+                Meta = new PagedResultMeta()
+                {
+                    CurrentPage = 1,
+                    PageSize = pageSize,
+                    TotalItems = 0,
+                    TotalPages = 1
+                }
+            };
         }
     }
 }

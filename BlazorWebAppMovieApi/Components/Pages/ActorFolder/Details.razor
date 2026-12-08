@@ -1,0 +1,48 @@
+﻿@page "/actors/details"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@inject MovieApiService MovieApi
+@inject NavigationManager NavigationManager
+
+<PageTitle>Detaljer</PageTitle>
+
+<h1>Detaljer</h1>
+
+<div>
+    <h2>Skådespelare</h2>
+    <hr />
+    @if (actor is null)
+    {
+        <p><em>Laddar...</em></p>
+    }
+    else
+    {
+        <dl class="row">
+            <dt class="col-sm-2">Namn</dt>
+            <dd class="col-sm-10">@actor.Name</dd>
+            <dt class="col-sm-2">Födelseår</dt>
+            <dd class="col-sm-10">@actor.BirthYear</dd>
+        </dl>
+        <div>
+            <a href="@($"/actors/edit?id={actor.Id}")">Redigera</a> |
+            <a href="@($"/actors")">Tillbaka till listan</a>
+        </div>
+    }
+</div>
+
+@code {
+    private ActorWithMoviesDto? actor;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        actor = await MovieApi.GetActorAsync(Id);
+
+        if (actor is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+}
