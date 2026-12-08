@@ -18,7 +18,8 @@ namespace MovieApi.Data.Seed
                 return;
             }
 
-            string jsonString = File.ReadAllText(@".\Data\Seed\SeedData.json");
+            string seedDataPath = Path.Combine(AppContext.BaseDirectory, "Data", "Seed", "SeedData.json");
+            string jsonString = File.ReadAllText(seedDataPath);
             SeedDataDto seedData = JsonSerializer.Deserialize<SeedDataDto>(jsonString) ??
                 throw new ArgumentException("Felaktig seed-data");
 
