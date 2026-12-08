@@ -50,8 +50,6 @@ namespace MovieApiTests
         [InlineData("Reviewer 10")]
         public async Task TestGetReviewsByReviewer(string reviewerName)
         {
-            int page = 1;
-            int pageSize = MoviesController.DefaultPageSize;
             string url = $"/api/v2/reviews?reviewerName={reviewerName}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
