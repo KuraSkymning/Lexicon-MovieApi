@@ -142,6 +142,53 @@ namespace MovieApiTests
         }
 
         [Fact]
+        public async Task TestPostMovieWithUnknownCountry()
+        {
+            HttpClient client = _factory.CreateClient();
+            string url = "/api/v2/movies";
+            MovieCreateDto movie = new()
+            {
+                Title = "Abc 99",
+                Year = 2023,
+                Duration = 79,
+                Genres = ["drama"],
+                Country = "Atlantis",
+                Synopsis = "Bla bla bla...",
+                Language = "Swedish",
+                Budget = 1000
+            };
+            var content = new StringContent(JsonSerializer.Serialize(movie));
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+            var response = await client.PostAsync(url, content, TestContext.Current.CancellationToken);
+
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            MovieDto? body = JsonSerializer.Deserialize<MovieDto>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+            Assert.NotNull(body);
+            Assert.Equal(movie.Title, body.Title);
+            Assert.Equal(movie.Year, body.Year);
+            Assert.Equal(movie.Duration, body.Duration);
+
+            MovieContext movieContext = _factory.CreateDbContext();
+            Movie? m = movieContext.Movie.AsNoTracking()
+                .Include(m => m.Details)
+                .Include(m => m.Genres)
+                .Include(m => m.Country)
+                .FirstOrDefault(m => m.Id == body.Id);
+            Assert.NotNull(m);
+            Assert.Equal(movie.Title, m.Title);
+            Assert.Equal(movie.Year, m.Year);
+            Assert.Equal(movie.Duration, m.Duration);
+            Assert.Equal(movie.Genres, [.. m.Genres.Select(g => g.GenreName)]);
+            Assert.Equal(movie.Country, m.Country?.CountryName);
+            Assert.Equal(movie.Synopsis, m.Details?.Synopsis);
+            Assert.Equal(movie.Language, m.Details?.Language);
+            Assert.Equal(movie.Budget, m.Details?.Budget);
+        }
+
+        [Fact]
         public async Task TestPostMovieWithOkBudget()
         {
             HttpClient client = _factory.CreateClient();

@@ -47,9 +47,9 @@ namespace MovieApiTests
         [InlineData(1, 5)]
         [InlineData(13, 13)]
         [InlineData(10, 25)]
-        public async Task TestGetMoviesWithPageSize(int page, int size)
+        public async Task TestGetMoviesWithPageSize(int page, int pageSize)
         {
-            string url = $"/api/v2/movies?page={page}&pageSize={size}";
+            string url = $"/api/v2/movies?page={page}&pageSize={pageSize}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
 
@@ -59,11 +59,21 @@ namespace MovieApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
             var data = body.Data;
-            Assert.Equal(size, data.Count);
-            for (int i = 0; i < size; i++)
+            Assert.Equal(pageSize, data.Count);
+            for (int i = 0; i < pageSize; i++)
             {
-                Assert.Equal((page - 1) * size + i + 1, data[i].Id);
+                Assert.Equal((page - 1) * pageSize + i + 1, data[i].Id);
             }
+            Assert.Equal(page, body.Meta.CurrentPage);
+            Assert.Equal(pageSize, body.Meta.PageSize);
+
+            string str = response.Headers.GetValues("X-Pagination").First();
+            PagedResultMeta? meta = JsonSerializer.Deserialize<PagedResultMeta>(str, _jsonOptions);
+            Assert.NotNull(meta);
+            Assert.Equal(meta.CurrentPage, body.Meta.CurrentPage);
+            Assert.Equal(meta.PageSize, body.Meta.PageSize);
+            Assert.Equal(meta.TotalItems, body.Meta.TotalItems);
+            Assert.Equal(meta.TotalPages, body.Meta.TotalPages);
         }
 
         [Theory]
@@ -81,6 +91,8 @@ namespace MovieApiTests
         [InlineData("", "", "Germany")]
         public async Task TestGetMoviesWithParams(string genre, string year, string country)
         {
+            int page = 1;
+            int pageSize = MoviesController.DefaultPageSize;
             string url = $"/api/v2/movies?genre={genre}&year={year}&country={country}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
@@ -107,6 +119,16 @@ namespace MovieApiTests
                     Assert.Equal(country, m.Country);
                 }
             }
+            Assert.Equal(page, body.Meta.CurrentPage);
+            Assert.Equal(pageSize, body.Meta.PageSize);
+
+            string str = response.Headers.GetValues("X-Pagination").First();
+            PagedResultMeta? meta = JsonSerializer.Deserialize<PagedResultMeta>(str, _jsonOptions);
+            Assert.NotNull(meta);
+            Assert.Equal(meta.CurrentPage, body.Meta.CurrentPage);
+            Assert.Equal(meta.PageSize, body.Meta.PageSize);
+            Assert.Equal(meta.TotalItems, body.Meta.TotalItems);
+            Assert.Equal(meta.TotalPages, body.Meta.TotalPages);
         }
 
         [Theory]
@@ -119,6 +141,8 @@ namespace MovieApiTests
         [InlineData("musical", "", "Germany", "")]
         public async Task TestGetMoviesEmptySet(string genre, string year, string country, string language)
         {
+            int page = 1;
+            int pageSize = MoviesController.DefaultPageSize;
             string url = $"/api/v2/movies?genre={genre}&year={year}&country={country}&language={language}";
 
             var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
@@ -129,6 +153,19 @@ namespace MovieApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
             Assert.Empty(body.Data);
+
+            Assert.Equal(page, body.Meta.CurrentPage);
+            Assert.Equal(pageSize, body.Meta.PageSize);
+            Assert.Equal(1, body.Meta.TotalPages);
+            Assert.Equal(0, body.Meta.TotalItems);
+
+            string str = response.Headers.GetValues("X-Pagination").First();
+            PagedResultMeta? meta = JsonSerializer.Deserialize<PagedResultMeta>(str, _jsonOptions);
+            Assert.NotNull(meta);
+            Assert.Equal(meta.CurrentPage, body.Meta.CurrentPage);
+            Assert.Equal(meta.PageSize, body.Meta.PageSize);
+            Assert.Equal(meta.TotalItems, body.Meta.TotalItems);
+            Assert.Equal(meta.TotalPages, body.Meta.TotalPages);
         }
     }
 }
