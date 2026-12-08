@@ -17,8 +17,16 @@ else if (errorMessage != null)
 }
 else
 {
+    <div>
+        <input type="search" @bind="titleFilter" @oninput="OnSearchChanged" placeholder="Titel..." />
+    </div>
+
+    <p>
+        <a href="movies/create">Create New</a>
+    </p>
+
     <div class="grid" tabindex="-1">
-        <QuickGrid Class="table" ItemsProvider="@moviesProvider" Pagination="pagination">
+        <QuickGrid @ref="grid" Class="table" ItemsProvider="@moviesProvider" Pagination="pagination">
             <PropertyColumn Title="Id" Property="@(movie => movie.Id)" />
             <PropertyColumn Title="Titel" Property="@(movie => movie.Title)" />
             <PropertyColumn Title="År" Property="@(movie => movie.Year)" />
@@ -36,16 +44,18 @@ else
 }
 
 @code {
+    private QuickGrid<MovieDto>? grid;
     private GridItemsProvider<MovieDto>? moviesProvider = null;
     private PaginationState pagination = new PaginationState { ItemsPerPage = 10 };
     private bool isLoading = true;
     private string? errorMessage = null;
+    private string titleFilter = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
-            await MovieApi.GetMoviesAsync(1, 1);
+            await MovieApi.GetMoviesAsync(1, 1, "");
         }
         catch (HttpRequestException)
         {
@@ -63,7 +73,7 @@ else
             PagedResultDto<MovieDto>? result = null;
             try
             {
-                result = await MovieApi.GetMoviesAsync(page, pageSize);
+                result = await MovieApi.GetMoviesAsync(page, pageSize, titleFilter);
             }
             catch (HttpRequestException)
             {
@@ -74,5 +84,15 @@ else
                 items: result?.Data ?? [],
                 totalItemCount: result?.Meta.TotalItems ?? 0);
         };
+    }
+
+    private async Task OnSearchChanged(ChangeEventArgs e)
+    {
+        titleFilter = e.Value?.ToString() ?? string.Empty;
+        await pagination.SetCurrentPageIndexAsync(0);
+        if (grid is not null)
+        {
+            await grid.RefreshDataAsync();
+        }
     }
 }

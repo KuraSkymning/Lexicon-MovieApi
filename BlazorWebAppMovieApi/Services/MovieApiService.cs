@@ -16,10 +16,14 @@ namespace BlazorWebAppMovieApi.Services
             return _clientFactory.CreateClient("MovieApi");
         }
 
-        public async Task<PagedResultDto<MovieDto>> GetMoviesAsync(int page, int pageSize)
+        public async Task<PagedResultDto<MovieDto>> GetMoviesAsync(int page, int pageSize, string title)
         {
             using HttpClient client = CreateClient();
             string url = $"movies?page={page}&pageSize={pageSize}";
+            if (title != "")
+            {
+                url += $"&title={Uri.EscapeDataString(title)}";
+            }
 
             return await client.GetFromJsonAsync<PagedResultDto<MovieDto>>(url) ??
                 new PagedResultDto<MovieDto>()
