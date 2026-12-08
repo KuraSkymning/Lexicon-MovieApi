@@ -228,6 +228,13 @@ namespace MovieApi.Services
 
         private async Task ValidateMovie(Movie movie)
         {
+            if (movie.Genres.Count == 0)
+            {
+                throw new HttpResponseException(StatusCodes.Status400BadRequest,
+                    $"Filmen saknar genre. Alla filmer måste ha minst 1 genre.");
+
+            }
+
             if (movie.Genres.Any(g => g.GenreName == "documentary") &&
                 movie.Details?.Budget > 1000000)
             {
