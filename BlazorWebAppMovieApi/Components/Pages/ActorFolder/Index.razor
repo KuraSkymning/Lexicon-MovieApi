@@ -1,0 +1,97 @@
+﻿@page "/actors"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@using Microsoft.AspNetCore.Components.QuickGrid
+@inject MovieApiService MovieApi
+
+<PageTitle>Skådespelare</PageTitle>
+<h1>Skådespelare</h1>
+
+@if (isLoading)
+{
+    <p>Laddar skådespelare...</p>
+}
+else if (errorMessage != null)
+{
+    <p>@errorMessage</p>
+}
+else
+{
+    <div>
+        <input type="search" @bind="nameFilter" @oninput="OnSearchChanged" placeholder="Namn..." />
+    </div>
+
+    <p>
+        <a href="actors/create">Skapa ny</a>
+    </p>
+
+    <div class="grid" tabindex="-1">
+        <QuickGrid @ref="grid" Class="table" ItemsProvider="@actorsProvider" Pagination="pagination">
+            <PropertyColumn Title="Id" Property="@(actor => actor.Id)" />
+            <PropertyColumn Title="Namn" Property="@(actor => actor.Name)" />
+            <PropertyColumn Title="Födelseår" Property="@(actor => actor.BirthYear)" />
+
+            <TemplateColumn Context="actor">
+                <a href="@($"actors/edit?id={actor.Id}")">Redigera</a> |
+                <a href="@($"actors/details?id={actor.Id}")">Detaljer</a> |
+                <a href="@($"actors/delete?id={actor.Id}")">Ta bort</a>
+            </TemplateColumn>
+        </QuickGrid>
+    </div>
+
+    <Paginator State="pagination" />
+}
+
+@code {
+    private QuickGrid<ActorDto>? grid;
+    private GridItemsProvider<ActorDto>? actorsProvider = null;
+    private PaginationState pagination = new PaginationState { ItemsPerPage = 10 };
+    private bool isLoading = true;
+    private string? errorMessage = null;
+    private string nameFilter = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            await MovieApi.GetActorsAsync(1, 1, "");
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Kunde inte hämta filerna. Är MovieApi igång?";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+
+        actorsProvider = async request =>
+        {
+            int pageSize = (request.Count ?? 10);
+            int page = request.StartIndex / pageSize + 1;
+            PagedResultDto<ActorDto>? result = null;
+            try
+            {
+                result = await MovieApi.GetActorsAsync(page, pageSize, nameFilter);
+            }
+            catch (HttpRequestException)
+            {
+                errorMessage = "Kunde inte hämta skådespelarna. Är MovieApi igång?";
+            }
+
+            return GridItemsProviderResult.From(
+                items: result?.Data ?? [],
+                totalItemCount: result?.Meta.TotalItems ?? 0);
+        };
+    }
+
+    private async Task OnSearchChanged(ChangeEventArgs e)
+    {
+        nameFilter = e.Value?.ToString() ?? string.Empty;
+        await pagination.SetCurrentPageIndexAsync(0);
+        if (grid is not null)
+        {
+            await grid.RefreshDataAsync();
+        }
+    }
+}

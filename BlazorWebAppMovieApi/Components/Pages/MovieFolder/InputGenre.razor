@@ -1,0 +1,28 @@
+﻿@inherits InputBase<ICollection<string>>
+
+<input @attributes="AdditionalAttributes"
+       class="@CssClass"
+       @bind="CurrentValueAsString"
+       type="text" />
+
+@code {
+    protected override string FormatValueAsString(ICollection<string> value)
+    {
+        return string.Join(", ", value);
+    }
+
+    protected override bool TryParseValueFromString(
+        string? value, out ICollection<string> result, out string? validationErrorMessage)
+    {
+        if (value == null)
+        {
+            result = [];
+        }
+        else
+        {
+            result = value.Split(",", StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToList();
+        }
+        validationErrorMessage = null;
+        return true;
+    }
+}

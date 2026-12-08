@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="BlazorWebAppMovieApi/BlazorWebAppMovieApi.csproj" Id="2de2fb94-03f8-45d7-b312-b06ef8133672" />
   <Project Path="MovieApi/MovieApi.csproj" />
   <Project Path="MovieApiTests/MovieApiTests.csproj" Id="ea8e6da2-ed1a-4244-8cde-176fc2ce945f" />
   <Project Path="MovieContracts/MovieContracts.csproj" Id="2c6abbe2-09a1-464e-b975-ae831c40705a" />

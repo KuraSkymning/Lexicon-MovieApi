@@ -1,0 +1,67 @@
+﻿@page "/movies/details"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@inject MovieApiService MovieApi
+@inject NavigationManager NavigationManager
+
+<PageTitle>Detaljer</PageTitle>
+
+<h1>Detaljer</h1>
+
+<div>
+    <h2>Film</h2>
+    <hr />
+    @if (movie is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else
+    {
+        <dl class="row">
+            <dt class="col-sm-2">Titel</dt>
+            <dd class="col-sm-10">@movie.Title</dd>
+            <dt class="col-sm-2">År</dt>
+            <dd class="col-sm-10">@movie.Year</dd>
+            <dt class="col-sm-2">Genre</dt>
+            <dd class="col-sm-10">@string.Join(", ", movie.Genres)</dd>
+            <dt class="col-sm-2">Regissör</dt>
+            <dd class="col-sm-10">@(movie.Director?.Name ?? "Ej angiven")</dd>
+            @if (movie.Actors.Count > 0)
+            {
+                <dt class="col-sm-2">Skådespelare</dt>
+                <dd class="col-sm-10">@string.Join(", ", movie.Actors.Select(actor => actor.Actor.Name))</dd>
+            }
+            <dt class="col-sm-2">Land</dt>
+            <dd class="col-sm-10">@movie.Country</dd>
+            <dt class="col-sm-2">Längd</dt>
+            <dd class="col-sm-10">@movie.Duration</dd>
+            <dt class="col-sm-2">Språk</dt>
+            <dd class="col-sm-10">@movie.Language</dd>
+            <dt class="col-sm-2">Synopsis</dt>
+            <dd class="col-sm-10">@movie.Synopsis</dd>
+            <dt class="col-sm-2">Budget</dt>
+            <dd class="col-sm-10">@movie.Budget</dd>
+        </dl>
+        <div>
+            <a href="@($"/movies/edit?id={movie.Id}")">Redigera</a> |
+            <a href="@($"/movies")">Tillbaka till listan</a>
+        </div>
+    }
+</div>
+
+@code {
+    private MovieDetailDto? movie;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        movie = await MovieApi.GetMovieDetailsAsync(Id);
+
+        if (movie is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+}

@@ -1,0 +1,58 @@
+@page "/actors/delete"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@inject MovieApiService MovieApi
+@inject NavigationManager NavigationManager
+
+<PageTitle>Ta bort</PageTitle>
+
+<h1>Ta bort</h1>
+
+<p>Är du säker på att du vill ta bort den här?</p>
+<div>
+    <h2>Skådespelare</h2>
+    <hr />
+    @if (actor is null)
+    {
+        <p><em>Laddar...</em></p>
+    }
+    else
+    {
+        <dl class="row">
+            <dt class="col-sm-2">Namn</dt>
+            <dd class="col-sm-10">@actor.Name</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">Födelseår</dt>
+            <dd class="col-sm-10">@actor.BirthYear</dd>
+        </dl>
+        <EditForm method="post" Model="actor" OnValidSubmit="DeleteActor" FormName="delete" Enhance>
+            <button type="submit" class="btn btn-danger" disabled="@(actor is null)">Ta bort</button> |
+            <a href="/actors">Tillbaka till listan</a>
+        </EditForm>
+    }
+</div>
+
+@code {
+    private ActorWithMoviesDto? actor;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        actor = await MovieApi.GetActorAsync(Id);
+
+        if (actor is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    private async Task DeleteActor()
+    {
+        await MovieApi.DeleteActorAsync(Id);
+
+        NavigationManager.NavigateTo("/actors");
+    }
+}

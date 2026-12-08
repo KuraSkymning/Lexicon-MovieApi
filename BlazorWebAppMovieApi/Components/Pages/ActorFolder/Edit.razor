@@ -1,0 +1,94 @@
+@page "/actors/edit"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@inject MovieApiService MovieApi
+@inject NavigationManager NavigationManager
+
+<PageTitle>Redigera</PageTitle>
+
+<h1>Redigera</h1>
+
+<h2>Skådespelare</h2>
+<hr />
+@if (Actor is null)
+{
+    <p><em>Laddar...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Actor" OnValidSubmit="UpdateActor" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert" />
+                <input type="hidden" name="Actor.Id" value="@Actor.Id" />
+                <div class="mb-3">
+                    <label for="name" class="form-label">Namn:</label>
+                    <InputText id="name" @bind-Value="Actor.Name" class="form-control" />
+                    <ValidationMessage For="() => Actor.Name" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="birthyear" class="form-label">Födelseår:</label>
+                    <InputNumber id="birthyear" @bind-Value="Actor.BirthYear" class="form-control" />
+                    <ValidationMessage For="() => Actor.BirthYear" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Spara</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/actors">Tillbaka till listan</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private ActorWithMoviesDto? Actor { get; set; }
+
+    [PersistentState]
+    public ActorWithMoviesDto? ActorState { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Actor = await MovieApi.GetActorAsync(Id);
+        ActorState = Actor;
+
+        if (Actor is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateActor()
+    {
+        try
+        {
+            ActorUpdateDto dto = new()
+            {
+                Name = ActorState!.Name,
+                BirthYear = ActorState.BirthYear,
+            };
+            await MovieApi.UpdateActorAsync(Id, dto);
+        }
+        catch (HttpRequestException)
+        {
+            if (!await MovieApi.ActorExistsAsync(Actor!.Id))
+            {
+                NavigationManager.NotFound();
+                return;
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/actors");
+    }
+}
