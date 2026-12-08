@@ -12,5 +12,6 @@ namespace MovieApi.ServiceContracts
         Task<MovieDto> Add(MovieCreateDto movie);
         Task Update(int id, MovieUpdateDto movie);
         Task Remove(int id);
+        Task<IEnumerable<string>> GetGenres();
     }
 }

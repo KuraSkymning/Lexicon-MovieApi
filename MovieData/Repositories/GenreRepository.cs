@@ -1,6 +1,7 @@
 ﻿using MovieApi.Data;
 using MovieApi.Models;
 using MovieApi.DomainContracts;
+using Microsoft.EntityFrameworkCore;
 
 namespace MovieApi.Repositories
 {
@@ -21,6 +22,11 @@ namespace MovieApi.Repositories
         public async Task<Genre?> GetAsync(string genre)
         {
             return _context.Genre.FirstOrDefault(c => c.GenreName == genre);
+        }
+
+        public async Task<IEnumerable<Genre>> GetAllAsync()
+        {
+            return await _context.Genre.ToListAsync();
         }
     }
 }

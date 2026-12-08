@@ -178,6 +178,11 @@ namespace MovieApi.Services
             await _unitOfWork.CompleteAsync();
         }
 
+        public async Task<IEnumerable<string>> GetGenres()
+        {
+            return (await _unitOfWork.Genres.GetAllAsync()).Select(g => g.GenreName);
+        }
+
         public static MovieDto MovieToMovieDto(Movie movie)
         {
             return new MovieDto()
