@@ -76,19 +76,10 @@ namespace MovieApiTests
         public async Task TestDeleteMovie()
         {
             int movieId = 1;
+
             await _service.Remove(movieId);
 
-            MovieDto? result = null;
-            try
-            {
-                result = await _service.Get(movieId);
-            }
-            catch (HttpResponseException)
-            {
-                Assert.Null(result);
-                return;
-            }
-            Assert.Fail();
+            await Assert.ThrowsAsync<HttpResponseException>(async () => await _service.Get(movieId));
         }
     }
 }
