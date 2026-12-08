@@ -33,9 +33,9 @@ else
                     <ValidationMessage For="() => Movie.Year" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="country" class="form-label">Genre:</label>
-                    <InputText id="country" @bind-Value="MovieGenre" class="form-control" />
-                    <ValidationMessage For="() => MovieGenre" class="text-danger" />
+                    <label for="genres" class="form-label">Genre:</label>
+                    <InputGenre id="genres" @bind-Value="Movie.Genres" class="form-control" />
+                    <ValidationMessage For="() => Movie.Genres" class="text-danger" />
                 </div>
                 <div class="mb-3">
                     <label for="country" class="form-label">Land:</label>
@@ -79,9 +79,6 @@ else
     [SupplyParameterFromForm]
     private MovieDetailDto? Movie { get; set; }
 
-    [SupplyParameterFromForm]
-    private string? MovieGenre { get; set; }
-
     [PersistentState]
     public MovieDetailDto? MovieState { get; set; }
 
@@ -107,7 +104,7 @@ else
                 Title = MovieState!.Title,
                 Year = MovieState.Year,
                 Country = MovieState.Country,
-                Genres = MovieGenre?.Split(",", StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) ?? [],
+                Genres = MovieState.Genres,
                 Duration = MovieState.Duration,
                 Synopsis = MovieState.Synopsis,
                 Language = MovieState.Language,
