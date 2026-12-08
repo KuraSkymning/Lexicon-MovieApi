@@ -35,7 +35,7 @@ namespace MovieApi.Repositories
             return _context.Movie
                 .Include(m => m.Details)
                 .Include(m => m.Genres)
-                //.Include(m => m.Country)
+                .Include(m => m.Country)
                 .FirstOrDefault(m => m.Id == id);
         }
 
