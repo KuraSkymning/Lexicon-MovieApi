@@ -77,6 +77,12 @@ namespace MovieApi
 
             app.MapControllers();
 
+            using (var scope = app.Services.CreateScope())
+            {
+                MovieContext context = scope.ServiceProvider.GetRequiredService<MovieContext>();
+                context.Database.Migrate();
+            }
+
             app.Run();
         }
     }
