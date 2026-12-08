@@ -10,6 +10,7 @@ builder.Services.AddRazorComponents()
 builder.Services.AddHttpClient("MovieApi", client =>
 {
     client.BaseAddress = new Uri("http://localhost:5141/api/v2/");
+    //client.BaseAddress = new Uri("https://localhost:7166/api/v2/");
     client.DefaultRequestHeaders.Accept.Add(
         new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json"));
 });
