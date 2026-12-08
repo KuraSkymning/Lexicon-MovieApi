@@ -1,0 +1,133 @@
+@page "/movies/edit"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@inject MovieApiService MovieApi
+@inject NavigationManager NavigationManager
+
+<PageTitle>Redigera</PageTitle>
+
+<h1>Redigera</h1>
+
+<h2>Film</h2>
+<hr />
+@if (Movie is null)
+{
+    <p><em>Laddar...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Movie" OnValidSubmit="UpdateMovie" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert" />
+                <input type="hidden" name="Movie.Id" value="@Movie.Id" />
+                <div class="mb-3">
+                    <label for="title" class="form-label">Titel:</label>
+                    <InputText id="title" @bind-Value="Movie.Title" class="form-control" />
+                    <ValidationMessage For="() => Movie.Title" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="year" class="form-label">År:</label>
+                    <InputNumber id="year" @bind-Value="Movie.Year" class="form-control" />
+                    <ValidationMessage For="() => Movie.Year" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="country" class="form-label">Genre:</label>
+                    <InputText id="country" @bind-Value="MovieGenre" class="form-control" />
+                    <ValidationMessage For="() => MovieGenre" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="country" class="form-label">Land:</label>
+                    <InputText id="country" @bind-Value="Movie.Country" class="form-control" />
+                    <ValidationMessage For="() => Movie.Country" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="duration" class="form-label">Längd:</label>
+                    <InputNumber id="duration" @bind-Value="Movie.Duration" class="form-control" />
+                    <ValidationMessage For="() => Movie.Duration" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="synopsis" class="form-label">Synopsis:</label>
+                    <InputText id="synopsis" @bind-Value="Movie.Synopsis" class="form-control" />
+                    <ValidationMessage For="() => Movie.Synopsis" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="language" class="form-label">Språk:</label>
+                    <InputText id="language" @bind-Value="Movie.Language" class="form-control" />
+                    <ValidationMessage For="() => Movie.Language" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="budget" class="form-label">Budget:</label>
+                    <InputNumber id="budget" @bind-Value="Movie.Budget" class="form-control" />
+                    <ValidationMessage For="() => Movie.Budget" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Spara</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/movies">Tillbaka till listan</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private MovieDetailDto? Movie { get; set; }
+
+    [SupplyParameterFromForm]
+    private string? MovieGenre { get; set; }
+
+    [PersistentState]
+    public MovieDetailDto? MovieState { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Movie = await MovieApi.GetMovieDetailsAsync(Id);
+        MovieState = Movie;
+
+        if (Movie is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateMovie()
+    {
+        try
+        {
+            MovieUpdateDto dto = new()
+            {
+                Title = MovieState!.Title,
+                Year = MovieState.Year,
+                Country = MovieState.Country,
+                Genres = MovieGenre?.Split(",", StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) ?? [],
+                Duration = MovieState.Duration,
+                Synopsis = MovieState.Synopsis,
+                Language = MovieState.Language,
+                Budget = MovieState.Budget,
+            };
+            await MovieApi.UpdateMovieAsync(Id, dto);
+        }
+        catch (HttpRequestException)
+        {
+            if (!await MovieApi.MovieExistsAsync(Movie!.Id))
+            {
+                NavigationManager.NotFound();
+                return;
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/movies");
+    }
+}

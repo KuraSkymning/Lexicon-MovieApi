@@ -1,0 +1,70 @@
+@page "/movies/delete"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@inject MovieApiService MovieApi
+@inject NavigationManager NavigationManager
+
+<PageTitle>Ta bort</PageTitle>
+
+<h1>Ta bort</h1>
+
+<p>Är du säker på att du vill ta bort den här?</p>
+<div>
+    <h2>Film</h2>
+    <hr />
+    @if (movie is null)
+    {
+        <p><em>Laddar...</em></p>
+    }
+    else
+    {
+        <dl class="row">
+            <dt class="col-sm-2">Titel</dt>
+            <dd class="col-sm-10">@movie.Title</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">År</dt>
+            <dd class="col-sm-10">@movie.Year</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">Genre</dt>
+            <dd class="col-sm-10">@string.Join(", ", movie.Genres)</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">Land</dt>
+            <dd class="col-sm-10">@movie.Country</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">Längd</dt>
+            <dd class="col-sm-10">@movie.Duration</dd>
+        </dl>
+        <EditForm method="post" Model="movie" OnValidSubmit="DeleteMovie" FormName="delete" Enhance>
+            <button type="submit" class="btn btn-danger" disabled="@(movie is null)">Ta bort</button> |
+            <a href="/movies">Tillbaka till listan</a>
+        </EditForm>
+    }
+</div>
+
+@code {
+    private MovieDto? movie;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        movie = await MovieApi.GetMovieAsync(Id);
+
+        if (movie is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    private async Task DeleteMovie()
+    {
+        await MovieApi.DeleteMovieAsync(Id);
+
+        NavigationManager.NavigateTo("/movies");
+    }
+}

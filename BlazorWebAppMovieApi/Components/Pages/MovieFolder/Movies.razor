@@ -1,0 +1,78 @@
+﻿@page "/movies"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@using Microsoft.AspNetCore.Components.QuickGrid
+@inject MovieApiService MovieApi
+
+<PageTitle>Filmer</PageTitle>
+<h1>Filmer</h1>
+
+@if (isLoading)
+{
+    <p>Laddar filmer...</p>
+}
+else if (errorMessage != null)
+{
+    <p>@errorMessage</p>
+}
+else
+{
+    <div class="grid" tabindex="-1">
+        <QuickGrid Class="table" ItemsProvider="@moviesProvider" Pagination="pagination">
+            <PropertyColumn Title="Id" Property="@(movie => movie.Id)" />
+            <PropertyColumn Title="Titel" Property="@(movie => movie.Title)" />
+            <PropertyColumn Title="År" Property="@(movie => movie.Year)" />
+            <PropertyColumn Title="Genre" Property="@(movie => string.Join(", ", movie.Genres))" />
+
+            <TemplateColumn Context="movie">
+                <a href="@($"movies/edit?id={movie.Id}")">Redigera</a> |
+                <a href="@($"movies/details?id={movie.Id}")">Detaljer</a> |
+                <a href="@($"movies/delete?id={movie.Id}")">Ta bort</a>
+            </TemplateColumn>
+        </QuickGrid>
+    </div>
+
+    <Paginator State="pagination" />
+}
+
+@code {
+    private GridItemsProvider<MovieDto>? moviesProvider = null;
+    private PaginationState pagination = new PaginationState { ItemsPerPage = 10 };
+    private bool isLoading = true;
+    private string? errorMessage = null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            await MovieApi.GetMoviesAsync(1, 1);
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Kunde inte hämta filerna. Är MovieApi igång?";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+
+        moviesProvider = async request =>
+        {
+            int pageSize = (request.Count ?? 10);
+            int page = request.StartIndex / pageSize + 1;
+            PagedResultDto<MovieDto>? result = null;
+            try
+            {
+                result = await MovieApi.GetMoviesAsync(page, pageSize);
+            }
+            catch (HttpRequestException)
+            {
+                errorMessage = "Kunde inte hämta filerna. Är MovieApi igång?";
+            }
+
+            return GridItemsProviderResult.From(
+                items: result?.Data ?? [],
+                totalItemCount: result?.Meta.TotalItems ?? 0);
+        };
+    }
+}
