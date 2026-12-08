@@ -52,14 +52,18 @@ namespace MovieApi.Repositories
         }
 
         public async Task<(IEnumerable<Movie> movies, int total)>
-            GetFilteredAsync(int page, int pageSize,
-            string? genre, int? year, string? country,
-            string? director, string? actor, string? language)
+            GetFilteredAsync(int page, int pageSize, string? title,
+                string? genre, int? year, string? country,
+                string? director, string? actor, string? language)
         {
             IQueryable<Movie> movies = _context.Movie.AsNoTracking()
                 .Include(m => m.Country)
                 .Include(m => m.Genres);
 
+            if (title != null)
+            {
+                movies = movies.Where(m => m.Title.Contains(title));
+            }
             if (genre != null)
             {
                 movies = movies.Where(m => m.Genres.Any(g => g.GenreName == genre));

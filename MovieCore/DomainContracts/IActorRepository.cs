@@ -4,7 +4,8 @@ namespace MovieApi.DomainContracts
 {
     public interface IActorRepository
     {
-        Task<(IEnumerable<Actor> actors, int total)> GetFilteredAsync(int page, int pageSize, int? birthYear);
+        Task<(IEnumerable<Actor> actors, int total)> GetFilteredAsync(
+            int page, int pageSize, string? name, int? birthYear);
         Task<Actor?> GetAsync(int id);
         Task<Actor?> GetDetailedAsync(int id);
         Task<bool> AnyAsync(int id);

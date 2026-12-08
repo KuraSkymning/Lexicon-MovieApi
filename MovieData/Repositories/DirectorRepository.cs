@@ -30,7 +30,7 @@ namespace MovieApi.Repositories
         }
 
         public async Task<(IEnumerable<Director> directors, int total)> GetFilteredAsync(
-            int page, int pageSize, int? birthYear)
+            int page, int pageSize, string? name, int? birthYear)
         {
             IQueryable<Director> directors = _context.Director.AsNoTracking()
                 .Include(d => d.Movies)
@@ -38,6 +38,10 @@ namespace MovieApi.Repositories
                 .Include(d => d.Movies)
                 .ThenInclude(m => m.Country);
 
+            if (name != null)
+            {
+                directors = directors.Where(m => m.Name.Contains(name));
+            }
             if (birthYear != null)
             {
                 directors = directors.Where(a => a.BirthYear == birthYear);

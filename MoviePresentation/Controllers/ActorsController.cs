@@ -28,7 +28,7 @@ public class ActorsController : ControllerBase
             Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _actorService.GetFiltered(page, pageSize, birthYear);
+        var (result, total) = await _actorService.GetFiltered(page, pageSize, null, birthYear);
 
         HttpContext.Response.Headers.Link =
             MoviesController.GetLinkHeader(page, pageSize, total, Request);
@@ -38,17 +38,18 @@ public class ActorsController : ControllerBase
         return result.ToList();
     }
 
-    // GET: api/actors?birthYear=...
+    // GET: api/actors?page=...&pageSize=...&name=...&birthYear=...
     [HttpGet]
     [MapToApiVersion("2.0")]
     public async Task<ActionResult<PagedResultDto<ActorDto>>> GetActorV2(
-        [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int pageSize)
+        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] string? name,
+        [FromQuery] int? birthYear)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
             Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _actorService.GetFiltered(page, pageSize, birthYear);
+        var (result, total) = await _actorService.GetFiltered(page, pageSize, name, birthYear);
 
         HttpContext.Response.Headers.Link =
             MoviesController.GetLinkHeader(page, pageSize, total, Request);

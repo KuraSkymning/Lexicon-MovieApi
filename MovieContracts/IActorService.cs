@@ -4,7 +4,8 @@ namespace MovieApi.ServiceContracts
 {
     public interface IActorService
     {
-        Task<(IEnumerable<ActorDto> actors, int total)> GetFiltered(int page, int pageSize, int? birthYear);
+        Task<(IEnumerable<ActorDto> actors, int total)> GetFiltered(
+            int page, int pageSize, string? name, int? birthYear);
         Task<ActorWithMoviesDto> Get(int id);
         Task<ActorDto> Add(ActorCreateDto actor);
         Task AddMovieActor(int movieId, int actorId);

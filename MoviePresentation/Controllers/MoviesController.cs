@@ -25,19 +25,19 @@ public class MoviesController : ControllerBase
         _movieService = serviceManager.MovieService;
     }
 
-    // GET: api/Movies?genre=...&year=...&country=...&director=...&actor=...&language=...
+    // GET: api/movies?genre=...&year=...&country=...&director=...&actor=...&language=...
     [HttpGet]
     [MapToApiVersion("1.0")]
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovieV1(
-        [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? country,
-        [FromQuery] string? director, [FromQuery] string? actor, [FromQuery] string? language,
-        [FromQuery] int page, [FromQuery] int pageSize)
+        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] string? genre,
+        [FromQuery] int? year, [FromQuery] string? country, [FromQuery] string? director,
+        [FromQuery] string? actor, [FromQuery] string? language)
     {
         pageSize = pageSize < 1 ? DefaultPageSize : Math.Min(pageSize, MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
         var (movies, total) = await _movieService.GetFiltered(
-            page, pageSize, genre, year, country, director, actor, language);
+            page, pageSize, null, genre, year, country, director, actor, language);
 
         HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);
         HttpContext.Response.Headers["X-Pagination"] = GetPaginationHeader(page, pageSize, total);
@@ -45,19 +45,19 @@ public class MoviesController : ControllerBase
         return movies.ToList();
     }
 
-    // GET: api/Movies?genre=...&year=...&country=...&director=...&actor=...&language=...
+    // GET: api/movies?page=...&pageSize=...&title=...&genre=...&year=...&country=...&director=...&actor=...&language=...
     [HttpGet]
     [MapToApiVersion("2.0")]
     public async Task<ActionResult<PagedResultDto<MovieDto>>> GetMovieV2(
+        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] string? title,
         [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? country,
-        [FromQuery] string? director, [FromQuery] string? actor, [FromQuery] string? language,
-        [FromQuery] int page, [FromQuery] int pageSize)
+        [FromQuery] string? director, [FromQuery] string? actor, [FromQuery] string? language)
     {
         pageSize = pageSize < 1 ? DefaultPageSize : Math.Min(pageSize, MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
         var (movies, total) = await _movieService.GetFiltered(
-            page, pageSize, genre, year, country, director, actor, language);
+            page, pageSize, title, genre, year, country, director, actor, language);
 
         HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);
         HttpContext.Response.Headers["X-Pagination"] = GetPaginationHeader(page, pageSize, total);
@@ -65,7 +65,7 @@ public class MoviesController : ControllerBase
         return ToPagedResult(movies, page, pageSize, total);
     }
 
-    // GET: api/Movies/5
+    // GET: api/movies/5
     [HttpGet("{id}")]
     public async Task<ActionResult<MovieDto>> GetMovie(int? id)
     {
@@ -77,7 +77,7 @@ public class MoviesController : ControllerBase
         return await _movieService.Get((int)id);
     }
 
-    // GET: api/Movies/5/details
+    // GET: api/movies/5/details
     [HttpGet("{id}/details")]
     public async Task<ActionResult<MovieDetailDto>> GetMovieDetails(int? id)
     {
@@ -89,7 +89,7 @@ public class MoviesController : ControllerBase
         return await _movieService.GetDetails((int)id);
     }
 
-    // PUT: api/Movies/5
+    // PUT: api/movies/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
     public async Task<IActionResult> PutMovie(int? id, MovieUpdateDto movie)
@@ -104,7 +104,7 @@ public class MoviesController : ControllerBase
         return NoContent();
     }
 
-    // POST: api/Movies
+    // POST: api/movies
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
     public async Task<ActionResult<MovieDto>> PostMovie(MovieCreateDto movie)
@@ -114,7 +114,7 @@ public class MoviesController : ControllerBase
         return CreatedAtAction("GetMovie", new { id = dto.Id }, dto);
     }
 
-    // PATCH: api/Movies/5
+    // PATCH: api/movies/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPatch("{id}")]
     [Consumes("application/json-patch+json")]
@@ -146,7 +146,7 @@ public class MoviesController : ControllerBase
         return NoContent();
     }
 
-    // DELETE: api/Movies/5
+    // DELETE: api/movies/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteMovie(int? id)
     {

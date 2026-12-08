@@ -36,10 +36,14 @@ namespace MovieApi.Repositories
         }
 
         public async Task<(IEnumerable<Actor> actors, int total)> GetFilteredAsync(
-            int page, int pageSize, int? birthYear)
+            int page, int pageSize, string? name, int? birthYear)
         {
             IQueryable<Actor> actors = _context.Actor.AsNoTracking();
 
+            if (name != null)
+            {
+                actors = actors.Where(m => m.Name.Contains(name));
+            }
             if (birthYear != null)
             {
                 actors = actors.Where(a => a.BirthYear == birthYear);
