@@ -5,7 +5,7 @@ using MovieApi.Models;
 using MovieApi.ServiceContracts;
 using MovieApi.Services;
 
-namespace MovieApiTests
+namespace MovieServicesTests
 {
     public class ActorServiceTests
     {

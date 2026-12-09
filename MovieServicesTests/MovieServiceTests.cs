@@ -6,7 +6,7 @@ using MovieApi.Repositories;
 using MovieApi.ServiceContracts;
 using MovieApi.Services;
 
-namespace MovieApiTests
+namespace MovieServicesTests
 {
     public class MovieServiceTests
 
