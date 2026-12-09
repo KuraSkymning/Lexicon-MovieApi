@@ -16,6 +16,10 @@ public class GenresController : ControllerBase
         _movieService = serviceManager.MovieService;
     }
 
+    /// <summary>
+    /// Hämtar en lista över alla genrer.
+    /// </summary>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: api/genres
     [HttpGet]
     public async Task<ActionResult<IEnumerable<string>>> GetGenre()

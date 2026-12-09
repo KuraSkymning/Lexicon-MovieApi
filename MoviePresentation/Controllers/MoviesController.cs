@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using MovieApi.DTOs;
 using MovieApi.ServiceContracts;
+using System.Text.Json;
 
 namespace MovieApi.Controllers;
 
@@ -25,6 +26,18 @@ public class MoviesController : ControllerBase
         _movieService = serviceManager.MovieService;
     }
 
+    /// <summary>
+    /// Hämtar en lista med filmer.
+    /// </summary>
+    /// <param name="page">Sida.</param>
+    /// <param name="pageSize">Sidstorlek.</param>
+    /// <param name="genre">Filtrera filmer efter genre.</param>
+    /// <param name="year">Filtrera filmer efter år.</param>
+    /// <param name="country">Filtrera filmer efter land.</param>
+    /// <param name="director">Filtrera filmer efter regissörsnamn.</param>
+    /// <param name="actor">Filtrera filmer efter skådespelarnamn.</param>
+    /// <param name="language">Filtrera filmer efter språk.</param>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: api/movies?genre=...&year=...&country=...&director=...&actor=...&language=...
     [HttpGet]
     [MapToApiVersion("1.0")]
@@ -45,6 +58,19 @@ public class MoviesController : ControllerBase
         return movies.ToList();
     }
 
+    /// <summary>
+    /// Hämtar en lista med filmer.
+    /// </summary>
+    /// <param name="page">Sida.</param>
+    /// <param name="pageSize">Sidstorlek.</param>
+    /// <param name="title">Filtrera filmer efter (del av) titel.</param>
+    /// <param name="genre">Filtrera filmer efter genre.</param>
+    /// <param name="year">Filtrera filmer efter år.</param>
+    /// <param name="country">Filtrera filmer efter land.</param>
+    /// <param name="director">Filtrera filmer efter regissörsnamn.</param>
+    /// <param name="actor">Filtrera filmer efter skådespelarnamn.</param>
+    /// <param name="language">Filtrera filmer efter språk.</param>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: api/movies?page=...&pageSize=...&title=...&genre=...&year=...&country=...&director=...&actor=...&language=...
     [HttpGet]
     [MapToApiVersion("2.0")]
@@ -65,6 +91,13 @@ public class MoviesController : ControllerBase
         return ToPagedResult(movies, page, pageSize, total);
     }
 
+    /// <summary>
+    /// Hämtar en film.
+    /// </summary>
+    /// <param name="id">Id för filmen.</param>
+    /// <response code="200">Filmen har hämtats.</response>
+    /// <response code="400">Inget id angavs.</response>
+    /// <response code="404">Det finns ingen film med angivet id.</response>
     // GET: api/movies/5
     [HttpGet("{id}")]
     public async Task<ActionResult<MovieDto>> GetMovie(int? id)
@@ -77,6 +110,13 @@ public class MoviesController : ControllerBase
         return await _movieService.Get((int)id);
     }
 
+    /// <summary>
+    /// Hämtar en film, med detaljerad information.
+    /// </summary>
+    /// <param name="id">Id för filmen.</param>
+    /// <response code="200">Filmen har hämtats.</response>
+    /// <response code="400">Inget id angavs.</response>
+    /// <response code="404">Det finns ingen film med angivet id.</response>
     // GET: api/movies/5/details
     [HttpGet("{id}/details")]
     public async Task<ActionResult<MovieDetailDto>> GetMovieDetails(int? id)
@@ -89,6 +129,14 @@ public class MoviesController : ControllerBase
         return await _movieService.GetDetails((int)id);
     }
 
+    /// <summary>
+    /// Uppdaterar en film.
+    /// </summary>
+    /// <param name="id">Id för filmen.</param>
+    /// <param name="movie">Uppdaterad information om filmen.</param>
+    /// <response code="204">Filmen har uppdaterats.</response>
+    /// <response code="400">Felaktig indata.</response>
+    /// <response code="404">Det finns ingen film med angivet id.</response>
     // PUT: api/movies/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
@@ -104,16 +152,14 @@ public class MoviesController : ControllerBase
         return NoContent();
     }
 
-    // POST: api/movies
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPost]
-    public async Task<ActionResult<MovieDto>> PostMovie(MovieCreateDto movie)
-    {
-        MovieDto dto = await _movieService.Add(movie);
-
-        return CreatedAtAction("GetMovie", new { id = dto.Id }, dto);
-    }
-
+    /// <summary>
+    /// Uppdaterar en film.
+    /// </summary>
+    /// <param name="id">Id för filmen.</param>
+    /// <param name="patchDoc">Uppdaterad information om filmen.</param>
+    /// <response code="204">Filmen har uppdaterats.</response>
+    /// <response code="400">Felaktig indata.</response>
+    /// <response code="404">Det finns ingen film med angivet id.</response>
     // PATCH: api/movies/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPatch("{id}")]
@@ -146,6 +192,29 @@ public class MoviesController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>
+    /// Lägger till en ny film.
+    /// </summary>
+    /// <param name="movie">Information om filmen.</param>
+    /// <response code="204">Filmen har skapats.</response>
+    /// <response code="400">Felaktig indata.</response>
+    // POST: api/movies
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPost]
+    public async Task<ActionResult<MovieDto>> PostMovie(MovieCreateDto movie)
+    {
+        MovieDto dto = await _movieService.Add(movie);
+
+        return CreatedAtAction("GetMovie", new { id = dto.Id }, dto);
+    }
+
+    /// <summary>
+    /// Tar bort en film.
+    /// </summary>
+    /// <param name="id">Id för filmen.</param>
+    /// <response code="204">Filmen har tagits bort.</response>
+    /// <response code="400">Inget id angivet.</response>
+    /// <response code="404">Det finns ingen film med angivet id.</response>
     // DELETE: api/movies/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteMovie(int? id)
@@ -201,7 +270,15 @@ public class MoviesController : ControllerBase
             last = 1;
         }
 
-        return $"{{ \"totalItems\": {total}, \"currentPage\": {page}, \"totalPages\": {last}, \"pageSize\": {pageSize} }}";
+        PagedResultMeta pm = new()
+        {
+            TotalItems = total,
+            CurrentPage = page,
+            TotalPages = last,
+            PageSize = pageSize
+        };
+
+        return JsonSerializer.Serialize(pm);
     }
 
     public static PagedResultDto<T> ToPagedResult<T>(IEnumerable<T> movies,

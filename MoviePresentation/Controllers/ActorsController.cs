@@ -18,11 +18,18 @@ public class ActorsController : ControllerBase
         _actorService = serviceManager.ActorService;
     }
 
-    // GET: api/actors?birthYear=...
+    /// <summary>
+    /// Hämtar en lista med skådespelare.
+    /// </summary>
+    /// <param name="page">Sida.</param>
+    /// <param name="pageSize">Sidstorlek.</param>
+    /// <param name="birthYear">Filtrera skådespelare efter födelseår.</param>
+    /// <response code="200">Listan har hämtats.</response>
+    // GET: api/actors?page=...&pageSize=...&birthYear=...
     [HttpGet]
     [MapToApiVersion("1.0")]
     public async Task<ActionResult<IEnumerable<ActorDto>>> GetActorV1(
-        [FromQuery] int? birthYear, [FromQuery] int page, [FromQuery] int pageSize)
+        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] int? birthYear)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
             Math.Min(pageSize, MoviesController.MaxPageSize);
@@ -38,6 +45,14 @@ public class ActorsController : ControllerBase
         return result.ToList();
     }
 
+    /// <summary>
+    /// Hämtar en lista med skådespelare.
+    /// </summary>
+    /// <param name="page">Sida.</param>
+    /// <param name="pageSize">Sidstorlek.</param>
+    /// <param name="name">Filtrera skådespelare efter namn.</param>
+    /// <param name="birthYear">Filtrera skådespelare efter födelseår.</param>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: api/actors?page=...&pageSize=...&name=...&birthYear=...
     [HttpGet]
     [MapToApiVersion("2.0")]
@@ -59,6 +74,13 @@ public class ActorsController : ControllerBase
         return MoviesController.ToPagedResult(result, page, pageSize, total);
     }
 
+    /// <summary>
+    /// Hämtar en skådespelare.
+    /// </summary>
+    /// <param name="id">Id för skådespelaren.</param>
+    /// <response code="200">Skådespelaren har hämtats.</response>
+    /// <response code="400">Inget id angavs.</response>
+    /// <response code="404">Det finns ingen skådespelare med angivet id.</response>
     // GET: api/actors/5
     [HttpGet("{id}")]
     public async Task<ActionResult<ActorWithMoviesDto>> GetActor(int id)
@@ -66,6 +88,14 @@ public class ActorsController : ControllerBase
         return await _actorService.Get(id);
     }
 
+    /// <summary>
+    /// Uppdaterar en skådespelare.
+    /// </summary>
+    /// <param name="id">Id för skådespelaren.</param>
+    /// <param name="actor">Uppdaterad information om skådespelaren.</param>
+    /// <response code="204">Skådespelaren har uppdaterats.</response>
+    /// <response code="400">Felaktig indata.</response>
+    /// <response code="404">Det finns ingen skådespelare med angivet id.</response>
     // PUT: api/actors/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
@@ -81,6 +111,12 @@ public class ActorsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>
+    /// Lägger till en ny skådespelare.
+    /// </summary>
+    /// <param name="actor">Information om skådespelaren.</param>
+    /// <response code="204">Skådespelaren har skapats.</response>
+    /// <response code="400">Felaktig indata.</response>
     // POST: api/actors
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
@@ -91,6 +127,14 @@ public class ActorsController : ControllerBase
         return CreatedAtAction("GetActor", new { id = dto.Id }, dto);
     }
 
+    /// <summary>
+    /// Kopplar en skådespelare till en film.
+    /// </summary>
+    /// <param name="movieId">Id för filmen.</param>
+    /// <param name="actorId">Id för skådespelaren.</param>
+    /// <response code="204">Skådespelaren har kopplats till filmen.</response>
+    /// <response code="400">Felaktig indata.</response>
+    /// <response code="404">Det finns ingen film eller skådespelare med de angivna id:na.</response>
     // POST: api/movies/{movieId}/actors/{actorId}
     [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/actors/{actorId}")]
     public async Task<IActionResult> PostMovieActor(int? movieId, int? actorId)
@@ -105,6 +149,14 @@ public class ActorsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>
+    /// Kopplar en skådespelare till en film, med en viss roll.
+    /// </summary>
+    /// <param name="movieId">Id för filmen.</param>
+    /// <param name="movieActor">Innehåller skådespelarens id samt roll.</param>
+    /// <response code="204">Skådespelaren har kopplats till filmen.</response>
+    /// <response code="400">Felaktig indata.</response>
+    /// <response code="404">Det finns ingen film eller skådespelare med de angivna id:na.</response>
     // POST: api/movies/{movieId}/actors
     [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/actors")]
     public async Task<IActionResult> PostMovieActorRole(int? movieId, MovieActorCreateDto movieActor)
@@ -119,6 +171,13 @@ public class ActorsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>
+    /// Tar bort en skådespelare.
+    /// </summary>
+    /// <param name="id">Id för skådespelaren.</param>
+    /// <response code="204">Skådespelaren har tagits bort.</response>
+    /// <response code="400">Inget id angivet.</response>
+    /// <response code="404">Det finns ingen skådespelare med angivet id.</response>
     // DELETE: api/actors/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteActor(int? id)
