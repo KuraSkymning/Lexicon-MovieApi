@@ -41,3 +41,39 @@ Det finns ett enkelt webbgränssnitt till filmdatabasen skapat med Blazor.
 
 Det är bara en mindre del av API:ets funktioner som är tillgängliga genom
 webbgränssnittet.
+
+## Arkitektur
+
+Koden är strukturerad enligt principerna för Clean Architecture.
+
+## URL:er
+
+Följande URL:er används för de olika delarna av projektet:
+
+### HTTP
+
+API v1:
+<http://localhost:5141/api/v1/movies>
+
+API v2:
+<http://localhost:5141/api/v2/movies>
+
+Scalar:
+<http://localhost:5141/scalar/>
+
+Blazor-frontend:
+<http://localhost:5022>
+
+### HTTPS
+
+API v1:
+<https://localhost:7166/api/v1/movies>
+
+API v2:
+<https://localhost:7166/api/v2/movies>
+
+Scalar:
+<https://localhost:7166/scalar/>
+
+Blazor-frontend:
+<https://localhost:7152>
