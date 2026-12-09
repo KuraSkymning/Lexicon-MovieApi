@@ -18,6 +18,10 @@ public class ReportsController : ControllerBase
         _reportService = serviceManager.ReportService;
     }
 
+    /// <summary>
+    /// Hämtar en lista över de 5 högst betygsatta filmerna per genre.
+    /// </summary>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: api/reports/movies/top-5-per-genre
     [HttpGet("movies/top-5-per-genre")]
     public async Task<ActionResult<IEnumerable<GenreWithMoviesDto>>> GetTop5()
@@ -25,6 +29,11 @@ public class ReportsController : ControllerBase
         return (await _reportService.GetTop5MoviesPerGenre()).ToList();
     }
 
+
+    /// <summary>
+    /// Hämtar en lista över genomsnittsbetyg per genre.
+    /// </summary>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: api/reports/movies/average-ratings
     [HttpGet("movies/average-ratings")]
     public async Task<ActionResult<IEnumerable<GenreWithRatingDto>>> GetAverageRatings()
@@ -32,6 +41,10 @@ public class ReportsController : ControllerBase
         return (await _reportService.GetAverageRatingsPerGenre()).ToList();
     }
 
+    /// <summary>
+    /// Hämtar en lista över den längsta filmen per land.
+    /// </summary>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: /api/reports/movies/longest-per-country
     [HttpGet("movies/longest-per-country")]
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetLongestPerCountry()
@@ -39,6 +52,12 @@ public class ReportsController : ControllerBase
         return (await _reportService.GetLongestMoviesPerCountry()).ToList();
     }
 
+    /// <summary>
+    /// Hämtar en lista över filmer sorterat efter hur många recensioner de har.
+    /// </summary>
+    /// <param name="page">Sida.</param>
+    /// <param name="pageSize">Sidstorlek.</param>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: /api/reports/movies/with-most-reviews?page=...&pageSize=...
     [HttpGet("movies/with-most-reviews")]
     [MapToApiVersion("1.0")]
@@ -59,6 +78,12 @@ public class ReportsController : ControllerBase
         return result.ToList();
     }
 
+    /// <summary>
+    /// Hämtar en lista över filmer sorterat efter hur många recensioner de har.
+    /// </summary>
+    /// <param name="page">Sida.</param>
+    /// <param name="pageSize">Sidstorlek.</param>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: /api/reports/movies/with-most-reviews?page=...&pageSize=...
     [HttpGet("movies/with-most-reviews")]
     [MapToApiVersion("2.0")]
@@ -79,6 +104,12 @@ public class ReportsController : ControllerBase
         return MoviesController.ToPagedResult(result, page, pageSize, total);
     }
 
+    /// <summary>
+    /// Hämtar en lista över skådespelare sorterat efter hur många filmer de har varit med i.
+    /// </summary>
+    /// <param name="page">Sida.</param>
+    /// <param name="pageSize">Sidstorlek.</param>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: /api/reports/actors/most-active?page=...&pageSize=...
     [HttpGet("actors/most-active")]
     [MapToApiVersion("1.0")]
@@ -99,6 +130,12 @@ public class ReportsController : ControllerBase
         return actors.ToList();
     }
 
+    /// <summary>
+    /// Hämtar en lista över skådespelare sorterat efter hur många filmer de har varit med i.
+    /// </summary>
+    /// <param name="page">Sida.</param>
+    /// <param name="pageSize">Sidstorlek.</param>
+    /// <response code="200">Listan har hämtats.</response>
     // GET: /api/reports/actors/most-active?page=...&pageSize=...
     [HttpGet("actors/most-active")]
     [MapToApiVersion("2.0")]
@@ -119,6 +156,10 @@ public class ReportsController : ControllerBase
         return MoviesController.ToPagedResult(actors, page, pageSize, total);
     }
 
+    /// <summary>
+    /// Hämtar en lista över genrer sorterat efter hur många filmer som tillhör genren.
+    /// </summary>
+    /// <response code="200">Listan har hämtats.</response>
     [HttpGet("genres/popular")]
     public async Task<ActionResult<IEnumerable<string>>> GetGenresPopular()
     {

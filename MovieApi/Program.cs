@@ -48,13 +48,14 @@ namespace MovieApi
             //builder.Services.AddScoped<IReviewService, ReviewService>();
 
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
+            builder.Services.AddOpenApi("v1");
+            builder.Services.AddOpenApi("v2");
 
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("BlazorWebAppMovieApi", policy =>
                 {
-                    policy.WithOrigins("http://localhost:5022")
+                    policy.WithOrigins("http://localhost:5022", "https://localhost:7152")
                         .AllowAnyHeader()
                         .AllowAnyMethod();
                 });
