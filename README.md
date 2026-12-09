@@ -27,7 +27,7 @@ Det finns tre olika typer av tester:
 ## Databasen
 
 API:et använder en databas som innehåller information om filmer.
-Databasen skapas automatiskt första gången man kör programmet.
+Databasen skapas automatiskt första gången man startar API:et.
 
 Alternativt kan man skapa databasen genom att köra följande
 kommando från rotkatalogen:

@@ -80,7 +80,10 @@ namespace MovieApi
             using (var scope = app.Services.CreateScope())
             {
                 MovieContext context = scope.ServiceProvider.GetRequiredService<MovieContext>();
-                context.Database.Migrate();
+                if (context.Database.IsSqlServer())
+                {
+                    context.Database.Migrate();
+                }
             }
 
             app.Run();
