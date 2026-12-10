@@ -18,7 +18,18 @@ else if (errorMessage != null)
 else
 {
     <div>
-        <input type="search" @bind="titleFilter" @oninput="OnSearchChanged" placeholder="Titel..." />
+        <input type="search" @bind="titleFilter" @oninput="OnTitleChanged" placeholder="Titel..." />
+    
+        @if (genreList is not null)
+        {
+            <select style="margin-left: 1em" @onchange="OnGenreChanged">
+                <option value="">Alla genrer</option>
+                @foreach (string genre in genreList)
+                {
+                    <option value="@genre">@($"{genre[0].ToString().ToUpper()}{genre.Substring(1)}")</option>
+                }
+            </select>
+        }
     </div>
 
     <p>
@@ -50,16 +61,18 @@ else
     private bool isLoading = true;
     private string? errorMessage = null;
     private string titleFilter = string.Empty;
+    private string genreFilter = string.Empty;
+    List<string>? genreList { get; set; } = null;
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
-            await MovieApi.GetMoviesAsync(1, 1, "");
+            genreList = await MovieApi.GetGenresAsync();
         }
         catch (HttpRequestException)
         {
-            errorMessage = "Kunde inte hämta filmerna. Är MovieApi igång?";
+            errorMessage = "Kunde inte hämta information. Är MovieApi igång?";
         }
         finally
         {
@@ -73,7 +86,7 @@ else
             PagedResultDto<MovieDto>? result = null;
             try
             {
-                result = await MovieApi.GetMoviesAsync(page, pageSize, titleFilter);
+                result = await MovieApi.GetMoviesAsync(page, pageSize, titleFilter, genreFilter);
             }
             catch (HttpRequestException)
             {
@@ -86,9 +99,19 @@ else
         };
     }
 
-    private async Task OnSearchChanged(ChangeEventArgs e)
+    private async Task OnTitleChanged(ChangeEventArgs e)
     {
         titleFilter = e.Value?.ToString() ?? string.Empty;
+        await pagination.SetCurrentPageIndexAsync(0);
+        if (grid is not null)
+        {
+            await grid.RefreshDataAsync();
+        }
+    }
+
+    private async Task OnGenreChanged(ChangeEventArgs e)
+    {
+        genreFilter = e.Value?.ToString() ?? string.Empty;
         await pagination.SetCurrentPageIndexAsync(0);
         if (grid is not null)
         {

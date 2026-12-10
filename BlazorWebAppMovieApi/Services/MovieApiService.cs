@@ -16,13 +16,18 @@ namespace BlazorWebAppMovieApi.Services
             return _clientFactory.CreateClient("MovieApi");
         }
 
-        public async Task<PagedResultDto<MovieDto>> GetMoviesAsync(int page, int pageSize, string title)
+        public async Task<PagedResultDto<MovieDto>> GetMoviesAsync(int page, int pageSize,
+            string title, string genre)
         {
             using HttpClient client = CreateClient();
             string url = $"movies?page={page}&pageSize={pageSize}";
             if (title != "")
             {
                 url += $"&title={Uri.EscapeDataString(title)}";
+            }
+            if (genre != "")
+            {
+                url += $"&genre={Uri.EscapeDataString(genre)}";
             }
 
             return await client.GetFromJsonAsync<PagedResultDto<MovieDto>>(url) ??
@@ -133,6 +138,13 @@ namespace BlazorWebAppMovieApi.Services
             {
                 return false;
             }
+        }
+
+        public async Task<List<string>?> GetGenresAsync()
+        {
+            using HttpClient client = CreateClient();
+
+            return await client.GetFromJsonAsync<List<string>>("genres");
         }
 
         private PagedResultDto<T> EmptyPagedResult<T>(int pageSize)
