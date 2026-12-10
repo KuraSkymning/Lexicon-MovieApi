@@ -47,6 +47,8 @@ namespace MovieApi
             //builder.Services.AddScoped<IReportService, ReportService>();
             //builder.Services.AddScoped<IReviewService, ReviewService>();
 
+            builder.Services.AddProblemDetails();
+
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi("v1");
             builder.Services.AddOpenApi("v2");
