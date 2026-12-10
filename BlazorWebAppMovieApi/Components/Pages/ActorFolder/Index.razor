@@ -32,8 +32,8 @@ else
             <PropertyColumn Title="Födelseår" Property="@(actor => actor.BirthYear)" />
 
             <TemplateColumn Context="actor">
-                <a href="@($"actors/edit?id={actor.Id}")">Redigera</a> |
                 <a href="@($"actors/details?id={actor.Id}")">Detaljer</a> |
+                <a href="@($"actors/edit?id={actor.Id}")">Redigera</a> |
                 <a href="@($"actors/delete?id={actor.Id}")">Ta bort</a>
             </TemplateColumn>
         </QuickGrid>

@@ -44,8 +44,8 @@ else
             <PropertyColumn Title="Genre" Property="@(movie => string.Join(", ", movie.Genres))" />
 
             <TemplateColumn Context="movie">
-                <a href="@($"movies/edit?id={movie.Id}")">Redigera</a> |
                 <a href="@($"movies/details?id={movie.Id}")">Detaljer</a> |
+                <a href="@($"movies/edit?id={movie.Id}")">Redigera</a> |
                 <a href="@($"movies/delete?id={movie.Id}")">Ta bort</a>
             </TemplateColumn>
         </QuickGrid>
