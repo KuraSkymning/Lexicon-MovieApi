@@ -1,0 +1,49 @@
+@page "/directors/create"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@inject MovieApiService MovieApi
+@inject NavigationManager NavigationManager
+
+<PageTitle>Skapa</PageTitle>
+
+<h1>Skapa</h1>
+
+<h2>Regissör</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Director" OnValidSubmit="AddDirector" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert" />
+            <div class="mb-3">
+                <label for="name" class="form-label">Namn:</label>
+                <InputText id="name" @bind-Value="Director.Name" class="form-control" />
+                <ValidationMessage For="() => Director.Name" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="birthyear" class="form-label">Födelseår:</label>
+                <InputNumber id="birthyear" @bind-Value="Director.BirthYear" class="form-control" />
+                <ValidationMessage For="() => Director.BirthYear" class="text-danger" />
+            </div>
+            <button type="submit" class="btn btn-primary">Skapa</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/directors">Tillbaka till listan</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private DirectorCreateDto Director { get; set; } = default!;
+
+    protected override void OnInitialized() => Director ??= new() { Name = "" };
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddDirector()
+    {
+        await MovieApi.CreateDirectorAsync(Director);
+        NavigationManager.NavigateTo("/directors");
+    }
+}

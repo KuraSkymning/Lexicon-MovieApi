@@ -69,6 +69,21 @@ namespace BlazorWebAppMovieApi.Services
             await client.DeleteAsync($"movies/{id}");
         }
 
+        public async Task<bool> MovieExistsAsync(int id)
+        {
+            using HttpClient client = CreateClient();
+
+            try
+            {
+                await client.GetFromJsonAsync<MovieDto>($"movies/{id}");
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         public async Task<PagedResultDto<ActorDto>> GetActorsAsync(int page, int pageSize, string name)
         {
             using HttpClient client = CreateClient();
@@ -110,13 +125,13 @@ namespace BlazorWebAppMovieApi.Services
             await client.DeleteAsync($"actors/{id}");
         }
 
-        public async Task<bool> MovieExistsAsync(int id)
+        public async Task<bool> ActorExistsAsync(int id)
         {
             using HttpClient client = CreateClient();
 
             try
             {
-                await client.GetFromJsonAsync<MovieDto>($"movies/{id}");
+                await client.GetFromJsonAsync<ActorWithMoviesDto>($"actors/{id}");
                 return true;
             }
             catch
@@ -125,13 +140,54 @@ namespace BlazorWebAppMovieApi.Services
             }
         }
 
-        public async Task<bool> ActorExistsAsync(int id)
+        public async Task<PagedResultDto<DirectorDto>> GetDirectorsAsync(int page, int pageSize, string name)
+        {
+            using HttpClient client = CreateClient();
+            string url = $"directors?page={page}&pageSize={pageSize}";
+            if (name != "")
+            {
+                url += $"&name={Uri.EscapeDataString(name)}";
+            }
+
+            return await client.GetFromJsonAsync<PagedResultDto<DirectorDto>>(url) ??
+                EmptyPagedResult<DirectorDto>(pageSize);
+        }
+
+        public async Task<DirectorDto?> GetDirectorAsync(int id)
+        {
+            using HttpClient client = CreateClient();
+
+            return await client.GetFromJsonAsync<DirectorDto>($"directors/{id}");
+        }
+
+        public async Task CreateDirectorAsync(DirectorCreateDto director)
+        {
+            using HttpClient client = CreateClient();
+
+            await client.PostAsJsonAsync<DirectorCreateDto>($"directors", director);
+        }
+
+        public async Task UpdateDirectorAsync(int id, DirectorUpdateDto director)
+        {
+            using HttpClient client = CreateClient();
+
+            await client.PutAsJsonAsync<DirectorUpdateDto>($"directors/{id}", director);
+        }
+
+        public async Task DeleteDirectorAsync(int id)
+        {
+            using HttpClient client = CreateClient();
+
+            await client.DeleteAsync($"directors/{id}");
+        }
+
+        public async Task<bool> DirectorExistsAsync(int id)
         {
             using HttpClient client = CreateClient();
 
             try
             {
-                await client.GetFromJsonAsync<MovieDto>($"actors/{id}");
+                await client.GetFromJsonAsync<DirectorDto>($"directors/{id}");
                 return true;
             }
             catch

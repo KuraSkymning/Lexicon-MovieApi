@@ -1,0 +1,94 @@
+@page "/directors/edit"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@inject MovieApiService MovieApi
+@inject NavigationManager NavigationManager
+
+<PageTitle>Redigera</PageTitle>
+
+<h1>Redigera</h1>
+
+<h2>Regissör</h2>
+<hr />
+@if (Director is null)
+{
+    <p><em>Laddar...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Director" OnValidSubmit="UpdateDirector" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert" />
+                <input type="hidden" name="Director.Id" value="@Director.Id" />
+                <div class="mb-3">
+                    <label for="name" class="form-label">Namn:</label>
+                    <InputText id="name" @bind-Value="Director.Name" class="form-control" />
+                    <ValidationMessage For="() => Director.Name" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="birthyear" class="form-label">Födelseår:</label>
+                    <InputNumber id="birthyear" @bind-Value="Director.BirthYear" class="form-control" />
+                    <ValidationMessage For="() => Director.BirthYear" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Spara</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/directors">Tillbaka till listan</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private DirectorDto? Director { get; set; }
+
+    [PersistentState]
+    public DirectorDto? DirectorState { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Director = await MovieApi.GetDirectorAsync(Id);
+        DirectorState = Director;
+
+        if (Director is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateDirector()
+    {
+        try
+        {
+            DirectorUpdateDto dto = new()
+            {
+                Name = DirectorState!.Name,
+                BirthYear = DirectorState.BirthYear,
+            };
+            await MovieApi.UpdateDirectorAsync(Id, dto);
+        }
+        catch (HttpRequestException)
+        {
+            if (!await MovieApi.DirectorExistsAsync(Director!.Id))
+            {
+                NavigationManager.NotFound();
+                return;
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/directors");
+    }
+}

@@ -25,11 +25,29 @@
             <dt class="col-sm-2">Genre</dt>
             <dd class="col-sm-10">@string.Join(", ", movie.Genres)</dd>
             <dt class="col-sm-2">Regissör</dt>
-            <dd class="col-sm-10">@(movie.Director?.Name ?? "Ej angiven")</dd>
+            <dd class="col-sm-10">
+                @if (movie.Director != null)
+                {
+                    <a href="directors/details?id=@movie.Director.Id">@movie.Director.Name</a>
+                }
+                else
+                {
+                    <text>Ej angiven</text>
+                }
+            </dd>
             @if (movie.Actors.Count > 0)
             {
                 <dt class="col-sm-2">Skådespelare</dt>
-                <dd class="col-sm-10">@string.Join(", ", movie.Actors.Select(actor => actor.Actor.Name))</dd>
+                <dd class="col-sm-10">
+                    @foreach (ActorWithRoleDto a in movie.Actors)
+                    {
+                        <a href="actors/details?id=@a.Actor.Id">@a.Actor.Name</a>
+                        if (a != movie.Actors.Last())
+                        {
+                            <text>, </text>
+                        }
+                    }
+                </dd>
             }
             <dt class="col-sm-2">Land</dt>
             <dd class="col-sm-10">@movie.Country</dd>

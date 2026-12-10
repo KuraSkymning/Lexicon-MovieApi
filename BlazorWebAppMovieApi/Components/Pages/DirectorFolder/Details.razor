@@ -1,0 +1,58 @@
+﻿@page "/directors/details"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@inject MovieApiService MovieApi
+@inject NavigationManager NavigationManager
+
+<PageTitle>Detaljer</PageTitle>
+
+<h1>Detaljer</h1>
+
+<div>
+    <h2>Regissör</h2>
+    <hr />
+    @if (director is null)
+    {
+        <p><em>Laddar...</em></p>
+    }
+    else
+    {
+        <dl class="row">
+            <dt class="col-sm-2">Namn</dt>
+            <dd class="col-sm-10">@director.Name</dd>
+            <dt class="col-sm-2">Födelseår</dt>
+            <dd class="col-sm-10">@director.BirthYear</dd>
+            @if (director.Movies.Count > 0)
+            {
+                <dt class="col-sm-2">@(director.Movies.Count == 1 ? "Film" : "Filmer")</dt>
+                <dd class="col-sm-10"><a href="movies/details?id=@director.Movies.First().Id">@director.Movies.First().Title</a></dd>
+                @foreach (var movie in director.Movies.Skip(1))
+                {
+                    <dt class="col-sm-2">&nbsp;</dt>
+                    <dd class="col-sm-10"><a href="movies/details?id=@movie.Id">@movie.Title</a></dd>
+                }
+            }
+        </dl>
+        <div>
+            <a href="@($"/directors/edit?id={director.Id}")">Redigera</a> |
+            <a href="@($"/directors")">Tillbaka till listan</a>
+        </div>
+    }
+</div>
+
+@code {
+    private DirectorDto? director;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        director = await MovieApi.GetDirectorAsync(Id);
+
+        if (director is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+}

@@ -1,0 +1,97 @@
+﻿@page "/directors"
+@using BlazorWebAppMovieApi.Models
+@using BlazorWebAppMovieApi.Services
+@using Microsoft.AspNetCore.Components.QuickGrid
+@inject MovieApiService MovieApi
+
+<PageTitle>Regissörer</PageTitle>
+<h1>Regissörer</h1>
+
+@if (isLoading)
+{
+    <p>Laddar regissörer...</p>
+}
+else if (errorMessage != null)
+{
+    <p>@errorMessage</p>
+}
+else
+{
+    <div>
+        <input type="search" @bind="nameFilter" @oninput="OnSearchChanged" placeholder="Namn..." />
+    </div>
+
+    <p>
+        <a href="directors/create">Skapa ny</a>
+    </p>
+
+    <div class="grid" tabindex="-1">
+        <QuickGrid @ref="grid" Class="table" ItemsProvider="@directorsProvider" Pagination="pagination">
+            <PropertyColumn Title="Id" Property="@(director => director.Id)" />
+            <PropertyColumn Title="Namn" Property="@(director => director.Name)" />
+            <PropertyColumn Title="Födelseår" Property="@(director => director.BirthYear)" />
+
+            <TemplateColumn Context="director">
+                <a href="@($"directors/details?id={director.Id}")">Detaljer</a> |
+                <a href="@($"directors/edit?id={director.Id}")">Redigera</a> |
+                <a href="@($"directors/delete?id={director.Id}")">Ta bort</a>
+            </TemplateColumn>
+        </QuickGrid>
+    </div>
+
+    <Paginator State="pagination" />
+}
+
+@code {
+    private QuickGrid<DirectorDto>? grid;
+    private GridItemsProvider<DirectorDto>? directorsProvider = null;
+    private PaginationState pagination = new PaginationState { ItemsPerPage = 10 };
+    private bool isLoading = true;
+    private string? errorMessage = null;
+    private string nameFilter = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            await MovieApi.GetDirectorsAsync(1, 1, "");
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Kunde inte hämta regissörerna. Är MovieApi igång?";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+
+        directorsProvider = async request =>
+        {
+            int pageSize = (request.Count ?? 10);
+            int page = request.StartIndex / pageSize + 1;
+            PagedResultDto<DirectorDto>? result = null;
+            try
+            {
+                result = await MovieApi.GetDirectorsAsync(page, pageSize, nameFilter);
+            }
+            catch (HttpRequestException)
+            {
+                errorMessage = "Kunde inte hämta regissörerna. Är MovieApi igång?";
+            }
+
+            return GridItemsProviderResult.From(
+                items: result?.Data ?? [],
+                totalItemCount: result?.Meta.TotalItems ?? 0);
+        };
+    }
+
+    private async Task OnSearchChanged(ChangeEventArgs e)
+    {
+        nameFilter = e.Value?.ToString() ?? string.Empty;
+        await pagination.SetCurrentPageIndexAsync(0);
+        if (grid is not null)
+        {
+            await grid.RefreshDataAsync();
+        }
+    }
+}
