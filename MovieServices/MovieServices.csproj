@@ -7,8 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.15" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\MovieContracts\MovieContracts.csproj" />
-    <ProjectReference Include="..\MoviePresentation\MoviePresentation.csproj" />
   </ItemGroup>
 
 </Project>
