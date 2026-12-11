@@ -88,18 +88,12 @@ namespace MovieApi.Repositories
                 movies = movies.Where(m => m.Details != null && m.Details.Language == filter.Language);
             }
 
-            switch (orderBy)
+            movies = orderBy switch
             {
-                case "title":
-                    movies = movies.OrderBy(m => m.Title);
-                    break;
-                case "year":
-                    movies = movies.OrderBy(m => m.Year);
-                    break;
-                default:
-                    movies = movies.OrderBy(m => m.Id);
-                    break;
-            }
+                "title" => movies.OrderBy(m => m.Title),
+                "year" => movies.OrderBy(m => m.Year),
+                _ => movies.OrderBy(m => m.Id),
+            };
 
             int total = await movies.CountAsync();
             if (page > 1)
