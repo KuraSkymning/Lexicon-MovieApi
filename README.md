@@ -11,8 +11,6 @@ API:et finns i två versioner:
 * I version 1 returneras paginerade resultat med metadata i HTTP headers
 (`X-Pagination` samt `Link`).
 * I version 2 returneras paginerade resultat med metadata även i svarets body.
-* I version 2 kan man även filtrera filmer efter titel,
-  samt skådespelare och regissörer efter namn.
 * I version 2 finns även en särskild endpoint för genrer.
 
 ## Tester

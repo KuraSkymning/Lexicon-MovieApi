@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MovieApi.Data;
 using MovieApi.DomainContracts;
+using MovieApi.DTOs;
 using MovieApi.Models;
 
 namespace MovieApi.Repositories
@@ -36,17 +37,17 @@ namespace MovieApi.Repositories
         }
 
         public async Task<(IEnumerable<Actor> actors, int total)> GetFilteredAsync(
-            int page, int pageSize, string? name, int? birthYear)
+            int page, int pageSize, PersonFilter filter)
         {
             IQueryable<Actor> actors = _context.Actor.AsNoTracking();
 
-            if (name != null)
+            if (filter.Name != null)
             {
-                actors = actors.Where(m => m.Name.Contains(name));
+                actors = actors.Where(m => m.Name.Contains(filter.Name));
             }
-            if (birthYear != null)
+            if (filter.BirthYear != null)
             {
-                actors = actors.Where(a => a.BirthYear == birthYear);
+                actors = actors.Where(a => a.BirthYear == filter.BirthYear);
             }
 
             actors = actors.OrderBy(m => m.Id);
