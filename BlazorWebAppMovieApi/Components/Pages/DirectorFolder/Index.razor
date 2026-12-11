@@ -27,9 +27,9 @@ else
 
     <div class="grid" tabindex="-1">
         <QuickGrid @ref="grid" Class="table" ItemsProvider="@directorsProvider" Pagination="pagination">
-            <PropertyColumn Title="Id" Property="@(director => director.Id)" />
-            <PropertyColumn Title="Namn" Property="@(director => director.Name)" />
-            <PropertyColumn Title="Födelseår" Property="@(director => director.BirthYear)" />
+            <PropertyColumn Title="Id" Property="@(director => director.Id)" Sortable="true" />
+            <PropertyColumn Title="Namn" Property="@(director => director.Name)" Sortable="true" IsDefaultSortColumn="true"/>
+            <PropertyColumn Title="Födelseår" Property="@(director => director.BirthYear)" Sortable="true" />
 
             <TemplateColumn Context="director">
                 <a href="@($"directors/details?id={director.Id}")">Detaljer</a> |
@@ -54,7 +54,7 @@ else
     {
         try
         {
-            await MovieApi.GetDirectorsAsync(1, 1, "");
+            await MovieApi.GetDirectorsAsync(1, 1, "id", "");
         }
         catch (HttpRequestException)
         {
@@ -69,10 +69,14 @@ else
         {
             int pageSize = (request.Count ?? 10);
             int page = request.StartIndex / pageSize + 1;
+            string orderBy = request.SortByColumn?.Title == "Namn" ? "name" :
+                request.SortByColumn?.Title == "Födelseår" ? "birthyear" :
+                request.SortByColumn?.Title == "Id" ? "id" :
+                "name";
             PagedResultDto<DirectorDto>? result = null;
             try
             {
-                result = await MovieApi.GetDirectorsAsync(page, pageSize, nameFilter);
+                result = await MovieApi.GetDirectorsAsync(page, pageSize, orderBy, nameFilter);
             }
             catch (HttpRequestException)
             {

@@ -38,9 +38,9 @@ else
 
     <div class="grid" tabindex="-1">
         <QuickGrid @ref="grid" Class="table" ItemsProvider="@moviesProvider" Pagination="pagination">
-            <PropertyColumn Title="Id" Property="@(movie => movie.Id)" />
-            <PropertyColumn Title="Titel" Property="@(movie => movie.Title)" />
-            <PropertyColumn Title="År" Property="@(movie => movie.Year)" />
+            <PropertyColumn Title="Id" Property="@(movie => movie.Id)" Sortable="true" />
+            <PropertyColumn Title="Titel" Property="@(movie => movie.Title)" Sortable="true" IsDefaultSortColumn="true" />
+            <PropertyColumn Title="År" Property="@(movie => movie.Year)" Sortable="true" />
             <PropertyColumn Title="Genre" Property="@(movie => string.Join(", ", movie.Genres))" />
 
             <TemplateColumn Context="movie">
@@ -83,10 +83,14 @@ else
         {
             int pageSize = (request.Count ?? 10);
             int page = request.StartIndex / pageSize + 1;
+            string orderBy = request.SortByColumn?.Title == "Titel" ? "title" :
+                request.SortByColumn?.Title == "År" ? "year" :
+                request.SortByColumn?.Title == "Id" ? "id" :
+                "title";
             PagedResultDto<MovieDto>? result = null;
             try
             {
-                result = await MovieApi.GetMoviesAsync(page, pageSize, titleFilter, genreFilter);
+                result = await MovieApi.GetMoviesAsync(page, pageSize, orderBy, titleFilter, genreFilter);
             }
             catch (HttpRequestException)
             {
