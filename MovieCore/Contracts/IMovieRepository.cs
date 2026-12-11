@@ -1,4 +1,5 @@
-﻿using MovieApi.Models;
+﻿using MovieApi.DTOs;
+using MovieApi.Models;
 using System.Linq.Expressions;
 
 namespace MovieApi.DomainContracts
@@ -6,8 +7,7 @@ namespace MovieApi.DomainContracts
     public interface IMovieRepository
     {
         Task<(IEnumerable<Movie> movies, int total)> GetFilteredAsync(
-            int page, int pageSize, string? title, string? genre, int? year,
-            string? country, string? director, string? actor, string? language);
+            int page, int pageSize, MovieFilter filter);
         Task<Movie?> GetAsync(int id);
         Task<bool> AnyAsync(Expression<Func<Movie, bool>> pm);
         Task<Movie?> GetDetailedAsync(int id);

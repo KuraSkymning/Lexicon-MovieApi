@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MovieApi.Data;
 using MovieApi.DomainContracts;
+using MovieApi.DTOs;
 using MovieApi.Models;
 using System.Linq.Expressions;
 
@@ -52,41 +53,39 @@ namespace MovieApi.Repositories
         }
 
         public async Task<(IEnumerable<Movie> movies, int total)>
-            GetFilteredAsync(int page, int pageSize, string? title,
-                string? genre, int? year, string? country,
-                string? director, string? actor, string? language)
+            GetFilteredAsync(int page, int pageSize, MovieFilter filter)
         {
             IQueryable<Movie> movies = _context.Movie.AsNoTracking()
                 .Include(m => m.Country)
                 .Include(m => m.Genres);
 
-            if (title != null)
+            if (filter.Title != null)
             {
-                movies = movies.Where(m => m.Title.Contains(title));
+                movies = movies.Where(m => m.Title.Contains(filter.Title));
             }
-            if (genre != null)
+            if (filter.Genre != null)
             {
-                movies = movies.Where(m => m.Genres.Any(g => g.GenreName == genre));
+                movies = movies.Where(m => m.Genres.Any(g => g.GenreName == filter.Genre));
             }
-            if (year != null)
+            if (filter.Year != null)
             {
-                movies = movies.Where(m => m.Year == year);
+                movies = movies.Where(m => m.Year == filter.Year);
             }
-            if (country != null)
+            if (filter.Country != null)
             {
-                movies = movies.Where(m => m.Country != null && m.Country.CountryName == country);
+                movies = movies.Where(m => m.Country != null && m.Country.CountryName == filter.Country);
             }
-            if (director != null)
+            if (filter.Director != null)
             {
-                movies = movies.Where(m => m.Director != null && m.Director.Name == director);
+                movies = movies.Where(m => m.Director != null && m.Director.Name == filter.Director);
             }
-            if (actor != null)
+            if (filter.Actor != null)
             {
-                movies = movies.Where(m => m.Actors.Any(a => a.Name == actor));
+                movies = movies.Where(m => m.Actors.Any(a => a.Name == filter.Actor));
             }
-            if (language != null)
+            if (filter.Language != null)
             {
-                movies = movies.Where(m => m.Details != null && m.Details.Language == language);
+                movies = movies.Where(m => m.Details != null && m.Details.Language == filter.Language);
             }
 
             movies = movies.OrderBy(m => m.Id);

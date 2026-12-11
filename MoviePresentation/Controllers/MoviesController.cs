@@ -31,26 +31,17 @@ public class MoviesController : ControllerBase
     /// </summary>
     /// <param name="page">Sida.</param>
     /// <param name="pageSize">Sidstorlek.</param>
-    /// <param name="genre">Filtrera filmer efter genre.</param>
-    /// <param name="year">Filtrera filmer efter år.</param>
-    /// <param name="country">Filtrera filmer efter land.</param>
-    /// <param name="director">Filtrera filmer efter regissörsnamn.</param>
-    /// <param name="actor">Filtrera filmer efter skådespelarnamn.</param>
-    /// <param name="language">Filtrera filmer efter språk.</param>
     /// <response code="200">Listan har hämtats.</response>
     // GET: api/movies?genre=...&year=...&country=...&director=...&actor=...&language=...
     [HttpGet]
     [MapToApiVersion("1.0")]
     public async Task<ActionResult<IEnumerable<MovieDto>>> GetMovieV1(
-        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] string? genre,
-        [FromQuery] int? year, [FromQuery] string? country, [FromQuery] string? director,
-        [FromQuery] string? actor, [FromQuery] string? language)
+        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] MovieFilter filter)
     {
         pageSize = pageSize < 1 ? DefaultPageSize : Math.Min(pageSize, MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (movies, total) = await _movieService.GetFiltered(
-            page, pageSize, null, genre, year, country, director, actor, language);
+        var (movies, total) = await _movieService.GetFiltered(page, pageSize, filter);
 
         HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);
         HttpContext.Response.Headers["X-Pagination"] = GetPaginationHeader(page, pageSize, total);
@@ -63,27 +54,17 @@ public class MoviesController : ControllerBase
     /// </summary>
     /// <param name="page">Sida.</param>
     /// <param name="pageSize">Sidstorlek.</param>
-    /// <param name="title">Filtrera filmer efter (del av) titel.</param>
-    /// <param name="genre">Filtrera filmer efter genre.</param>
-    /// <param name="year">Filtrera filmer efter år.</param>
-    /// <param name="country">Filtrera filmer efter land.</param>
-    /// <param name="director">Filtrera filmer efter regissörsnamn.</param>
-    /// <param name="actor">Filtrera filmer efter skådespelarnamn.</param>
-    /// <param name="language">Filtrera filmer efter språk.</param>
     /// <response code="200">Listan har hämtats.</response>
     // GET: api/movies?page=...&pageSize=...&title=...&genre=...&year=...&country=...&director=...&actor=...&language=...
     [HttpGet]
     [MapToApiVersion("2.0")]
     public async Task<ActionResult<PagedResultDto<MovieDto>>> GetMovieV2(
-        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] string? title,
-        [FromQuery] string? genre, [FromQuery] int? year, [FromQuery] string? country,
-        [FromQuery] string? director, [FromQuery] string? actor, [FromQuery] string? language)
+        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] MovieFilter filter)
     {
         pageSize = pageSize < 1 ? DefaultPageSize : Math.Min(pageSize, MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (movies, total) = await _movieService.GetFiltered(
-            page, pageSize, title, genre, year, country, director, actor, language);
+        var (movies, total) = await _movieService.GetFiltered(page, pageSize, filter);
 
         HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);
         HttpContext.Response.Headers["X-Pagination"] = GetPaginationHeader(page, pageSize, total);

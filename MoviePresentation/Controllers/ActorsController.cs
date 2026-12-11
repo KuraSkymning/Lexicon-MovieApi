@@ -23,19 +23,18 @@ public class ActorsController : ControllerBase
     /// </summary>
     /// <param name="page">Sida.</param>
     /// <param name="pageSize">Sidstorlek.</param>
-    /// <param name="birthYear">Filtrera skådespelare efter födelseår.</param>
     /// <response code="200">Listan har hämtats.</response>
     // GET: api/actors?page=...&pageSize=...&birthYear=...
     [HttpGet]
     [MapToApiVersion("1.0")]
     public async Task<ActionResult<IEnumerable<ActorDto>>> GetActorV1(
-        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] int? birthYear)
+        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] PersonFilter filter)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
             Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _actorService.GetFiltered(page, pageSize, null, birthYear);
+        var (result, total) = await _actorService.GetFiltered(page, pageSize, filter);
 
         HttpContext.Response.Headers.Link =
             MoviesController.GetLinkHeader(page, pageSize, total, Request);
@@ -50,21 +49,18 @@ public class ActorsController : ControllerBase
     /// </summary>
     /// <param name="page">Sida.</param>
     /// <param name="pageSize">Sidstorlek.</param>
-    /// <param name="name">Filtrera skådespelare efter namn.</param>
-    /// <param name="birthYear">Filtrera skådespelare efter födelseår.</param>
     /// <response code="200">Listan har hämtats.</response>
     // GET: api/actors?page=...&pageSize=...&name=...&birthYear=...
     [HttpGet]
     [MapToApiVersion("2.0")]
     public async Task<ActionResult<PagedResultDto<ActorDto>>> GetActorV2(
-        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] string? name,
-        [FromQuery] int? birthYear)
+        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] PersonFilter filter)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
             Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _actorService.GetFiltered(page, pageSize, name, birthYear);
+        var (result, total) = await _actorService.GetFiltered(page, pageSize, filter);
 
         HttpContext.Response.Headers.Link =
             MoviesController.GetLinkHeader(page, pageSize, total, Request);
