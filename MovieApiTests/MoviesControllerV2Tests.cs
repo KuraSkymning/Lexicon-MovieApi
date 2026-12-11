@@ -77,6 +77,58 @@ namespace MovieApiTests
         }
 
         [Theory]
+        [InlineData("id", 5)]
+        [InlineData("title", 13)]
+        [InlineData("year", 25)]
+        public async Task TestGetMoviesWithOrder(string orderBy, int page)
+        {
+            int pageSize = MoviesController.DefaultPageSize;
+            string url = $"/api/v2/movies?page={page}&orderBy={orderBy}";
+
+            var response = await _client.GetAsync(url, TestContext.Current.CancellationToken);
+
+            var s = await response.Content.ReadAsStreamAsync(TestContext.Current.CancellationToken);
+            PagedResultDto<MovieDto>? body = JsonSerializer.Deserialize<PagedResultDto<MovieDto>>(s, _jsonOptions);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.NotNull(body);
+            var data = body.Data;
+            Assert.Equal(pageSize, data.Count);
+
+            int previousInt = 0;
+            string previousString = "";
+            for (int i = 0; i < pageSize; i++)
+            {
+                if (orderBy == "id")
+                {
+                    Assert.True(data[i].Id >= previousInt);
+                    previousInt = data[i].Id;
+                }
+                if (orderBy == "year")
+                {
+                    Assert.True(data[i].Year >= previousInt);
+                    previousInt = data[i].Year;
+                }
+                if (orderBy == "title")
+                {
+                    Assert.True(string.Compare(data[i].Title, previousString) >= 0);
+                    previousString = data[i].Title;
+                }
+            }
+
+            Assert.Equal(page, body.Meta.CurrentPage);
+            Assert.Equal(pageSize, body.Meta.PageSize);
+
+            string str = response.Headers.GetValues("X-Pagination").First();
+            PagedResultMeta? meta = JsonSerializer.Deserialize<PagedResultMeta>(str, _jsonOptions);
+            Assert.NotNull(meta);
+            Assert.Equal(meta.CurrentPage, body.Meta.CurrentPage);
+            Assert.Equal(meta.PageSize, body.Meta.PageSize);
+            Assert.Equal(meta.TotalItems, body.Meta.TotalItems);
+            Assert.Equal(meta.TotalPages, body.Meta.TotalPages);
+        }
+
+        [Theory]
         [InlineData("comedy", "", "")]
         [InlineData("comedy", "1989", "")]
         [InlineData("action", "", "")]
