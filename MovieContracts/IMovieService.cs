@@ -5,7 +5,7 @@ namespace MovieApi.ServiceContracts
     public interface IMovieService
     {
         Task<(IEnumerable<MovieDto> movies, int total)> GetFiltered(
-            int page, int pageSize, MovieFilter filter);
+            int page, int pageSize, string? orderBy, MovieFilter filter);
         Task<MovieDto> Get(int id);
         Task<MovieDetailDto> GetDetails(int id);
         Task<MovieDto> Add(MovieCreateDto movie);

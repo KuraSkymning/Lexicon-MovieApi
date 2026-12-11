@@ -20,7 +20,7 @@ namespace BlazorWebAppMovieApi.Services
             string title, string genre)
         {
             using HttpClient client = CreateClient();
-            string url = $"movies?page={page}&pageSize={pageSize}";
+            string url = $"movies?page={page}&pageSize={pageSize}&orderBy=title";
             if (title != "")
             {
                 url += $"&title={Uri.EscapeDataString(title)}";
