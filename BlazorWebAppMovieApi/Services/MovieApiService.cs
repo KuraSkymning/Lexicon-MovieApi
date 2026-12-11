@@ -17,10 +17,10 @@ namespace BlazorWebAppMovieApi.Services
         }
 
         public async Task<PagedResultDto<MovieDto>> GetMoviesAsync(int page, int pageSize,
-            string title, string genre)
+            string orderBy, string title, string genre)
         {
             using HttpClient client = CreateClient();
-            string url = $"movies?page={page}&pageSize={pageSize}";
+            string url = $"movies?page={page}&pageSize={pageSize}&orderBy={orderBy}";
             if (title != "")
             {
                 url += $"&title={Uri.EscapeDataString(title)}";
@@ -84,10 +84,11 @@ namespace BlazorWebAppMovieApi.Services
             }
         }
 
-        public async Task<PagedResultDto<ActorDto>> GetActorsAsync(int page, int pageSize, string name)
+        public async Task<PagedResultDto<ActorDto>> GetActorsAsync(int page, int pageSize,
+            string orderBy, string name)
         {
             using HttpClient client = CreateClient();
-            string url = $"actors?page={page}&pageSize={pageSize}";
+            string url = $"actors?page={page}&pageSize={pageSize}&orderBy={orderBy}";
             if (name != "")
             {
                 url += $"&name={Uri.EscapeDataString(name)}";
@@ -140,10 +141,11 @@ namespace BlazorWebAppMovieApi.Services
             }
         }
 
-        public async Task<PagedResultDto<DirectorDto>> GetDirectorsAsync(int page, int pageSize, string name)
+        public async Task<PagedResultDto<DirectorDto>> GetDirectorsAsync(int page, int pageSize,
+            string orderBy, string name)
         {
             using HttpClient client = CreateClient();
-            string url = $"directors?page={page}&pageSize={pageSize}";
+            string url = $"directors?page={page}&pageSize={pageSize}&orderBy={orderBy}";
             if (name != "")
             {
                 url += $"&name={Uri.EscapeDataString(name)}";

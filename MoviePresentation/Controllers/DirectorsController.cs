@@ -34,7 +34,7 @@ public class DirectorsController : ControllerBase
             Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _directorService.GetFiltered(page, pageSize, filter);
+        var (result, total) = await _directorService.GetFiltered(page, pageSize, null, filter);
 
         HttpContext.Response.Headers.Link =
             MoviesController.GetLinkHeader(page, pageSize, total, Request);
@@ -54,13 +54,14 @@ public class DirectorsController : ControllerBase
     [HttpGet]
     [MapToApiVersion("2.0")]
     public async Task<ActionResult<PagedResultDto<DirectorDto>>> GetDirectorV2(
-        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] PersonFilter filter)
+        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] string? orderBy,
+        [FromQuery] PersonFilter filter)
     {
         pageSize = pageSize < 1 ? MoviesController.DefaultPageSize :
             Math.Min(pageSize, MoviesController.MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (result, total) = await _directorService.GetFiltered(page, pageSize, filter);
+        var (result, total) = await _directorService.GetFiltered(page, pageSize, orderBy, filter);
 
         HttpContext.Response.Headers.Link =
             MoviesController.GetLinkHeader(page, pageSize, total, Request);

@@ -16,10 +16,10 @@ namespace MovieApi.Services
         }
 
         public async Task<(IEnumerable<ActorDto> actors, int total)> GetFiltered(
-            int page, int pageSize, PersonFilter filter)
+            int page, int pageSize, string? orderBy, PersonFilter filter)
         {
             var (result, total) = await _unitOfWork.Actors.GetFilteredAsync(
-                page, pageSize, filter);
+                page, pageSize, orderBy, filter);
 
             return (actors: result.Select(a => new ActorDto()
             {

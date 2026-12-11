@@ -37,7 +37,7 @@ namespace MovieApi.Repositories
         }
 
         public async Task<(IEnumerable<Actor> actors, int total)> GetFilteredAsync(
-            int page, int pageSize, PersonFilter filter)
+            int page, int pageSize, string? orderBy, PersonFilter filter)
         {
             IQueryable<Actor> actors = _context.Actor.AsNoTracking();
 
@@ -50,7 +50,12 @@ namespace MovieApi.Repositories
                 actors = actors.Where(a => a.BirthYear == filter.BirthYear);
             }
 
-            actors = actors.OrderBy(m => m.Id);
+            actors = orderBy switch
+            {
+                "birthyear" => actors.OrderBy(a => a.BirthYear),
+                "name" => actors.OrderBy(a => a.Name),
+                _ => actors.OrderBy(a => a.Id),
+            };
 
             int total = await actors.CountAsync();
             if (page > 1)

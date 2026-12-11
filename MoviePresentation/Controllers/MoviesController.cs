@@ -41,7 +41,7 @@ public class MoviesController : ControllerBase
         pageSize = pageSize < 1 ? DefaultPageSize : Math.Min(pageSize, MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (movies, total) = await _movieService.GetFiltered(page, pageSize, filter);
+        var (movies, total) = await _movieService.GetFiltered(page, pageSize, null, filter);
 
         HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);
         HttpContext.Response.Headers["X-Pagination"] = GetPaginationHeader(page, pageSize, total);
@@ -59,12 +59,13 @@ public class MoviesController : ControllerBase
     [HttpGet]
     [MapToApiVersion("2.0")]
     public async Task<ActionResult<PagedResultDto<MovieDto>>> GetMovieV2(
-        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] MovieFilter filter)
+        [FromQuery] int page, [FromQuery] int pageSize, [FromQuery] string? orderBy,
+        [FromQuery] MovieFilter filter)
     {
         pageSize = pageSize < 1 ? DefaultPageSize : Math.Min(pageSize, MaxPageSize);
         page = Math.Clamp(page, 1, 999999);
 
-        var (movies, total) = await _movieService.GetFiltered(page, pageSize, filter);
+        var (movies, total) = await _movieService.GetFiltered(page, pageSize, orderBy, filter);
 
         HttpContext.Response.Headers.Link = GetLinkHeader(page, pageSize, total, Request);
         HttpContext.Response.Headers["X-Pagination"] = GetPaginationHeader(page, pageSize, total);

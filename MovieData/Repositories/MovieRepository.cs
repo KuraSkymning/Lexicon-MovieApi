@@ -52,8 +52,8 @@ namespace MovieApi.Repositories
                 .FirstOrDefaultAsync(m => m.Id == id);
         }
 
-        public async Task<(IEnumerable<Movie> movies, int total)>
-            GetFilteredAsync(int page, int pageSize, MovieFilter filter)
+        public async Task<(IEnumerable<Movie> movies, int total)> GetFilteredAsync(
+            int page, int pageSize, string? orderBy, MovieFilter filter)
         {
             IQueryable<Movie> movies = _context.Movie.AsNoTracking()
                 .Include(m => m.Country)
@@ -88,7 +88,12 @@ namespace MovieApi.Repositories
                 movies = movies.Where(m => m.Details != null && m.Details.Language == filter.Language);
             }
 
-            movies = movies.OrderBy(m => m.Id);
+            movies = orderBy switch
+            {
+                "title" => movies.OrderBy(m => m.Title),
+                "year" => movies.OrderBy(m => m.Year),
+                _ => movies.OrderBy(m => m.Id),
+            };
 
             int total = await movies.CountAsync();
             if (page > 1)
