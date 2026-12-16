@@ -54,28 +54,28 @@ namespace MovieApi.Repositories
         public async Task<IEnumerable<MovieDto>> GetLongestMoviesPerCountry()
         {
             return await _context.Movie
-            .AsNoTracking()
-            .Include(m => m.Country)
-            .Include(m => m.Genres)
-            .Select(m => new MovieDto()
-            {
-                Id = m.Id,
-                Title = m.Title,
-                Year = m.Year,
-                Duration = m.Duration,
-                Genres = m.Genres.Select(g => g.GenreName).ToList(),
-                Country = m.Country != null ? m.Country.CountryName : null
-            })
-            .GroupBy(m => m.Country)
-            .Select(gr => gr.OrderByDescending(m => m.Duration).First())
-            .ToListAsync();
+                .AsNoTracking()
+                .Include(m => m.Country)
+                .Include(m => m.Genres)
+                .Select(m => new MovieDto()
+                {
+                    Id = m.Id,
+                    Title = m.Title,
+                    Year = m.Year,
+                    Duration = m.Duration,
+                    Genres = m.Genres.Select(g => g.GenreName).ToList(),
+                    Country = m.Country != null ? m.Country.CountryName : null
+                })
+                .GroupBy(m => m.Country)
+                .Select(gr => gr.OrderByDescending(m => m.Duration).First())
+                .ToListAsync();
         }
 
         public async Task<(IEnumerable<ActorDto> actors, int total)> GetMostActiveActors(int page, int pageSize)
         {
             IQueryable<Actor> result = _context.Actor
-                        .AsNoTracking()
-                        .OrderByDescending(a => a.Movies.Count);
+                .AsNoTracking()
+                .OrderByDescending(a => a.Movies.Count);
 
             int total = await result.CountAsync();
             if (page > 1)
