@@ -16,6 +16,7 @@ builder.Services.AddHttpClient("MovieApi", client =>
 });
 
 builder.Services.AddScoped<MovieApiService>();
+builder.Services.AddScoped<AuthenticationService>();
 
 var app = builder.Build();
 

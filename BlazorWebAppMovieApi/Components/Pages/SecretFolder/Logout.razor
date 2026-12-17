@@ -1,0 +1,19 @@
+﻿@page "/logout"
+@using BlazorWebAppMovieApi.Services
+@inject AuthenticationService Service
+
+@if (ok)
+{
+    <p>Du är nu utloggad!</p>
+}
+
+@code {
+    private bool ok = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Service.Logout();
+        ok = true;
+        StateHasChanged();
+    }
+}
