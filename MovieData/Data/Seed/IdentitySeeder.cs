@@ -24,7 +24,7 @@ namespace MovieData.Data.Seed
             var adminUserName = "admin";
             var adminEmail = "admin@movieapi.local";
             var adminFullName = "Administrator";
-            var adminPassword = "password";
+            var adminPassword = "Password1";
             var adminUser = await userManager.FindByNameAsync(adminUserName);
             if (adminUser == null)
             {

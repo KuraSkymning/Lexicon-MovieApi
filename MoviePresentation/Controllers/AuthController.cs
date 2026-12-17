@@ -61,19 +61,37 @@ namespace MoviePresentation.Controllers
         /// <response code="401">Inloggningen misslyckades på grund av ogiltiga användaruppgifter.</response>
         // GET: api/login
         [HttpPost("login")]
-        public IActionResult Login([FromBody] LoginDto model)
+        public async Task<IActionResult> Login([FromBody] LoginDto model)
         {
-            // För enkelhetens skull kör vi en hårdkodad kontroll (ersätt med databas)
-            if (model.Username != "admin" || model.Password != "hemligt")
+            var user = await _userManager.FindByNameAsync(model.Username);
+
+            if (user == null)
+            {
+                return BadRequest();
+            }
+
+            if (!await _userManager.CheckPasswordAsync(user, model.Password))
             {
                 return Unauthorized("Ogiltiga användaruppgifter.");
             }
 
             var claims = new List<Claim>
             {
-                new (ClaimTypes.Name, model.Username),
-                new (ClaimTypes.Role, "Admin")
+                new(ClaimTypes.Name, user.UserName!),
+                new(JwtRegisteredClaimNames.Sub, user.Id),
+                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             };
+
+            if (!string.IsNullOrWhiteSpace(user.Email))
+            {
+                claims.Add(new Claim(JwtRegisteredClaimNames.Email, user.Email));
+            }
+
+            var roles = await _userManager.GetRolesAsync(user);
+            claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
+
+            var userClaims = await _userManager.GetClaimsAsync(user);
+            claims.AddRange(userClaims);
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JwtSettings:Secret"]!));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
