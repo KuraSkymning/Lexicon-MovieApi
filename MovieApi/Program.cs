@@ -128,6 +128,8 @@ namespace MovieApi
 
             builder.Services.AddAuthorization();
 
+            builder.Services.AddDataProtection();
+
             builder.Services.AddIdentityCore<ApplicationUser>(options =>
             {
                 options.Password.RequireDigit = true;

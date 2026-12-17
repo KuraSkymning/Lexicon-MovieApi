@@ -1,8 +1,11 @@
 ﻿using Asp.Versioning;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
+using MovieApi.DTOs;
+using MovieCore.Models;
 using System.Security.Claims;
 using System.Text;
 
@@ -14,11 +17,41 @@ namespace MoviePresentation.Controllers
     [ApiVersion("2.0")]
     public class AuthController : ControllerBase
     {
+        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly RoleManager<ApplicationRole> _roleManager;
         private readonly IConfiguration _configuration;
 
-        public AuthController(IConfiguration configuration)
+        public AuthController(
+            UserManager<ApplicationUser> userManager,
+            RoleManager<ApplicationRole> roleManager,
+            IConfiguration configuration)
         {
+            _userManager = userManager;
+            _roleManager = roleManager;
             _configuration = configuration;
+        }
+
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] RegisterDto dto)
+        {
+            var user = new ApplicationUser
+            {
+                UserName = dto.Username,
+                Email = dto.Email,
+                FullName = dto.FullName,
+            };
+            var result = await _userManager.CreateAsync(user, dto.Password);
+            if (!result.Succeeded)
+            {
+                return BadRequest(result.Errors);
+            }
+
+            if (await _roleManager.RoleExistsAsync("User"))
+            {
+                // ...
+            }
+
+            return Ok();
         }
 
         /// <summary>
@@ -28,7 +61,7 @@ namespace MoviePresentation.Controllers
         /// <response code="401">Inloggningen misslyckades på grund av ogiltiga användaruppgifter.</response>
         // GET: api/login
         [HttpPost("login")]
-        public IActionResult Login([FromBody] LoginModel model)
+        public IActionResult Login([FromBody] LoginDto model)
         {
             // För enkelhetens skull kör vi en hårdkodad kontroll (ersätt med databas)
             if (model.Username != "admin" || model.Password != "hemligt")
@@ -58,13 +91,5 @@ namespace MoviePresentation.Controllers
 
             return Ok(new { Token = token });
         }
-    }
-
-    public class LoginModel
-    {
-        /// <summary>Användarnamn</summary>
-        public string Username { get; set; } = string.Empty;
-        /// <summary>Lösenord</summary>
-        public string Password { get; set; } = string.Empty;
     }
 }
