@@ -10,6 +10,7 @@ using MovieApi.Repositories;
 using MovieApi.ServiceContracts;
 using MovieApi.Services;
 using MovieCore.Models;
+using MovieData.Data.Seed;
 using Scalar.AspNetCore;
 using System.Text;
 
@@ -17,7 +18,7 @@ namespace MovieApi
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
             var connectionString = builder.Configuration.GetConnectionString("MovieContext") ??
@@ -172,6 +173,8 @@ namespace MovieApi
                 {
                     context.Database.Migrate();
                 }
+
+                await IdentitySeeder.SeedAsync(scope.ServiceProvider);
             }
 
             app.Run();
