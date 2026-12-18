@@ -63,7 +63,7 @@ namespace MovieApiTests
 
             MovieContext _context = _factory.CreateDbContext();
             Assert.Equal(_context.Genre.Count(), body.Count);
-            
+
             foreach (GenreWithRatingDto genre in body)
             {
                 Assert.True(genre.AverageRating >= 1);

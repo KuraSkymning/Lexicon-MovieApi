@@ -1,6 +1,5 @@
 ﻿using MovieApi.Controllers;
 using MovieApi.DTOs;
-using System.Drawing;
 using System.Net;
 using System.Text.Json;
 
