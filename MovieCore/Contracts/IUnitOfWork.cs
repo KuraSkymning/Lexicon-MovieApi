@@ -2,14 +2,14 @@
 {
     public interface IUnitOfWork
     {
-        IMovieRepository Movies { get; }
         IActorRepository Actors { get; }
-        IMovieActorRepository MovieActors { get; }
-        IDirectorRepository Directors { get; }
-        IReviewRepository Reviews { get; }
         ICountryRepository Countries { get; }
+        IDirectorRepository Directors { get; }
         IGenreRepository Genres { get; }
+        IMovieRepository Movies { get; }
+        IMovieActorRepository MovieActors { get; }
         IReportRepository Reports { get; }
+        IReviewRepository Reviews { get; }
         Task CompleteAsync();
     }
 }

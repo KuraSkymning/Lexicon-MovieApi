@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace MovieCore.Models
+namespace MovieInfrastructure.Data
 {
     public class ApplicationRole : IdentityRole
     {

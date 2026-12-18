@@ -9,8 +9,8 @@ using MovieApi.DomainContracts;
 using MovieApi.Repositories;
 using MovieApi.ServiceContracts;
 using MovieApi.Services;
-using MovieCore.Models;
-using MovieData.Data.Seed;
+using MovieInfrastructure;
+using MovieInfrastructure.Data;
 using Scalar.AspNetCore;
 using System.Text;
 
@@ -21,11 +21,15 @@ namespace MovieApi
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-            var connectionString = builder.Configuration.GetConnectionString("MovieContext") ??
-                throw new InvalidOperationException("Connection string 'MovieContext' not found.");
 
             // Add services to the container.
+            var connectionString = builder.Configuration.GetConnectionString("MovieContext") ??
+                throw new InvalidOperationException("Connection-strängen 'MovieContext' hittades inte.");
             builder.Services.AddDbContext<MovieContext>(options => options.UseSqlServer(connectionString));
+
+            connectionString = builder.Configuration.GetConnectionString("IdentityContext") ??
+                throw new InvalidOperationException("Connection-strängen 'IdentityContext' hittades inte.");
+            builder.Services.AddDbContext<IdentityContext>(options => options.UseSqlServer(connectionString));
 
             builder.Services.AddApiVersioning(options =>
             {
@@ -48,6 +52,7 @@ namespace MovieApi
 
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<IServiceManager, ServiceManager>();
+            builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
             //builder.Services.AddScoped<IActorService, ActorService>();
             //builder.Services.AddScoped<IDirectorService, DirectorService>();
             //builder.Services.AddScoped<IMovieService, MovieService>();
@@ -140,7 +145,7 @@ namespace MovieApi
                 options.Password.RequireLowercase = true;
             })
             .AddRoles<ApplicationRole>()
-            .AddEntityFrameworkStores<MovieContext>()
+            .AddEntityFrameworkStores<IdentityContext>()
             .AddDefaultTokenProviders();
 
             var app = builder.Build();
@@ -168,13 +173,18 @@ namespace MovieApi
 
             using (var scope = app.Services.CreateScope())
             {
-                MovieContext context = scope.ServiceProvider.GetRequiredService<MovieContext>();
-                if (context.Database.IsSqlServer())
+                MovieContext movieContext = scope.ServiceProvider.GetRequiredService<MovieContext>();
+                if (movieContext.Database.IsSqlServer())
                 {
-                    context.Database.Migrate();
+                    movieContext.Database.Migrate();
                 }
 
-                await IdentitySeeder.SeedAsync(scope.ServiceProvider);
+                IdentityContext identityContext = scope.ServiceProvider.GetRequiredService<IdentityContext>();
+                if (identityContext.Database.IsSqlServer())
+                {
+                    identityContext.Database.Migrate();
+                    await IdentitySeeder.SeedAsync(scope.ServiceProvider);
+                }
             }
 
             app.Run();

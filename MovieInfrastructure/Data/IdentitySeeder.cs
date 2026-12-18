@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
-using MovieCore.Models;
 
-namespace MovieData.Data.Seed
+namespace MovieInfrastructure.Data
 {
     public class IdentitySeeder
     {

@@ -27,6 +27,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MovieData\MovieData.csproj" />
+    <ProjectReference Include="..\MovieInfrastructure\MovieInfrastructure.csproj" />
     <ProjectReference Include="..\MoviePresentation\MoviePresentation.csproj" />
     <ProjectReference Include="..\MovieServices\MovieServices.csproj" />
   </ItemGroup>
