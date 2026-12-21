@@ -21,7 +21,7 @@ namespace MovieApiTests
         public ReportsControllerV2ReadOnlyTests(MovieApiApplicationFactory factory)
         {
             _factory = factory;
-            _factory.CreateDbContext();
+            _factory.CreateMovieContext();
             _client = _factory.CreateClient();
         }
 
@@ -38,7 +38,7 @@ namespace MovieApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
 
-            MovieContext context = _factory.CreateDbContext();
+            MovieContext context = _factory.CreateMovieContext();
             int n = 99999;
             foreach (MovieDto movie in body.Data)
             {
@@ -64,7 +64,7 @@ namespace MovieApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
 
-            MovieContext context = _factory.CreateDbContext();
+            MovieContext context = _factory.CreateMovieContext();
             int n = 99999;
             foreach (ActorDto actor in body.Data)
             {

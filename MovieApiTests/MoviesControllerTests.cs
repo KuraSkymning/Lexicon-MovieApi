@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Primitives;
 using MovieApi.Data;
 using MovieApi.DTOs;
 using MovieApi.Models;
 using System.Net;
 using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Text.Json;
 
 namespace MovieApiTests
@@ -23,7 +25,7 @@ namespace MovieApiTests
         public MoviesControllerReadOnlyTests(MovieApiApplicationFactory factory)
         {
             _factory = factory;
-            _factory.CreateDbContext();
+            _factory.CreateMovieContext();
             _client = _factory.CreateClient();
         }
 
@@ -79,7 +81,7 @@ namespace MovieApiTests
         }
     }
 
-    public class MoviesControllerTests : IClassFixture<MovieApiApplicationFactory>
+    public class MoviesControllerTests : IClassFixture<MovieApiApplicationFactory>, IAsyncLifetime
     {
         private readonly MovieApiApplicationFactory _factory;
 
@@ -91,13 +93,31 @@ namespace MovieApiTests
         public MoviesControllerTests(MovieApiApplicationFactory factory)
         {
             _factory = factory;
-            _factory.CreateDbContext();
+            _factory.CreateMovieContext();
+        }
+
+        public async ValueTask InitializeAsync()
+        {
+            await _factory.CreateIdentityContext();
+        }
+
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+
+        private async Task<string> LoginAdmin()
+        {
+            HttpClient client = _factory.CreateClient();
+            LoginDto login = new() { Username = "admin", Password = "Password1" };
+            var res = await client.PostAsJsonAsync("/api/v2/auth/login", login);
+            return (await res.Content.ReadFromJsonAsync<TokenDto>())!.Token!;
         }
 
         [Fact]
         public async Task TestPostMovie()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
@@ -124,7 +144,7 @@ namespace MovieApiTests
             Assert.Equal(movie.Year, body.Year);
             Assert.Equal(movie.Duration, body.Duration);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Movie? m = movieContext.Movie.AsNoTracking()
                 .Include(m => m.Details)
                 .Include(m => m.Genres)
@@ -144,7 +164,10 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPostMovieWithUnknownCountry()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
@@ -171,7 +194,7 @@ namespace MovieApiTests
             Assert.Equal(movie.Year, body.Year);
             Assert.Equal(movie.Duration, body.Duration);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Movie? m = movieContext.Movie.AsNoTracking()
                 .Include(m => m.Details)
                 .Include(m => m.Genres)
@@ -191,7 +214,10 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPostMovieWithOkBudget()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
@@ -218,7 +244,7 @@ namespace MovieApiTests
             Assert.Equal(movie.Year, body.Year);
             Assert.Equal(movie.Duration, body.Duration);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Movie? m = movieContext.Movie.AsNoTracking()
                 .Include(m => m.Details)
                 .Include(m => m.Genres)
@@ -238,7 +264,10 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPostMovieWithUnknownGenre()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
@@ -262,7 +291,10 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPostMovieWithNegativeBudget()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
@@ -292,7 +324,10 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPostMovieWithTooBigBudget()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
@@ -322,7 +357,10 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPostMovieWithDuplicateTitle()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/movies";
             MovieCreateDto movie = new()
             {
@@ -352,8 +390,11 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPutMovie()
         {
-            int movieId = 70;
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            int movieId = 70;
             string url = $"/api/v2/movies/{movieId}";
             MovieUpdateDto movie = new()
             {
@@ -373,7 +414,7 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Movie? m = movieContext.Movie.AsNoTracking()
                 .Include(m => m.Details)
                 .Include(m => m.Genres)
@@ -393,7 +434,10 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPutMovieFailUnknownGenre()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/movies/99";
             MovieUpdateDto movie = new()
             {
@@ -423,7 +467,10 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPutMovieFailDocumentaryTooBigBudget()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/movies/99";
             MovieUpdateDto movie = new()
             {
@@ -455,7 +502,10 @@ namespace MovieApiTests
         [InlineData(44, 2003, "Sweden", "Swedish")]
         public async Task TestPatchMovie(int id, int? year, string? country, string? language)
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = $"/api/v2/movies/{id}";
             List<string> ops = [];
             if (year != null)
@@ -477,7 +527,7 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Movie? m = movieContext.Movie.AsNoTracking()
                 .Include(m => m.Details)
                 .Include(m => m.Genres)
@@ -504,16 +554,24 @@ namespace MovieApiTests
         [InlineData(111)]
         public async Task TestDeleteMovie(int id)
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = $"/api/v2/movies/{id}";
 
             var response = await client.DeleteAsync(url, TestContext.Current.CancellationToken);
 
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Movie? m = movieContext.Movie.Find(id);
             Assert.Null(m);
         }
+    }
+
+    public class TokenDto
+    {
+        public string? Token { get; set; }
     }
 }

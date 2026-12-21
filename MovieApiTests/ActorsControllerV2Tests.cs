@@ -19,7 +19,7 @@ namespace MovieApiTests
         public ActorsControllerV2ReadOnlyTests(MovieApiApplicationFactory factory)
         {
             _factory = factory;
-            _factory.CreateDbContext();
+            _factory.CreateMovieContext();
             _client = _factory.CreateClient();
         }
 

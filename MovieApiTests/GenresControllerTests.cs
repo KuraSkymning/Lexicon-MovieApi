@@ -18,7 +18,7 @@ namespace MovieApiTests
         public GenresControllerReadOnlyTests(MovieApiApplicationFactory factory)
         {
             _factory = factory;
-            _factory.CreateDbContext();
+            _factory.CreateMovieContext();
             _client = _factory.CreateClient();
         }
 
@@ -35,7 +35,7 @@ namespace MovieApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
 
-            MovieContext _context = _factory.CreateDbContext();
+            MovieContext _context = _factory.CreateMovieContext();
             Assert.Equal(_context.Genre.Count(), body.Count);
             Assert.Equal(_context.Genre.Select(g => g.GenreName).Order(), body.Order());
         }

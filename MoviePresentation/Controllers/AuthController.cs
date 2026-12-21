@@ -32,7 +32,7 @@ namespace MoviePresentation.Controllers
         /// Loggar in.
         /// </summary>
         /// <response code="200">Inloggningen lyckades.</response>
-        /// <response code="401">Inloggningen misslyckades på grund av ogiltiga användaruppgifter.</response>
+        /// <response code="400">Inloggningen misslyckades på grund av ogiltiga användaruppgifter.</response>
         // GET: api/login
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginDto loginInfo)
