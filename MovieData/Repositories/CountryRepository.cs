@@ -1,6 +1,6 @@
 ﻿using MovieApi.Data;
-using MovieApi.Models;
 using MovieApi.DomainContracts;
+using MovieApi.Models;
 
 namespace MovieApi.Repositories
 {

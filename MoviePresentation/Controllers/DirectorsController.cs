@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
 using MovieApi.ServiceContracts;
@@ -49,6 +50,7 @@ public class DirectorsController : ControllerBase
     /// </summary>
     /// <param name="page">Sida.</param>
     /// <param name="pageSize">Sidstorlek.</param>
+    /// <param name="orderBy">Sorteringsordning.</param>
     /// <response code="200">Listan har hämtats.</response>    
     // GET: api/directors?page=...&pageSize=...&name=...&birthYear=...
     [HttpGet]
@@ -101,6 +103,7 @@ public class DirectorsController : ControllerBase
     // PUT: api/directors/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> PutDirector(int? id, DirectorUpdateDto director)
     {
         if (id == null)
@@ -122,6 +125,7 @@ public class DirectorsController : ControllerBase
     // POST: api/directors
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<DirectorDto>> PostDirector(DirectorCreateDto director)
     {
         DirectorDto dto = await _directorService.Add(director);
@@ -139,6 +143,7 @@ public class DirectorsController : ControllerBase
     /// <response code="404">Det finns ingen film eller regissör med de angivna id:na.</response>
      // POST: api/movies/{movieId}/directors/{directorId}
     [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/directors/{directorId}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> PostMovieDirector(int? movieId, int? directorId)
     {
         if (movieId == null || directorId == null)
@@ -160,6 +165,7 @@ public class DirectorsController : ControllerBase
     /// <response code="404">Det finns ingen regissör med angivet id.</response>
     // DELETE: api/directors/5
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteDirector(int? id)
     {
         if (id == null)

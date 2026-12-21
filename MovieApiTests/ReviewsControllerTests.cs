@@ -5,6 +5,7 @@ using MovieApi.DTOs;
 using MovieApi.Models;
 using System.Net;
 using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Text.Json;
 
 namespace MovieApiTests
@@ -23,7 +24,7 @@ namespace MovieApiTests
         public ReviewsControllerReadOnlyTests(MovieApiApplicationFactory factory)
         {
             _factory = factory;
-            _factory.CreateDbContext();
+            _factory.CreateMovieContext();
             _client = _factory.CreateClient();
         }
 
@@ -49,7 +50,7 @@ namespace MovieApiTests
         }
     }
 
-    public class ReviewsControllerTests : IClassFixture<MovieApiApplicationFactory>
+    public class ReviewsControllerTests : IClassFixture<MovieApiApplicationFactory>, IAsyncLifetime
     {
         private readonly MovieApiApplicationFactory _factory;
 
@@ -61,7 +62,22 @@ namespace MovieApiTests
         public ReviewsControllerTests(MovieApiApplicationFactory factory)
         {
             _factory = factory;
-            _factory.CreateDbContext();
+            _factory.CreateMovieContext();
+        }
+
+        public async ValueTask InitializeAsync()
+        {
+            await _factory.CreateIdentityContext();
+        }
+
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+
+        private async Task<string> LoginAdmin()
+        {
+            HttpClient client = _factory.CreateClient();
+            LoginDto login = new() { Username = "admin", Password = "Password1" };
+            var res = await client.PostAsJsonAsync("/api/v2/auth/login", login);
+            return (await res.Content.ReadFromJsonAsync<TokenDto>())!.Token!;
         }
 
         [Theory]
@@ -69,7 +85,10 @@ namespace MovieApiTests
         [InlineData(135)]
         public async Task TestPostReview(int movieId)
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = $"api/v2/movies/{movieId}/reviews";
             ReviewCreateDto review = new()
             {
@@ -91,7 +110,7 @@ namespace MovieApiTests
             Assert.Equal(review.Comment, body.Comment);
             Assert.Equal(review.Rating, body.Rating);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Review? r = movieContext.Review.AsNoTracking()
                 .FirstOrDefault(m => m.Id == body.Id);
             Assert.NotNull(r);
@@ -103,8 +122,11 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPostReviewUnknownMovie()
         {
-            int movieId = 1234;
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            int movieId = 1234;
             string url = $"api/v2/movies/{movieId}/reviews";
             ReviewCreateDto review = new()
             {
@@ -129,8 +151,11 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPostReviewTooMany()
         {
-            int movieId = 130;
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            int movieId = 130;
             string url = $"api/v2/movies/{movieId}/reviews";
             ReviewCreateDto review = new()
             {
@@ -155,7 +180,7 @@ namespace MovieApiTests
             Assert.NotNull(body);
             Assert.Equal(body.Status, (int)response.StatusCode);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Movie? movie = movieContext.Movie.AsNoTracking()
                 .Include(m => m.Reviews)
                 .FirstOrDefault(m => m.Id == movieId);
@@ -166,8 +191,11 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPostReviewTooManyOver20()
         {
-            int movieId = 1;
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            int movieId = 1;
             string url = $"api/v2/movies/{movieId}/reviews";
             ReviewCreateDto review = new()
             {
@@ -192,7 +220,7 @@ namespace MovieApiTests
             Assert.NotNull(body);
             Assert.Equal(body.Status, (int)response.StatusCode);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Movie? movie = movieContext.Movie.AsNoTracking()
                 .Include(m => m.Reviews)
                 .FirstOrDefault(m => m.Id == movieId);
@@ -203,8 +231,11 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPutReview()
         {
-            int reviewId = 44;
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            int reviewId = 44;
             string url = $"/api/v2/reviews/{reviewId}";
             ReviewUpdateDto review = new()
             {
@@ -219,7 +250,7 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Review? r = movieContext.Review.AsNoTracking()
                 .FirstOrDefault(m => m.Id == reviewId);
             Assert.NotNull(r);
@@ -234,14 +265,17 @@ namespace MovieApiTests
         [InlineData(111)]
         public async Task TestDeleteReview(int id)
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = $"/api/v2/reviews/{id}";
 
             var response = await client.DeleteAsync(url, TestContext.Current.CancellationToken);
 
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Review? r = movieContext.Review.Find(id);
             Assert.Null(r);
         }

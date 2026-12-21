@@ -1,9 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using MovieApi.Models;
-
 namespace MovieApi.Data
 {
-    public class MovieContext(DbContextOptions<MovieContext> options) : DbContext(options)
+    public class MovieContext : DbContext
     {
         public DbSet<Movie> Movie { get; set; } = default!;
         public DbSet<Actor> Actor { get; set; } = default!;
@@ -12,6 +11,8 @@ namespace MovieApi.Data
         public DbSet<Genre> Genre { get; set; } = default!;
         public DbSet<Review> Review { get; set; } = default!;
         public DbSet<MovieActor> MovieActor { get; set; } = default!;
+
+        public MovieContext(DbContextOptions<MovieContext> options) : base(options) { }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

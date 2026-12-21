@@ -6,14 +6,14 @@ namespace MovieApi.Repositories
     public class UnitOfWork : IUnitOfWork
     {
         private readonly MovieContext _context;
-        private IMovieRepository? _movieRepository;
         private IActorRepository? _actorRepository;
-        private IMovieActorRepository? _movieActorRepository;
-        private IDirectorRepository? _directorRepository;
-        private IReviewRepository? _reviewRepository;
         private ICountryRepository? _countryRepository;
+        private IDirectorRepository? _directorRepository;
         private IGenreRepository? _genreRepository;
+        private IMovieRepository? _movieRepository;
+        private IMovieActorRepository? _movieActorRepository;
         private IReportRepository? _reportRepository;
+        private IReviewRepository? _reviewRepository;
 
         public UnitOfWork(MovieContext context)
         {

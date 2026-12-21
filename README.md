@@ -2,7 +2,7 @@
 
 Detta är ett webbapi för att hantera en filmdatabas.
 
-Det är gjort som en lösning på en övningsuppgift 
+Det är gjort som en lösning på en övningsuppgift
 under en kurs i .NET fullstackutveckling hos Lexicon.
 
 ## Versionshantering
@@ -24,13 +24,16 @@ Det finns tre olika typer av tester:
 
 ## Databasen
 
-API:et använder en databas som innehåller information om filmer.
-Databasen skapas automatiskt första gången man startar API:et.
+API:et använder två databaser:
+en som innehåller information om filmer, och en för identitetshantering.
+Databaserna skapas automatiskt första gången man startar API:et.
 
-Alternativt kan man skapa databasen genom att köra följande
-kommando från rotkatalogen:
+Alternativt kan man skapa databaserna genom att köra följande
+kommandon från rotkatalogen:
 ```
-dotnet ef database update --startup-project MovieApi --project MovieData
+dotnet ef database update --context MovieContext --project MovieData --startup-project MovieApi
+
+dotnet ef database update --context IdentityContext --project MovieInfrastructure --startup-project MovieApi
 ```
 
 ## Frontend

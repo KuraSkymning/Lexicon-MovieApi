@@ -21,7 +21,7 @@ namespace MovieApiTests
         public ReportsControllerReadOnlyTests(MovieApiApplicationFactory factory)
         {
             _factory = factory;
-            _factory.CreateDbContext();
+            _factory.CreateMovieContext();
             _client = _factory.CreateClient();
         }
 
@@ -38,7 +38,7 @@ namespace MovieApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
 
-            MovieContext _context = _factory.CreateDbContext();
+            MovieContext _context = _factory.CreateMovieContext();
             Assert.Equal(_context.Genre.Count(), body.Count);
 
             foreach (GenreWithMoviesDto genre in body)
@@ -61,9 +61,9 @@ namespace MovieApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
 
-            MovieContext _context = _factory.CreateDbContext();
+            MovieContext _context = _factory.CreateMovieContext();
             Assert.Equal(_context.Genre.Count(), body.Count);
-            
+
             foreach (GenreWithRatingDto genre in body)
             {
                 Assert.True(genre.AverageRating >= 1);
@@ -90,7 +90,7 @@ namespace MovieApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
 
-            MovieContext context = _factory.CreateDbContext();
+            MovieContext context = _factory.CreateMovieContext();
             foreach (MovieDto movie in body)
             {
                 Country country = context.Country
@@ -117,7 +117,7 @@ namespace MovieApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(body);
 
-            MovieContext context = _factory.CreateDbContext();
+            MovieContext context = _factory.CreateMovieContext();
             int n = 99999;
             foreach (string genre in body)
             {

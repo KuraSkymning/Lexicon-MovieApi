@@ -5,6 +5,7 @@ using MovieApi.DTOs;
 using MovieApi.Models;
 using System.Net;
 using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Text.Json;
 
 namespace MovieApiTests
@@ -23,7 +24,7 @@ namespace MovieApiTests
         public DirectorsControllerReadOnlyTests(MovieApiApplicationFactory factory)
         {
             _factory = factory;
-            _factory.CreateDbContext();
+            _factory.CreateMovieContext();
             _client = _factory.CreateClient();
         }
 
@@ -62,7 +63,7 @@ namespace MovieApiTests
         }
     }
 
-    public class DirectorsControllerTests : IClassFixture<MovieApiApplicationFactory>
+    public class DirectorsControllerTests : IClassFixture<MovieApiApplicationFactory>, IAsyncLifetime
     {
         private readonly MovieApiApplicationFactory _factory;
 
@@ -74,13 +75,31 @@ namespace MovieApiTests
         public DirectorsControllerTests(MovieApiApplicationFactory factory)
         {
             _factory = factory;
-            _factory.CreateDbContext();
+            _factory.CreateMovieContext();
+        }
+
+        public async ValueTask InitializeAsync()
+        {
+            await _factory.CreateIdentityContext();
+        }
+
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+
+        private async Task<string> LoginAdmin()
+        {
+            HttpClient client = _factory.CreateClient();
+            LoginDto login = new() { Username = "admin", Password = "Password1" };
+            var res = await client.PostAsJsonAsync("/api/v2/auth/login", login);
+            return (await res.Content.ReadFromJsonAsync<TokenDto>())!.Token!;
         }
 
         [Fact]
         public async Task TestPostDirector()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/directors";
             DirectorCreateDto director = new()
             {
@@ -100,7 +119,7 @@ namespace MovieApiTests
             Assert.Equal(director.Name, body.Name);
             Assert.Equal(director.BirthYear, body.BirthYear);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Director? dir = movieContext.Director.AsNoTracking()
                 .FirstOrDefault(m => m.Id == body.Id);
             Assert.NotNull(dir);
@@ -111,7 +130,10 @@ namespace MovieApiTests
         [Fact]
         public async Task TestPutDirector()
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = "/api/v2/directors/123";
             DirectorUpdateDto director = new()
             {
@@ -125,7 +147,7 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Director? dir = movieContext.Director.AsNoTracking()
                 .FirstOrDefault(m => m.Id == 123);
             Assert.NotNull(dir);
@@ -139,14 +161,17 @@ namespace MovieApiTests
         [InlineData(111)]
         public async Task TestDeleteDirector(int id)
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = $"/api/v2/directors/{id}";
 
             var response = await client.DeleteAsync(url, TestContext.Current.CancellationToken);
 
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Director? m = movieContext.Director.Find(id);
             Assert.Null(m);
         }
@@ -157,7 +182,10 @@ namespace MovieApiTests
         [InlineData(100, 10)]
         public async Task TestPostMovieDirector(int movieId, int directorId)
         {
+            string token = await LoginAdmin();
             HttpClient client = _factory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
             string url = $"api/v2/movies/{movieId}/directors/{directorId}";
             var content = new StringContent("");
             content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
@@ -166,7 +194,7 @@ namespace MovieApiTests
 
             Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
 
-            MovieContext movieContext = _factory.CreateDbContext();
+            MovieContext movieContext = _factory.CreateMovieContext();
             Movie? movie = movieContext.Movie.AsNoTracking()
                 .Include(m => m.Director)
                 .FirstOrDefault(m => m.Id == movieId);
