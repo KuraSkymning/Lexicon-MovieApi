@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
 using MovieApi.ServiceContracts;
@@ -49,6 +50,7 @@ public class ActorsController : ControllerBase
     /// </summary>
     /// <param name="page">Sida.</param>
     /// <param name="pageSize">Sidstorlek.</param>
+    /// <param name="orderBy">Sorteringsordning.</param>
     /// <response code="200">Listan har hämtats.</response>
     // GET: api/actors?page=...&pageSize=...&name=...&birthYear=...
     [HttpGet]
@@ -95,6 +97,7 @@ public class ActorsController : ControllerBase
     // PUT: api/actors/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> PutActor(int? id, ActorUpdateDto actor)
     {
         if (id == null)
@@ -116,6 +119,7 @@ public class ActorsController : ControllerBase
     // POST: api/actors
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ActorDto>> PostActor(ActorCreateDto actor)
     {
         ActorDto dto = await _actorService.Add(actor);
@@ -133,6 +137,7 @@ public class ActorsController : ControllerBase
     /// <response code="404">Det finns ingen film eller skådespelare med de angivna id:na.</response>
     // POST: api/movies/{movieId}/actors/{actorId}
     [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/actors/{actorId}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> PostMovieActor(int? movieId, int? actorId)
     {
         if (movieId == null || actorId == null)
@@ -155,6 +160,7 @@ public class ActorsController : ControllerBase
     /// <response code="404">Det finns ingen film eller skådespelare med de angivna id:na.</response>
     // POST: api/movies/{movieId}/actors
     [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/actors")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> PostMovieActorRole(int? movieId, MovieActorCreateDto movieActor)
     {
         if (movieId == null)
@@ -176,6 +182,7 @@ public class ActorsController : ControllerBase
     /// <response code="404">Det finns ingen skådespelare med angivet id.</response>
     // DELETE: api/actors/5
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteActor(int? id)
     {
         if (id == null)

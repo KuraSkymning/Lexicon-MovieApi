@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using Microsoft.AspNetCore.Mvc;
@@ -54,6 +55,7 @@ public class MoviesController : ControllerBase
     /// </summary>
     /// <param name="page">Sida.</param>
     /// <param name="pageSize">Sidstorlek.</param>
+    /// <param name="orderBy">Sorteringsordning.</param>
     /// <response code="200">Listan har hämtats.</response>
     // GET: api/movies?page=...&pageSize=...&title=...&genre=...&year=...&country=...&director=...&actor=...&language=...
     [HttpGet]
@@ -122,6 +124,7 @@ public class MoviesController : ControllerBase
     // PUT: api/movies/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> PutMovie(int? id, MovieUpdateDto movie)
     {
         if (id == null)
@@ -145,6 +148,7 @@ public class MoviesController : ControllerBase
     // PATCH: api/movies/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPatch("{id}")]
+    [Authorize(Roles = "Admin")]
     [Consumes("application/json-patch+json")]
     public async Task<IActionResult> PatchMovie(int? id, [FromBody] JsonPatchDocument<MovieUpdateDto> patchDoc)
     {
@@ -183,6 +187,7 @@ public class MoviesController : ControllerBase
     // POST: api/movies
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<MovieDto>> PostMovie(MovieCreateDto movie)
     {
         MovieDto dto = await _movieService.Add(movie);
@@ -199,6 +204,7 @@ public class MoviesController : ControllerBase
     /// <response code="404">Det finns ingen film med angivet id.</response>
     // DELETE: api/movies/5
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteMovie(int? id)
     {
         if (id == null)

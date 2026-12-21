@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MovieApi.DTOs;
 using MovieApi.ServiceContracts;
@@ -119,6 +120,7 @@ public class ReviewsController : ControllerBase
     // PUT: api/reviews/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> PutReview(int? id, ReviewUpdateDto review)
     {
         if (id == null)
@@ -142,6 +144,7 @@ public class ReviewsController : ControllerBase
     // POST: api/movies/7/reviews
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost("~/api/v{version:apiVersion}/movies/{movieId}/reviews")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ReviewDto>> PostReview(int? movieId, ReviewCreateDto review)
     {
         if (movieId == null)
@@ -163,6 +166,7 @@ public class ReviewsController : ControllerBase
     /// <response code="404">Det finns ingen recension med angivet id.</response>
     // DELETE: api/reviews/5
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteReview(int? id)
     {
         if (id == null)

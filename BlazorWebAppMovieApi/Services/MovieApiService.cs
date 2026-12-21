@@ -4,22 +4,17 @@ namespace BlazorWebAppMovieApi.Services
 {
     public class MovieApiService
     {
-        private readonly IHttpClientFactory _clientFactory;
+        private readonly AuthenticationService _authenticationService;
 
-        public MovieApiService(IHttpClientFactory httpClientFactory)
+        public MovieApiService(AuthenticationService authenticationService)
         {
-            _clientFactory = httpClientFactory;
-        }
-
-        private HttpClient CreateClient()
-        {
-            return _clientFactory.CreateClient("MovieApi");
+            _authenticationService = authenticationService;
         }
 
         public async Task<PagedResultDto<MovieDto>> GetMoviesAsync(int page, int pageSize,
             string orderBy, string title, string genre)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
             string url = $"movies?page={page}&pageSize={pageSize}&orderBy={orderBy}";
             if (title != "")
             {
@@ -36,42 +31,42 @@ namespace BlazorWebAppMovieApi.Services
 
         public async Task<MovieDto?> GetMovieAsync(int id)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             return await client.GetFromJsonAsync<MovieDto>($"movies/{id}");
         }
 
         public async Task<MovieDetailDto?> GetMovieDetailsAsync(int id)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             return await client.GetFromJsonAsync<MovieDetailDto>($"movies/{id}/details");
         }
 
         public async Task CreateMovieAsync(MovieCreateDto movie)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             await client.PostAsJsonAsync<MovieCreateDto>($"movies", movie);
         }
 
         public async Task UpdateMovieAsync(int id, MovieUpdateDto movie)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             await client.PutAsJsonAsync<MovieUpdateDto>($"movies/{id}", movie);
         }
 
         public async Task DeleteMovieAsync(int id)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             await client.DeleteAsync($"movies/{id}");
         }
 
         public async Task<bool> MovieExistsAsync(int id)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             try
             {
@@ -87,7 +82,8 @@ namespace BlazorWebAppMovieApi.Services
         public async Task<PagedResultDto<ActorDto>> GetActorsAsync(int page, int pageSize,
             string orderBy, string name)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
+
             string url = $"actors?page={page}&pageSize={pageSize}&orderBy={orderBy}";
             if (name != "")
             {
@@ -100,35 +96,35 @@ namespace BlazorWebAppMovieApi.Services
 
         public async Task<ActorWithMoviesDto?> GetActorAsync(int id)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             return await client.GetFromJsonAsync<ActorWithMoviesDto>($"actors/{id}");
         }
 
         public async Task CreateActorAsync(ActorCreateDto actor)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             await client.PostAsJsonAsync<ActorCreateDto>($"actors", actor);
         }
 
         public async Task UpdateActorAsync(int id, ActorUpdateDto actor)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             await client.PutAsJsonAsync<ActorUpdateDto>($"actors/{id}", actor);
         }
 
         public async Task DeleteActorAsync(int id)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             await client.DeleteAsync($"actors/{id}");
         }
 
         public async Task<bool> ActorExistsAsync(int id)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             try
             {
@@ -144,7 +140,8 @@ namespace BlazorWebAppMovieApi.Services
         public async Task<PagedResultDto<DirectorDto>> GetDirectorsAsync(int page, int pageSize,
             string orderBy, string name)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
+
             string url = $"directors?page={page}&pageSize={pageSize}&orderBy={orderBy}";
             if (name != "")
             {
@@ -157,35 +154,35 @@ namespace BlazorWebAppMovieApi.Services
 
         public async Task<DirectorDto?> GetDirectorAsync(int id)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             return await client.GetFromJsonAsync<DirectorDto>($"directors/{id}");
         }
 
         public async Task CreateDirectorAsync(DirectorCreateDto director)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             await client.PostAsJsonAsync<DirectorCreateDto>($"directors", director);
         }
 
         public async Task UpdateDirectorAsync(int id, DirectorUpdateDto director)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             await client.PutAsJsonAsync<DirectorUpdateDto>($"directors/{id}", director);
         }
 
         public async Task DeleteDirectorAsync(int id)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             await client.DeleteAsync($"directors/{id}");
         }
 
         public async Task<bool> DirectorExistsAsync(int id)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             try
             {
@@ -200,7 +197,7 @@ namespace BlazorWebAppMovieApi.Services
 
         public async Task<List<string>?> GetGenresAsync()
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await _authenticationService.CreateAuthorizedClient();
 
             return await client.GetFromJsonAsync<List<string>>("genres");
         }

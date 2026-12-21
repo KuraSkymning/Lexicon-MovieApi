@@ -15,14 +15,31 @@ namespace BlazorWebAppMovieApi.Services
             _sessionStorage = SessionStorage;
         }
 
-        private HttpClient CreateClient()
+        internal async Task<HttpClient> CreateAuthorizedClient()
         {
-            return _clientFactory.CreateClient("MovieApi");
+            var client = _clientFactory.CreateClient("MovieApi");
+
+            string? token = await GetToken();
+            if (token != null)
+            {
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            }
+            return client;
+        }
+
+        private async Task<string?> GetToken()
+        {
+            return (await _sessionStorage.GetAsync<string>("token")).Value;
+        }
+
+        public async Task<bool> IsLoggedIn()
+        {
+            return (await GetToken()) != null;
         }
 
         public async Task<bool> Login(string username, string password)
         {
-            using HttpClient client = CreateClient();
+            using HttpClient client = await CreateAuthorizedClient();
 
             LoginDto login = new() { Username = username, Password = password };
             var response = await client.PostAsJsonAsync<LoginDto>("auth/login", login);
@@ -43,21 +60,9 @@ namespace BlazorWebAppMovieApi.Services
             await _sessionStorage.DeleteAsync("token");
         }
 
-        public async Task<string> GetToken()
-        {
-            var value = await _sessionStorage.GetAsync<string>("token");
-            Console.WriteLine("token: " + value.Value);
-            return value.Value ?? "";
-        }
-
         public async Task<string?> GetSecret()
         {
-            using HttpClient client = CreateClient();
-            string token = await GetToken();
-            if (token != "")
-            {
-                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-            }
+            using HttpClient client = await CreateAuthorizedClient();
 
             try
             {

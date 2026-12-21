@@ -45,8 +45,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        loggedIn = await Service.GetToken() != "";
-        if (loggedIn)
+        if (await Service.IsLoggedIn())
         {
             text = "Du är inloggad.";
         }
@@ -88,9 +87,9 @@
     private class Model
     {
         [Required]
-        public string Username { get; set; }
+        public string Username { get; set; } = "";
 
         [Required]
-        public string Password { get; set; }
+        public string Password { get; set; } = "";
     }
 }
